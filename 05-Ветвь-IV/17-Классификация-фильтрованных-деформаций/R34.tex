@@ -1,0 +1,140 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R34}
+\newcommand{\running}{Классификация фильтрованных деформаций}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\vol}{\omega}
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\begin{document}
+\start
+\hdr{Все фильтрованные деформации}
+Пусть \(\g=G_{52}\), а \(F_i\) — фильтрация R33. Сначала требуем, чтобы изоморфизм индуцировал тождество на \(\gr\), затем разрешаем произвольные фильтрованные изоморфизмы.
+
+\boxnote{\term{Теорема R34.} Для \(\lambda\in k\) положим
+\[
+ \begin{aligned}
+ {}[Z,W]_\lambda&=[Z,W]+\lambda\Phi(Z,W),\\
+ \Phi(Z,W)&=t^2[Z,W]+Z(t^2)W-W(t^2)Z .
+ \end{aligned}                                                    \tag{1}
+\]
+Все скобки с заданной градуированной алгеброй \(\g\) приводятся к (1). При фиксированном отождествлении \(\gr L\simeq\g\) параметр единственен. С точностью до фильтрованного изоморфизма остаются ровно два класса, \(\lambda=0,1\). Оба просты и различаются даже как абстрактные алгебры, что доказывается в R35 по абсолютному торальному рангу.}
+
+\sect{Изменение формы объёма}
+Работаем в \(\BB\) из R32. Возьмём обратимую функцию и форму
+\[
+    q_\lambda=1+\lambda t^2,\qquad
+    \vol_\lambda=q_\lambda^{-1}\vol=(1-\lambda t^2)\vol .
+\]
+Определим \(L_\lambda\) как пространство всех полей \(Z'\), для которых \(\iota_{Z'}\vol_\lambda\) точна. Тогда
+\[
+              L_\lambda=q_\lambda\g,\qquad
+              \iota_{q_\lambda Z}\vol_\lambda=\iota_Z\vol .
+\]
+По (2) R32 для новой формы это пространство замкнуто по коммутатору. Перенося скобку на \(\g\), получаем
+\[
+ q_\lambda^{-1}[q_\lambda Z,q_\lambda W]
+          =q_\lambda[Z,W]+Z(q_\lambda)W-W(q_\lambda)Z .
+\]
+Это в точности (1). В частности, \(\Phi\) принимает значения в \(\g\), хотя отдельные члены её формулы могут выходить из \(\g\). Она имеет вес нуль и повышает степень на два. Поэтому (1) сохраняет фильтрацию и исходную градуированную скобку.
+\newpage
+\hdr{Якоби и ненулевой класс}
+Реализация полями доказывает тождество Якоби для всех \(\lambda\in k\). Так как поле бесконечно, каждый из трёх коэффициентов многочлена Якоби равен нулю. Помимо Якоби для исходной скобки получаем
+\[
+         J\Phi=0,\qquad
+         \cyc\Phi(\Phi(Z,W),V)=0 .                                 \tag{2}
+\]
+Итак, поправка интегрируется без добавления члена четвёртой степени.
+
+\sect{Независимая конечная проверка}
+На с. 2–3 R36 поля \(Z\) и \(q_1Z\) строятся матрицами на 27 мономах. Разность двух таблиц равна \(\Phi\) по (1). Далее сравниваются с нулём по отдельности коэффициенты при \(1,\lambda,\lambda^2\) для всех \(\binom{52}{3}=22\,100\) троек различных базисных элементов. Проверяется также знакопеременность обеих таблиц. Сумма Якоби знакопеременна по кососимметрии, поэтому этих троек достаточно и при наличии повторяющихся входов.
+
+\sect{Почему поправку нельзя убрать}
+Если бы \(\Phi=\partial f\), можно было бы взять \(f\) веса нуль и степени два по разложению R33. Для \(D\in T=kD_1+kD_2\) тогда \(f(D)\in\g_{2,0}=0\). Кроме того, \(f\) коммутирует с \(\ad D\), откуда
+\[
+             (\partial f)(D,Z)=[D,f(Z)]-f([D,Z])=0 .
+\]
+Но при \(a=(0,1)\), \(Z=e_a=Y\partial_t\) имеем
+\[
+               \Phi(D_1,e_a)=-2YtD_1\ne0 .
+\]
+Это поле принадлежит \(\g_1\) ввиду \(a_1=0\). Полученное противоречие показывает, что \(\Phi\) представляет базис \(H^2_2\) из R33.
+
+\boxnote{Отличие формы \(\vol_\lambda\) можно увидеть уже в дифференциалах. Форма \(\vol\) точна, а коэффициент при \(t^2\theta_1\wedge\theta_2\wedge dt\) в нулевом весе точной трёхформы всегда равен нулю. При \(\lambda\ne0\) этот коэффициент равен \(-\lambda\). Для различения абстрактных алгебр в R35 будет использован внутренний инвариант.}
+\newpage
+\hdr{Полнота нормальной формы}
+Рассмотрим произвольную фильтрованную скобку из R33. Следующие замены базиса действуют тождественно на ассоциированной градуированной алгебре.
+\begin{enumerate}
+\item В степени один линейное условие есть \(J\varphi_1=0\). Из \(H^2_1=0\) и формулы переноса R33 получаем \(\varphi_1=0\) после замены базиса.
+\item В степени два теперь \(J\varphi_2=0\). Вычтем кограницу, оставив \(\lambda\Phi\) для некоторого \(\lambda\in k\).
+\item Сравним с уже построенной скобкой (1) при этом \(\lambda\). В степени три разность есть коцикл по (2) R33. Поскольку \(H^2_3=0\), устраняем её.
+\item В степени четыре разность также коцикл. Члены с двумя поправками степени два совпадают у обеих скобок. Здесь \(C^1_4=0\) и \(H^2_4=0\), поэтому разность тождественно нулевая.
+\end{enumerate}
+Более высоких членов нет. Все операции конечны. В частности, доказана полнота для произвольных фильтрованных скобок без требования однородности по весам.
+
+\sect{Единственность при фиксированной градуировке}
+Пусть \(P=1+f_1+f_2+\cdots\) переносит одну нормальную форму в другую, причём \(f_i\) повышает степень на \(i\). Тогда \(\partial f_1=0\), то есть \(f_1\) — дифференцирование исходной скобки. В степени два при переносе \(P^{-1}[PZ,PW]_\lambda\) к \(\lambda\Phi\) прибавляется
+\[
+  (\partial f_2)(Z,W)+[f_1(Z),f_1(W)]
+          =\partial\big(f_2-\tfrac12 f_1^2\big)(Z,W).
+\]
+В самом деле, при двукратном применении дифференцирования средний член имеет коэффициент два. Поскольку класс \(\Phi\) ненулевой, параметр не меняется.
+
+\sect{Снятие фиксации}
+Для \(a\in k^\times\) положим \(P_a|_{\g_i}=a^i I\). Тогда \(P_a^{-1}[P_a Z,P_a W]_\lambda=[Z,W]_{\lambda a^{-2}}\) по степени \(\Phi\). При \(\lambda\ne0\) выбираем \(a^2=\lambda\). Различие двух оставшихся классов доказывается в R35.
+
+Наконец, для любого идеала \(I\) с индуцированной фильтрацией \(\gr I\) есть идеал в \(\g\). Из простоты R32 и равенства \(\dim I=\dim\gr I\) следует простота каждой деформации. \done
+\end{document}

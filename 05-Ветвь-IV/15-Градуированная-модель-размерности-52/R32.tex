@@ -1,0 +1,179 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R32}
+\newcommand{\running}{Градуированная модель размерности 52}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\vol}{\omega}
+\newcommand{\Der}{\operatorname{Der}}
+\begin{document}
+\start
+\hdr{Градуированная модель размерности 52}
+\term{Постановка.} Поле \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). В ветви IV при абсолютном торальном ранге два, \(d_*=8,\ d=1\) используем стандартную фильтрацию шага 69, с. 7, 20–24, и рассматриваем случай \(\dim L=52,\ \alpha=1\) в его формуле (6). Здесь \(d\) — размерность простого подфактора поперечного модуля для радикала сечения. Точные исходные условия для восстановления из символов даны на с. 4. Для исследования деформаций в R33–R34 достаточно самой таблицы ниже.
+
+\sect{Координаты и веса}
+Положим
+\[
+ \BB=k[X,Y,t]/(X^3-1,Y^3-1,t^3),\quad
+ \G=\F^2,\quad U^a=X^{a_1}Y^{a_2},
+\]
+\[
+ D_1=X\partial_X,\quad D_2=Y\partial_Y,\qquad
+ D_\xi=\xi_1D_1+\xi_2D_2,\qquad \xi(a)=\xi_1a_1+\xi_2a_2 .
+\]
+Мономы \(U^a t^j\), \(0\le j\le2\), образуют базис. Веса складываются по модулю три. Степень по \(t\) остаётся целой. В \(\Der_k\BB\) рассмотрим поля
+\[
+       E(a,r,\xi,v)=U^a(t^r D_\xi+v t^{r+1}\partial_t) .
+\]
+При \(r=-1\) горизонтальная часть по определению отсутствует.
+
+\boxnote{\term{Утверждение R32.} Следующая таблица задаёт простую градуированную алгебру \(\g=G_{52}\) со скобкой-коммутатором.
+\[
+ \begin{array}{c|c|l|r}
+ r&a&\text{условия}&\dim \g_r\\ \hline
+ -1&a\ne0&\xi=0,\quad v\in k&8\\
+ 0&a\in\G&\xi\in k^2,\quad v=-\xi(a)&18\\
+ 1&a\in\G&\xi\in k^2,\quad v=\xi(a)&18\\
+ 2&a\ne0&\xi(a)=0,\quad v=0&8
+ \end{array}
+\]
+Нулевой вес имеет размерность четыре, каждый ненулевой — шесть.}
+\src{Модель дана на с. 28 шага 69. Здесь восстанавливаем её через точные формы, доказываем простоту и независимо вычисляем границы для символов.}
+\newpage
+\hdr{Почему таблица замкнута}
+Положим \(\theta_1=dX/X,\ \theta_2=dY/Y\) и \(\vol=\theta_1\wedge\theta_2\wedge dt\). Модуль дифференциалов свободен на этих трёх формах, поскольку производные определяющих соотношений нулевые. Через \(\iota_Z\) обозначим свёртку с полем \(Z\), через \(\mathcal L_Z=d\iota_Z+\iota_Zd\) — производную Ли. Докажем
+\[
+      \g=\{Z\in\Der_k\BB:\ \iota_Z\vol\text{ есть точная форма}\}.   \tag{1}
+\]
+Условие замкнутости \(\iota_Z\vol\) означает, что \(Z\) сохраняет объём. Для \(E(a,r,\xi,v)\) при \(r=0,1\) оно даёт
+\(\xi(a)+(r+1)v=0\). Для \(r=2\) остаётся \(\xi(a)=0\), а при \(r=-1\) условия нет.
+
+\sect{От замкнутых форм к точным}
+В весе \(a\ne0\) выберем \(i\) с \(a_i\ne0\). На любой форме \(\beta\) этого веса имеем \(\mathcal L_{D_i}\beta=a_i\beta\), поскольку базисные формы инвариантны. Если \(d\beta=0\), то \(\beta=d(a_i^{-1}\iota_{D_i}\beta)\).
+
+В нулевом весе первообразную можно выбирать нулевого веса по разложению в мономах. Дифференциалы одноформ \(f(t)\theta_1+g(t)\theta_2+h(t)dt\) порождают в точности
+\[
+            (k+kt)\,dt\wedge\theta_1+(k+kt)\,dt\wedge\theta_2 .
+\]
+Тем самым исключены \(\partial_t\) и \(t^2D_i\), что и даёт (1).
+
+\sect{Коммутаторы}
+Для любых двух полей \(Z,W\), сохраняющих \(\vol\), имеем
+\[
+      \iota_{[Z,W]}\vol=\mathcal L_Z\iota_W\vol
+                         =d(\iota_Z\iota_W\vol).                   \tag{2}
+\]
+В частности, (1) замкнуто по скобке. Тождество Якоби следует из реализации операторами на \(\BB\).
+
+\boxnote{Если \(x=X-1,\ y=Y-1,\ z=t/(XY)\), то \(\BB=k[x,y,z]/(x^3,y^3,z^3)\) и \(\vol=dx\wedge dy\wedge dz\). По (2) и простоте с с. 3 получаем \(\g=[\mathfrak s,\mathfrak s]\), где \(\mathfrak s\) состоит из полей нулевой дивергенции в этих координатах. Это специальная алгебра \(S(3;\mathbf 1)^{(1)}\).}
+\newpage
+\hdr{Формулы скобки и простота}
+Положим \(e_b=U^b\partial_t\) для \(b\ne0\), \(e_0=0\). Эти поля коммутируют. При \(r\ge0\) скобка \([E(a,r,\xi,v),e_b]\) имеет вес \(a+b\), степень \(r-1\) и параметры
+\[
+               \xi'=-r\xi,\qquad v'=\xi(b)-(r+1)v.                \tag{3}
+\]
+При \(r=0\) это \(\xi(a+b)e_{a+b}\). Для двух неотрицательных степеней \(r,l\) и параметров \((a,\xi,v),(b,\eta,w)\) в степени \(r+l\) получаем
+\[
+ \begin{aligned}
+ \xi'&=(\xi(b)+lv)\eta-(\eta(a)+rw)\xi,\\
+ v'&=\xi(b)w-\eta(a)v+(l-r)vw .
+ \end{aligned}
+\]
+Члены с \(t^j,\ j>2\), отбрасываются. Формулы следуют действием полей на коэффициенты друг друга.
+
+\sect{Транзитивность и отрицательная часть}
+Ненулевой элемент любой \(\g_r,\ r\ge0\), имеет ненулевую скобку хотя бы с одним \(e_b\). В положительных степенях это видно из \(-r\xi\), а при \(r=0\) векторы \(a+b\) с \(b\ne0\) порождают \(k^2\). Для фиксированного \(b\) разные веса не сокращаются.
+
+В ненулевом идеале выберем элемент со старшей ненулевой компонентой степени \(r\). Последовательными скобками с \(e_b\) доведём эту компоненту до ненулевого вектора в \(\g_{-1}\), а все младшие компоненты исчезнут. По действию \(D_1,D_2\) получаем в идеале некоторый \(e_b\). Из формулы для \(r=0\) отсюда следуют все \(e_c,\ c\ne0\), при выборе \(a=c-b,\ \xi(c)=1\).
+
+\sect{Порождение остальных слоёв}
+В (3) при \(r=1\) произвольный горизонтальный вектор получается в каждом выходном весе. При \(r=2\) и выходном весе \(s\) можно брать любые \(a\ne0,s\) и \(b=s-a\). Прямые \(\xi(a)=0\) для таких \(a\) порождают плоскость. Итак,
+\[
+           [\g_1,\g_{-1}]=\g_0,\qquad [\g_2,\g_{-1}]=\g_1 .
+\]
+Наконец, \(\g_2\) состоит из ненулевых весов, поэтому \([\g_0,\g_2]=\g_2\). Идеал равен \(\g\). \done
+\newpage
+\hdr{Восстановление по символам}
+Уточним связь с шагом 69. Пусть \(\mathfrak l=\gr L\) транзитивна, начинается со степени \(-1\), имеет размерность 52 и разложение по \(\G\), сохраняемое скобкой. Принимаем три исходных условия с с. 7, 21–24 шага 69.
+\begin{itemize}
+\item Отрицательная часть есть \(A=\bigoplus_{a\ne0}ke_a\).
+\item В степени нуль на \(A\) действуют в точности операторы \(e_b\mapsto\xi(a+b)e_{a+b}\) из (3) при \(r=0\).
+\item Для \(u\in\mathfrak l_2\) веса нуль выполнено
+\(
+               [[[u,e_a],e_a],e_{-a}]=0
+\)
+при всех \(a\ne0\).
+\end{itemize}
+Транзитивность означает инъективность \(u\mapsto F_u\), \(F_u(e)=[u,e]\), в каждой неотрицательной степени. Если предыдущая степень уже вложена в \(\g_{r-1}\), для веса \(s\) достаточно рассмотреть линейные отображения \(F:A\to\g_{r-1}\) веса \(s\), удовлетворяющие
+\[
+               [F(e_i),e_j]=[F(e_j),e_i].
+\]
+Это Якоби с двумя коммутирующими аргументами. При \(r=2\) для нулевого веса добавляем третье условие. Для \(s\ne0\) накладываем его на \(F'(e)=[z,F(e)]-F([z,e])\) для всех \(z\in\g_0\) веса \(-s\). По Якоби это свёртка \([z,u]\).
+
+\sect{Независимый расчёт R36}
+Для \(r=1,2,3\) получены верхние границы по весам
+\[
+ \begin{array}{c|rr|r}
+ r & s=0 & \text{каждый }s\ne0&\text{сумма}\\ \hline
+ 1&2&2&18\\
+ 2&0&1&8\\
+ 3&0&0&0
+ \end{array}
+\]
+Каждая граница достигается свёртками в \(\g\), поскольку в \(\g_2\) нулевой вес отсутствует. Поэтому на каждом шаге вложение определено и сплетает действие \(\g_0\) по формуле для \(F'\). Более высокие степени исчезают по транзитивности.
+
+По общей размерности все вложения сюръективны. Скобка однозначно восстанавливается по индукции по сумме степеней, так как \([[u,v],e]=[u,[v,e]]-[v,[u,e]]\) для \(e\in A\) и свёртки инъективны. Следовательно, \(\mathfrak l\simeq G_{52}\). \done
+\end{document}

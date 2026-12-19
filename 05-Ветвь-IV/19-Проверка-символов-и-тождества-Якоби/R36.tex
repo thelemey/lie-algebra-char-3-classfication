@@ -1,0 +1,319 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R36}
+\newcommand{\running}{Символы, тождество Якоби и ранги дифференциалов}
+\begin{document}
+\start
+\hdr{Базис полей и исключение Гаусса}
+Пять блоков выполняются подряд в одном процессе Python 3.10 или новее без внешних пакетов. Команда из PLAN.md извлекает код из этого файла. В списке \texttt{B} хранятся \((a,r,\xi_1,\xi_2,v)\) из R32. Словарь \texttt{field(i,c)} задаёт матрицу поля \((1+ct^2)b_i\) в мономах \(U^p t^j\). Ключ матрицы — пара из выходного и входного мономов.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+from itertools import product, combinations
+if not __debug__: raise RuntimeError("Enable assertions")
+W=list(product(range(3),repeat=2))
+def plus(*v):
+    return tuple(sum(u)%3 for u in zip(*v))
+def put(d,i,x):
+    x=(d.get(i,0)+x)%3
+    if x: d[i]=x
+    else: d.pop(i,None)
+def add(d,x,row):
+    for i,c in row.items(): put(d,i,x*c)
+def rank(rows):
+    P={}
+    for row in rows:
+        t=row.copy()
+        while t:
+            i=max(t)
+            c=t[i]
+            if i not in P:
+                P[i]={j:c*v%3 for j,v in t.items()}
+                break
+            add(t,-c,P[i])
+    return len(P)
+
+B=[]
+for s in W:
+    a,b=s
+    if any(s): B.append((s,-1,0,0,1))
+    for r in (0,1):
+        for x,y in ((1,0),(0,1)):
+            B.append((s,r,x,y,(2*r-1)*(a*x+b*y)%3))
+    if any(s): B.append((s,2,-b%3,a,0))
+B.sort(key=lambda t:t[1])
+I=range(len(B))
+w,h=zip(*(z[:2] for z in B))
+L={(s,r):[i for i in I if (w[i],h[i])==(s,r)]
+   for s in W for r in range(-1,3)}
+def slot(u,d=0):
+    return L.get((plus(*(w[i] for i in u)),sum(h[i] for i in u)+d),[])
+def field(i,c):
+    s,r,x,y,z=B[i]
+    M={}
+    for p in W:
+        for j in range(3):
+            for d,f in [(0,1),(2,c)]:
+                if 0<=r+j+d<=2:
+                    key=((plus(s,p),r+j+d),(p,j))
+                    put(M,key,f*(x*p[0]+y*p[1]+z*j))
+    return M
+\end{verbatim}
+}
+
+\src{У ненулевого ведущего коэффициента в \(\F\) обратный равен ему самому. Словари хранят только ненулевые коэффициенты.}
+\newpage
+\hdr{Две таблицы в одном базисе}
+При устранении из матрицы \(z\) ведущего элемента в \(d\) накапливаются координаты вычтенной части в исходном базисе. Пара в \texttt{P} содержит нормированный остаток и его разложение. Ненулевые остатки у исходных полей проверяют независимость. Нулевые остатки у всех коммутаторов проверяют замкнутость.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def comm(F,G):
+    z={}
+    for (i,j),a in F.items():
+        for (k,l),b in G.items():
+            if j==k: put(z,(i,l),a*b)
+            if i==l: put(z,(k,j),-a*b)
+    return z
+def table(c):
+    F=[field(i,c) for i in I]
+    P={}
+    def reduce(z,d):
+        while z and max(z) in P:
+            p=max(z)
+            a,b=P[p]
+            x=z[p]
+            add(z,-x,a)
+            add(d,x,b)
+    for i in I:
+        z,d=F[i].copy(),{}
+        reduce(z,d)
+        assert z
+        p=max(z)
+        x=z[p]
+        d[i]=-1
+        P[p]=({k:x*v%3 for k,v in z.items()},
+              {k:-x*v%3 for k,v in d.items()})
+    T={}
+    for i,j in product(I,repeat=2):
+        z,d=comm(F[i],F[j]),{}
+        reduce(z,d)
+        assert not z
+        T[i,j]=d
+    return T
+A=table(0)
+R=table(1)
+Q={}
+for i,j in product(I,repeat=2):
+    Q[i,j]=R[i,j].copy()
+    add(Q[i,j],-1,A[i,j])
+    for T,d in [(A,0),(Q,2)]:
+        assert all(t in slot((i,j),d) for t in T[i,j])
+        if i==j: assert not T[i,j]
+        if i>j:
+            v=T[i,j].copy()
+            add(v,1,T[j,i])
+            assert not v
+\end{verbatim}
+}
+
+\src{По (1) R34 таблица линейна по параметру. Поэтому \(\texttt{A}\) задаёт исходную скобку, а \(\texttt{Q}\) — коэффициент \(\Phi\) при \(\lambda\). Для каждой пары отдельно проверены знаки, степень и вес.}
+\newpage
+\hdr{Якоби по коэффициентам}
+Список \texttt{z} хранит коэффициенты трёх степеней параметра в сумме Якоби. Затем проверяются инъективность свёрток с отрицательной частью, порождение слоёв и ранги спариваний с. 7 R35 на всех 48 упорядоченных парах независимых весов.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def cycle(i,j,k): return [(i,j,k),(j,k,i),(k,i,j)]
+def jac(i,j,k):
+    z=[{},{},{}]
+    for a,b,c in cycle(i,j,k):
+        for p,F in enumerate([A,Q]):
+            for x,t in F[a,b].items():
+                for q,G in enumerate([A,Q]):
+                    add(z[p+q],t,G[x,c])
+    assert not any(z)
+for t in combinations(I,3): jac(*t)
+D={r:[i for i in I if h[i]==r] for r in range(-1,3)}
+assert list(map(len,D.values()))==[8,18,18,8]
+for r in [0,1,2]:
+    rows=[{(j,k):x for j in D[-1] for k,x in A[i,j].items()}
+          for i in D[r]]
+    assert rank(rows)==len(D[r])
+for r,s in [(-1,1),(0,1),(0,2),(1,1)]:
+    rows=[A[i,j] for i in D[r] for j in D[s]]
+    assert rank(rows)==len(D[r+s])
+print("52 OK, Jacobi",len(list(combinations(I,3))),"x 3")
+def pairing(a,b):
+    U=[i for i in I if w[i]==a]
+    V=[i for i in I if w[i]==plus(a,a)]
+    x,y=L[(0,0),0]
+    def form(i,j,v):
+        c=A[i,j]
+        return (c.get(x,0)*v[0]+c.get(y,0)*v[1])%3
+    def rows(*vs):
+        for i in U:
+            z={}
+            for v in vs:
+                for j in V: put(z,(j,v),form(i,j,v))
+            yield z
+    assert [rank(rows(*q)) for q in [(a,),(b,),(a,b)]]==[3,4,5]
+    assert rank([A[z,i] for i in U for z in L[(0,0),1]])==5
+    return 1
+pairs=[(a,b) for a,b in product(W,repeat=2)
+       if (a[0]*b[1]-a[1]*b[0])%3]
+print("Pairs",sum(pairing(a,b) for a,b in pairs))
+\end{verbatim}
+}
+
+\src{Первые строки вывода — \texttt{52 OK, Jacobi 22100 x 3} и \texttt{Pairs 48}. На с. 7 R35 ограничение формы на два ядра вычисляется отдельно из явных матриц.}
+\newpage
+\hdr{Верхние границы для символов}
+Переменная с ключом \((i,t)\) есть коэффициент \(b_t\) в \(F(e_i)\) со с. 4 R32. Первые строки системы обеспечивают симметрию. Два следующих блока отвечают за тройную свёртку в весе нуль и за её применение к образу символа под действием элемента противоположного веса.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def upper(r,s):
+    R=[]
+    for i,j in combinations(D[-1],2):
+        v={}
+        for a,b,e in [(i,j,1),(j,i,-1)]:
+            for t in L.get((plus(s,w[a]),r-1),[]):
+                for k,x in A[t,b].items():
+                    put(v.setdefault(k,{}),(a,t),e*x)
+        R.extend(v.values())
+    if r==2 and not any(s):
+        for i in D[-1]:
+            j=L[plus(w[i],w[i]),-1][0]
+            row={}
+            for t in L[w[i],1]:
+                for k,x in A[t,i].items():
+                    put(row,(i,t),x*A[k,j].get(i,0))
+            R.append(row)
+    if r==2 and any(s):
+        for g in L[plus(s,s),0]:
+            for i in D[-1]:
+                j=L[plus(w[i],w[i]),-1][0]
+                row={}
+                for t in L.get((plus(s,w[i]),1),[]):
+                    for z,x in A[g,t].items():
+                        for k,y in A[z,i].items():
+                            put(row,(i,t),x*y*A[k,j].get(i,0))
+                for u,x in A[g,i].items():
+                    for t in L[w[i],1]:
+                        for k,y in A[t,i].items():
+                            put(row,(u,t),-x*y*A[k,j].get(i,0))
+                R.append(row)
+    dim=sum(len(L.get((plus(s,w[i]),r-1),[])) for i in D[-1])
+    return dim-rank(R)
+for r,a,b in [(1,2,2),(2,0,1),(3,0,0)]:
+    result=[upper(r,s) for s in W]
+    assert result==[a]+[b]*8
+    print("upper",r,result)
+\end{verbatim}
+}
+
+\src{В каждой строке вывода вес нуль стоит первым. Остальные восемь весов идут в лексикографическом порядке. Измеряется размерность ядра системы, полученной по скобке \texttt{A}.}
+\newpage
+\hdr{Ранги в положительных степенях}
+Функции \texttt{first} и \texttt{second} отдают строки двух операторов (1) R33. Функция \texttt{check} проверяет принадлежность каждого индекса списку допустимых столбцов. В аргументах коцепей повторы равны нулю, а обращение пары меняет знак.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def basis(m,d):
+    for u in combinations(I,m):
+        for t in slot(u,d): yield (*u,t)
+def first(Y,d):
+    for i,j,k in Y:
+        row={}
+        for t,x in A[i,j].items(): put(row,(t,k),-x)
+        for a,b,e in [(i,j,1),(j,i,-1)]:
+            for t in slot((a,),d):
+                put(row,(a,t),e*A[t,b].get(k,0))
+        yield row
+def second(Z,d):
+    for i,j,k,l in Z:
+        row={}
+        for a,b,c in cycle(i,j,k):
+            for t,x in A[a,b].items():
+                if t<c: put(row,(t,c,l),x)
+                if c<t: put(row,(c,t,l),-x)
+            for t in slot((a,b),d):
+                y=A[t,c].get(l,0)
+                if a<b: put(row,(a,b,t),y)
+                if b<a: put(row,(b,a,t),-y)
+        yield row
+def check(rows,keys):
+    keys=set(keys)
+    for row in rows:
+        assert row.keys()<=keys
+        yield row
+for d in range(1,5):
+    X,Y,Z=[list(basis(m,d)) for m in (1,2,3)]
+    p=rank(check(first(Y,d),X))
+    q=rank(check(second(Z,d),Y))
+    print(d,len(X),len(Y),len(Z),p,q,len(Y)-p-q)
+\end{verbatim}
+}
+
+Последние четыре строки должны иметь вид
+\[
+ \begin{array}{c|rrr|rr|r}
+ j&c_1&c_2&c_3&\rank\partial&\rank J&\dim H^2_j\\ \hline
+ 1&68&1250&15728&66&1184&0\\
+ 2&32&608&7736&30&577&1\\
+ 3&8&184&2656&8&176&0\\
+ 4&0&24&560&0&24&0
+ \end{array}
+\]
+Переход от веса нуль ко всем весам обоснован на с. 2 R33.
+\end{document}
