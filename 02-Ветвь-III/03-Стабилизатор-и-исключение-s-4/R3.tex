@@ -1,0 +1,122 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 02 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R3}
+\newcommand{\running}{Стабилизатор характера радикала}
+\begin{document}
+\start
+\hdr{Стабилизатор и исключение \(s=4\)}
+\term{Условия.} Пусть \(L\) — конечномерная простая неабелева алгебра над алгебраически замкнутым полем \(k\) характеристики 3. Абсолютный торальный ранг равен двум, \(d_*=7,\ n>3\). Берём тор общего положения из R2, с. 1–2. Используем обозначения R1 для независимых весов \(a,b\). Напомним, что \(D_a\) — общее левое ядро форм \(\chi_e([x,y])\) на \(L_a\times L_{-a}\), а \(K_a\) — левое ядро формы при \(e=a\).
+
+\boxnote{\term{Утверждение R3.} При \(s=\dim(L_a/D_a)>3\) имеем \(s=5\). В частности, строка \((3,4,0)\), оставленная в шаге 22, невозможна при этих гипотезах.}
+\sect{Численные данные и характер}
+Положим \(M=M_a,\ R=R_a,\ S=M/R,\ R_0=H\cap R\). По R1 имеем
+\[
+ R=R_0\oplus K_a\oplus K_{-a},\qquad S=kh_0\oplus S_+\oplus S_-\simeq\ps(k),
+ \qquad \ell=\dim(K_{\pm a}/D_{\pm a})=s-3\in\{1,2\}.
+\]
+Простые \(R\)-подфакторы \(U=\bigoplus_i L_{b+ia}\) задают один характер \(\lambda\), причём \(\lambda|_{R_0}=\chi_b|_{R_0}\). По R1, с. 6,
+\[
+ \p=\{z\in S:\lambda([\widetilde z,R])=0\},\qquad \dim\p=5 .
+\]
+Здесь \(\widetilde z\) — любой подъём в \(M\), поскольку \(\lambda([R,R])=0\).
+
+\sect{Обе компоненты характера ненулевые}
+Для \(y\in K_{\pm a}\) активность \(y^q\ne0\) равносильна \(\lambda(y)\ne0\), так как \(y^q\) действует на \(U\) скаляром \(\lambda(y)^q\) и принадлежит \(kz\), где \(z\) — второй элемент базиса, двойственного к \(a,b\). Покажем, что на общем торе обе компоненты содержат активный вектор.
+
+Предположим \(\lambda(K_a)=0\). Возьмём \(y\in K_a,\ x\in L_{-a}\) с \(\chi_b([x,y])\ne0\), что возможно ввиду \(\ell>0\). Масштабируем \(x\) и возьмём сдвиг \(u_\tau\) из R1, с. 5, для \(\epsilon=-1\). При этом \(M,R,U,\lambda\) фиксированы. Проектор
+\[
+ y_\tau=\big(I-(u_\tau-I)^2\big)y
+\]
+на вес \(+1\) в \(R\) даёт элемент нового ядра \(K_{a_\tau}\). Так как \(u'_0=-x,\ uy=y,\ u[x,y]=0\), имеем \(y'_0=-[x,y]\). Следовательно, \(\lambda(y_\tau)\) не тождественно нуль. На открытом множестве сохраняются прежние максимумы, что противоречит выбору в R2. Знак \(-a\) разбирается так же.
+\newpage
+\hdr{Пятимерная подалгебра в \(\ps\)}
+Подъём \(h_0\) из \(H\) действует обратимо на \(K_a\), поскольку имеет там единственное собственное значение 1. Из \(\lambda(K_a)\ne0\) следует \(h_0\notin\p\).
+
+\sect{Пересечения с компонентами}
+Докажем \(\dim(\p\cap S_\pm)=1\). Обе размерности не меньше единицы по размерности \(\p\). Пересечения взаимно ортогональны относительно следовой формы, иначе их скобка даёт \(h_0\). Поэтому сумма размерностей не превосходит трёх.
+
+Пусть \(A=\p\cap S_-\) — плоскость. Тогда \(\p\cap S_+=[A,A]\) есть прямая. Возьмём \(\gamma h_0+u+v\in\p\) с \(u\in S_+,\ v\in S_-\). Если \(v\notin A\), то \([v,A]\) — плоскость, имеющая нулевое пересечение с \([A,A]\) по изоморфизму \(\Lambda^2 S_-\to S_+\). Её образ в \(S/\p\) двумерен. Но из
+\[
+ [\gamma h_0+u+v,A]\subseteq\p,\qquad [u,A]\subseteq kh_0
+\]
+следует, что этот образ лежит в образе \(kh_0\). Значит, \(v\in A\) всегда. Тогда проекция \(\p\to S_+\) имеет ядро \(A\) и сюръективна. Для \(0\ne v_0\in A\) подберём \(u\) с \([u,v_0]\ne0\). Вычитая компоненту из \(A\), получаем \(\gamma h_0+u\in\p\), а после скобки с \(v_0\) — \(h_0\in\p\). Противоречие. Второй знак симметричен.
+
+\sect{Ортогональное дополнение}
+Пусть \(J_{\p}=\p^\perp\subset S\). Обе проекции \(\p\to S_\pm\) сюръективны, так как их ядра лежат в \(\p\cap(kh_0+S_\mp)\) и имеют размерность не более двух. Поэтому \(J_{\p}\cap S_\pm=0\). Кроме того, \([\p,J_{\p}]\subseteq J_{\p}\) по инвариантности следа.
+
+Если \(j=t h_0+v_-\in J_{\p}\), то для \(0\ne x\in\p\cap S_+\) имеем \([x,v_-]=0\) по ортогональности, откуда \(-tx=[x,j]\in J_{\p}\cap S_+\). Следовательно, \(t=0\) и \(j=0\). Итак, обе проекции \(J_{\p}\to S_\pm\) инъективны.
+
+Определим \(\varphi:R\to J_{\p}\) равенством
+\[
+           (\varphi(y),w)=\lambda([\widetilde w,y])\quad(w\in S).
+\]
+Для \(y\in K_a\) значения на \(w\in S_-\) измеряются формой \(A_a^b\) с точностью до знака, поскольку \([\widetilde w,y]\in R_0\) при подъёме из \(L_{-a}\). По инъективности проекции на \(S_+\) отсюда \(\ker(\varphi|_{K_a})=D_a\). Аналогично для \(-a\). Подъём \(h_0\) сохраняет \(D_{\pm a}\) и обратим там, поэтому \(\lambda(D_{\pm a})=0\).
+\newpage
+\hdr{Почему ранг один невозможен}
+Рассмотрим \(S\)-модуль \(Z=(R/[R,R])^\ast\) с действием
+\[
+             (x\mu)(y)=-\mu([\widetilde x,y]).
+\]
+Разложим \(\lambda=\lambda_0+\lambda_++\lambda_-\) по носителям \(R_0,K_{-a},K_a\) соответственно. Это корректно по однородности \([R,R]\). Индексы задают градуировку двойственного пространства. В частности, \(h_0\lambda_0=0\) по \(\sigma([H,H])=0\).
+
+\sect{Две плоскости}
+Предположим \(\ell=1\). Образы \(S_\pm\lambda_0\) имеют размерность один по рангу спаривания \(K_{\mp a}\times L_{\pm a}\) после применения \(\chi_b\). Они обнуляют \(D_{\mp a}\). По с. 1–2 обе \(\lambda_\pm\) ненулевые и обнуляют те же ядра коразмерности один в \(K_{\mp a}\). Поэтому
+\[
+ S_\pm\lambda_0=k\lambda_\pm,\qquad
+ W_\pm=\{x\in S_\pm:x\lambda_0=0\},\qquad\dim W_\pm=2.
+\]
+Выберем \(u\in S_+,\ v\in S_-\) с \(u\lambda_0=\lambda_+,\ v\lambda_0=\lambda_-\). Для \(x\in W_+\) имеем \(x\lambda=[x,u]\lambda_0\), так как \([x,v]\in kh_0\).
+
+\boxnote{\term{Ключевое включение.} По определению \(W_\pm\) аннулируют \(\lambda_0\). Коммутаторы элементов \(W_+\) также её аннулируют, откуда \([W_+,W_+]\subseteq W_-\). Прямая \([W_+,W_+]\) и плоскость \([W_+,u]\) в прямой сумме дают \(S_-\) по изоморфизму внешнего квадрата. Следовательно, \([W_+,u]\) не содержится в \(W_-\).}
+
+Получили \(W_+\lambda=k\lambda_-\) и симметрично \(W_-\lambda=k\lambda_+\). Размерность образа \(S\lambda\) равна двум по коразмерности \(\p\), значит, \(S\lambda=k\lambda_++k\lambda_-\).
+
+\sect{Запрещённое представление}
+Для однородного \(x\in S\) три слагаемых \(x\lambda_i\) имеют различные степени. Так как их сумма лежит в градуированной плоскости \(S\lambda\), каждое лежит там же. Следовательно, \(k\lambda_0+k\lambda_++k\lambda_-\) — нетривиальный трёхмерный \(S\)-модуль. Простота и совершенность \(S\) дали бы вложение \(S\hookrightarrow\slthree\). Образ не пересекает центр, и по размерностям \(\slthree\) была бы прямой суммой образа и центра. Но \(\slthree\) совершенна даже в характеристике 3. Матричные единицы вне диагонали являются коммутаторами \([E_{ij},E_{jk}]\) при различных индексах, а разности диагональных единиц равны \([E_{ij},E_{ji}]\). Получили противоречие. Тем самым \(\ell=2,\ s=5\). \done
+\src{Сравнение с шагом 69, с. 15–17. Включение для \(W_+\) получено из действия на \(\lambda_0\). Наличие внешнего нильпотентного оператора восьмимерного фактора здесь не предполагается.}
+\end{document}

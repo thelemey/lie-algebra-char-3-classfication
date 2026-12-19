@@ -1,0 +1,131 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 02 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R4}
+\newcommand{\running}{Пучок форм и поперечный ранг четыре}
+\begin{document}
+\start
+\hdr{Пучок форм и поперечный ранг четыре}
+\term{Условия.} Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два над алгебраически замкнутым полем \(k\) характеристики 3. Предположим \(d_*=7,\ n>3\). Выбираем тор общего положения из R2. В обозначениях R1, с. 1, имеем \(s=5,\ m=0\) по R1–R3.
+
+\boxnote{\term{Утверждение R4.} При этих условиях для независимых \(a,b\) единственная оставшаяся тройка рангов есть
+\[
+             \boxed{(r,s,m)=(4,5,0)},\qquad 3\mid n,\quad n\ge6 .
+\]
+Определитель пучка на \(L_a/D_a\) и \(L_{-a}/D_{-a}\) тождественно равен нулю. Результат даёт необходимые условия. Существование простой алгебры с ними остаётся отдельной задачей.}
+
+\sect{Два прямоугольных блока}
+Положим \(E_e=L_e/D_e,\ J_e=K_e/D_e\) для каждого ненулевого веса \(e\). Размерности этих пространств равны 5 и 2. Для \(\xi\in k\otimes_{\F}\G\) обозначим форму \(\chi_\xi([x,y])\) на \(E_e\times E_{-e}\) через \(A_e^\xi\).
+
+Зафиксируем \(e\) и поперечный вес \(f\). В базисах, начинающихся с \(J_e,J_{-e}\), матрицы имеют вид
+\[
+ A=A_e^f=\begin{pmatrix}0&C\\ F&G\end{pmatrix},
+ \qquad B_e=A_e^e=\begin{pmatrix}0&0\\0&B_0\end{pmatrix},
+ \qquad \rank C=\rank F=2,\quad \rank B_0=3 .
+\]
+Верхний левый блок \(A\) нулевой по \(m=0\). Оба смешанных блока имеют полный ранг, так как общие ядра уже удалены. Тем самым \(4\le r\le5\). В разложении по первым двум строкам и столбцам каждый ненулевой член определителя использует ровно один элемент нижнего правого блока. Поэтому
+\[
+           \Delta_e(X,Y)=\det(XA+Y B_e)=X^4(\alpha_e X+\beta_e Y).       \tag{1}
+\]
+В частности, при \(r=4\) значения \(\Delta_e(1,0)\) и \(\Delta_e(1,1)\) нулевые по равенству поперечных рангов. Тогда \(\alpha_e=\beta_e=0\).
+
+\sect{Предположение \(r=5\)}
+При \(r=5\) пучок регулярен в каждом весе. Из (1) следует, что прямая \(ke\) — корень определителя кратности хотя бы четыре. Каждая из трёх остальных прямых над \(\F\) даёт невырожденную форму. Вне \(ke\) возможен лишь один простой корень, и он не определён над \(\F\).
+\newpage
+\hdr{Противоречие для регулярного пучка}
+По R2, с. 2–3, на \(E=L/(H\oplus\bigoplus D_e)\) подалгебра \(H\oplus\bigoplus D_e\) сохраняет все формы \(\omega_\xi\), заданные на противоположных весах блоками \(A_e^\xi\). Выберем \(\xi\) вне конечного множества вырожденных направлений и вектор \(\eta\), линейно независимый с \(\xi\). Определим оператор \(C_0\) на \(E\) равенством
+\[
+             \omega_\eta(v,w)=\omega_\xi(C_0v,w).
+\]
+Он сохраняет веса и самосопряжён относительно \(\omega_\xi\) по кососимметрии обеих форм. Действия всех \(x\in D_a\) коммутируют с \(C_0\) по инвариантности и невырожденности \(\omega_\xi\).
+
+\sect{Общие собственные значения}
+На \(E_e\) собственное значение \(\mu\) соответствует корню \(k(\eta-\mu\xi)\) определителя (1) с той же алгебраической кратностью. Для двух независимых весов \(e,g\) направления \(ke,kg\) различны, и ни одно из них не является корнем у другого веса. Поэтому общий спектр на \(E_e,E_g\) содержит не более одного значения, простого в обоих пространствах.
+
+Оператор действия \(x\in D_a\) из \(E_e\) в \(E_{a+e}\) при независимых \(a,e\) сохраняет обобщённые собственные значения. Если он ненулевой, его образ есть единственная собственная прямая в \(E_{a+e}\), соответствующая корню вне четырёх направлений над \(\F\).
+
+\sect{Два действия на одном векторе}
+Все \(D_e\) ненулевые, так как \(s=5\) и по R1 \(3\mid n\). По лемме об идеале и сопряжённости из R2, с. 2–3, для каждой независимой пары \(a,e\) имеем \(D_a E_e\ne0\). Берём независимые \(a,b\) и полагаем \(c=a+b,\ w=b-a\). Выбираем \(x\in D_a,\ y\in D_b\) с ненулевыми действиями
+\[
+                   X:E_c\to E_w,\qquad Y:E_c\to E_{-w}.
+\]
+Их образы — противоположные простые собственные прямые. Они совершенно спарены формой \(\omega_\xi\), так как обобщённые собственные пространства разных значений ортогональны и \(\omega_\xi\) невырождена. То же верно для \(\omega_c\), поскольку веса \(c,w\) независимы и \(r=5\). Действительно, на собственном пространстве любая форма пучка кратна \(\omega_\xi\), а кратность для направления \(c\) ненулевая.
+
+Возьмём \(v\in E_c\) вне обоих ядер. Тогда \(\omega_c(Xv,Yv)\ne0\). С другой стороны, \([x,y]\in D_c\subseteq K_c\), откуда \([[x,y],L_c]\subseteq K_{-c}\) по идеальности \(R_c\). Из инвариантности следует
+\[
+             2\omega_c(Xv,Yv)=\omega_c([X,Y]v,v)=0 .
+\]
+Это противоречие исключает \(r=5\). Здесь достаточно попадания в \(K_{-c}\), равенство \(K_{-c}=D_{-c}\) не использовано. \done
+\newpage
+\hdr{Что известно о сингулярном пучке}
+\sect{Явный вид переменного ядра}
+При \(r=4\) из (1) следует \(\Delta_e=0\). Для каждого \(t\in k\) ранг \(A+tB_e\) равен четырём, поскольку смешанные блоки по-прежнему имеют ранг два. У формы \(B_e\) ранг три. Опишем левые ядра в обозначениях с. 1, записывая векторы строками.
+
+Возьмём ненулевую строку \(p\) длины три с \(pF=0\). Она определена с точностью до множителя. Вектор \((z,v)\) из левого ядра удовлетворяет
+\[
+             vF=0,\qquad zC+v(G+tB_0)=0.
+\]
+Ненулевое решение имеет \(v\ne0\) ввиду полного ранга \(C\). Нормируем \(v=p\). Тогда \(z\) единственно. Решения при \(t=0,1\) дают строки \(z_0,z_1\) с
+\[
+               z_0 C=-pG,\qquad z_1 C=-p B_0,\qquad z_1\ne0 .
+\]
+Здесь \(z_1\) — разность решений при 1 и 0. Ненулевость следует из обратимости \(B_0\). Для всех \(t\) получаем
+\[
+        \ker_{\rm left}(A+tB_e)=k\big((z_0,p)+t(z_1,0)\big).
+\]
+Таким образом, переменные ядра порождают плоскость в \(E_e\), пересекающую \(J_e\) по прямой \(k(z_1,0)\). Замена поперечной метки \(f\) на \(\alpha f+\beta e\) при \(\alpha\ne0\) лишь меняет параметр аффинно. Поэтому плоскость и прямая определены независимо от такого выбора. Справа применяется транспонированная матрица.
+
+\sect{Итог редукции}
+\boxnote{\term{Для ветви \(d_*=7\) при гипотезах шагов 10–11 получена развилка.}
+\begin{itemize}
+\item При \(n=3\) на торе с четырьмя семимерными факторами \(D_e=0\). По R1 имеем \(\dim L=25\) или \(26\).
+\item При \(n>3\) на общем торе \(s=5,\ m=0,\ r=4\), \(\dim D_e=n-5\) и \(3\mid n\). В частности, \(n\ge6\).
+\end{itemize}}
+\sect{Следующая задача}
+Исследовать, как скобки и сдвиги тора действуют на полученных прямых и плоскостях. Нужна оценка размерности самих \(D_e\). Прежняя оценка \(h,n\le7\cdot3^{6r-2}\) в R1–R4 не используется и пока не восстановлена.
+\src{Контроль зависимости — R1 даёт \(m=0\) и \(s\le5\), R2 даёт общий тор и исключает \(s=3\), R3 исключает \(s=4\). Исходный перечень программы шага 22 не требуется.}
+\end{document}
