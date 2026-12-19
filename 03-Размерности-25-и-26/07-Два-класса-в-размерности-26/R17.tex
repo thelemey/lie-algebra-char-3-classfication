@@ -1,0 +1,418 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 03 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R17}
+\newcommand{\running}{Два класса в размерности 26}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\start
+\hdr{Два класса в размерности 26}
+\boxnote{\term{Утверждение R17.} В условиях R14, то есть при абсолютном торальном ранге два, \(d_*=7,\ n=3,\ \dim L=26\) и структурных предпосылках шагов 10–11, имеются ровно два класса изоморфизма простых алгебр Ли над алгебраически замкнутым полем \(k\) характеристики 3. Представители в обозначениях ниже — \(B00\) и \(B01\).}
+
+\sect{От поперечных модулей к скобке}
+По R14–R16 при подходящем выборе сечения и его базиса имеем \(L=M\oplus U\oplus V\), где \(M=\PP\), а \(U,V\) просты размерности девять. Метка \(Aij\) означает \(U=A_i,\ V=A_j^\ast\), аналогично для \(B,T\). Метка обозначает сначала пару, затем нормированную таблицу, если она существует. Повторения намеренны.
+
+Для каждой пары вычисляем три пространства эквивариантных отображений
+\[
+ P_0=\Hom_M(\Lambda^2 U,V),\quad Q_0=\Hom_M(\Lambda^2 V,U),\quad
+ R_0=\Hom_M(U\otimes V,M).
+\]
+Вначале диагонализируем \(H\) из R16. Система для тензора \(f\) составлена на всех парах аргументов и всех восьми генераторах \(g\) по правилу
+\[
+                f(gx,y)+f(x,gy)=g f(x,y).
+\]
+После отбора по весу остаются соответственно \(108,108,216\) переменных. Для смешанной скобки это \(27(2+3+3)\). Получаем таблицу размерностей.
+\[
+ \begin{array}{l|ccc|r}
+    \text{пары}& \dim P_0 & \dim Q_0 & \dim R_0& \text{число}\\ \hline
+    A00,\ B11,\ T00,\ T11,\ T22&0&0&1&5\\
+    A11,\ B00&1&1&2&2\\
+    A01,\ A10,\ B01,\ B10&1&1&1&4\\
+    Tij,\ i\ne j&1&1&1&6
+ \end{array}
+\]
+В первой строке образ смешанной скобки центральный. Тогда \(kZ+U+V\) — собственный идеал. Также нарушается (1) из R14. Осталось двенадцать пар.
+
+\sect{Поле вычислений}
+После нормировок R16 все записи матриц лежат в \(\F\). Для линейных систем ранги сохраняются над \(k\) по минорам. Переход от произвольных параметров к этим случаям доказан в R16, с. 6. Ниже проверяются и ограничения Якоби, и обычные изоморфизмы алгебр без требования сохранять выбранное сечение.
+\src{Воспроизводимый расчёт на с. 5–9 использует функции из R15. Основа вычислений — Lie26\_char3.py и Lie26\_steps31\_32.py из архива.}
+\newpage
+\hdr{Якоби, простота и торальный ранг}
+Для одной из двенадцати пар возьмём образующие \(p,q\) первых двух пространств и базис \((r_l)\) третьего. Пишем скобки как \(\alpha p,\beta q,\sum_l c_l r_l\). Якоби на \(u,u'\in U,\ v\in V\) линейно по неизвестным \((c_l,\alpha\beta)\)
+\[
+ \sum_l c_l\big(r_l(u',v)u-r_l(u,v)u'\big)+
+             \alpha\beta\, q(p(u,u'),v)=0 .                         \tag{1}
+\]
+На с. 6 вычисляется одномерное ядро с последней координатой 1 у нормированного вектора \((w_l,1)\). Отображение \(r=\sum_l w_l r_l\) сюръективна на \(M\). При \(\alpha\beta=0\) смешанная скобка нулевая, и \(U+V\) есть идеал. В остальных случаях она равна \(\alpha\beta r\). Масштабируя базисы \(U,V\) на \(s,t\) с \(s^3=(\alpha^2\beta)^{-1},\ t=\alpha s^2\), получаем \(p,q,r\).
+
+\boxnote{Для каждой нормированной таблицы проверена вся циклическая сумма \([[e_i,e_j],e_k]\) на \(26^3\) упорядоченных тройках. Это включает все \(\binom{26}{3}=2600\) троек различных индексов с точностью до перестановки. Тем самым условие (1) с ненулевой последней координатой даёт ровно одну таблицу для фиксированной пары.}
+
+\sect{Простота}
+Для построенных модулей соотношения проверяются непосредственно. Они просты, поскольку доказательство R16 требует от простого подфактора с \(Z=1\) уже девяти измерений. Центр \(kZ\) действует нетривиально. Модуль \(U\) точен, так как идеал \(M\), не содержащий \(Z\), либо нулевой, либо даёт расщепление расширения простого \(M/kZ\), исключённое для \(\PP\) по (2) R14. Любой идеал \(L\) распадается по трём собственным значениям \(\ad Z\). Из ненулевой части в \(M\) он получает \(U\) по точности и простоте. Из \(U\) или \(V\) он получает всё \(M\) по сюръективности смешанной скобки, а затем всё \(L\).
+
+\sect{Проверка принадлежности к ветви}
+Ранг присоединённых матриц вместе с их кубами равен 26. Поэтому \(L\) ограничиваема по формуле куба суммы. Независимые \(H,Z\) действуют диагонализируемо и образуют тор с централизатором \(kH+kZ\). Восемь ненулевых весов имеют размерность три. Внутренний оператор общего элемента этого тора имеет двумерный централизатор в оболочке. По открытому условию на три степени из R13, с. 2, абсолютный ранг равен двум. На любом двумерном торе кратности сохраняются по R13, с. 3. В каждом сечении размерности восемь прямая ядра веса в этом внутреннем торе центральна. Поэтому \(d_*\le7\), а сечение \(M\) даёт равенство.
+\newpage
+\hdr{Смена сечения и обычные изоморфизмы}
+При смене сечения нужно заново сравнить обе девятимерные компоненты. В таблице \(J\) обозначает матрицу из восьми строк длины 26, записанную на с. 7 по данным шагов 31–32. Строки задают элементы нормированной алгебры в порядке \(H,Z,X,Y,P,Q,R,S\). Пусть \(C\) — матрица замены \(x\mapsto y,\ y\mapsto-x\) в этом порядке. Для \(t\ne0\) заменяем \(J\) на
+\[
+     J'=(I+tG_R^{\mathsf T}+2t^2(G_R^{\mathsf T})^2)\,C J,
+                 \qquad G_R=\ad_M R .
+\]
+Это смена базиса с помощью \(E_R(t)\) из R16. При \(t=0\) оставляем \(J'=J\).
+\[
+ \begin{array}{c|r|c|c|c}
+ \text{таблица}&t&\text{новый }U&\text{новый }V^\ast&\text{цель}\\ \hline
+ A01&-1&T_0&T_2&T02\\
+ A10&1&T_2&T_0&T20\\
+ A11&0&B_0&B_0&B00\\
+ B01&-1&T_2&T_0&T20\\
+ B10&1&T_0&T_2&T02
+ \end{array}
+\]
+\sect{Что именно подтверждают строки}
+На с. 7–8 проверены ранг восемь матрицы \(J'\) и все скобки её строк. Для новой второй строки \(Z'\) вычислены собственные пространства действия с размерностями \(8,9,9\) при значениях \(0,1,-1\). Первое совпадает с новым сечением. На втором и на двойственном к третьему решены линейные уравнения сплетения \(F A_g=B_gF\) для всех \(g\in M\), причём каждая найденная матрица \(F\) обратима. Поэтому к этой градуировке применим расчёт с. 2. Простота исключает нулевую последнюю координату в (1). Так получаются указанные изоморфизмы.
+
+По R16, с. 6, все \(Tij\) с разными индексами эквивалентны с помощью общего сдвига и смены знака. После такого перехода снова действует единственность таблицы со с. 2. В результате имеем не более двух классов.
+\boxnote{\[
+ \begin{array}{c|l}
+ \text{представитель}&\text{таблицы}\\ \hline
+ B00&B00,\ A11\\
+ B01&B01,\ B10,\ A01,\ A10,\ T01,\ T02,\ T10,\ T12,\ T20,\ T21
+ \end{array}
+\]}
+\src{Условие на один куб генератора нового сечения само по себе не доказывает изоморфизм. Здесь для всех пяти переходов проверены оба сплетающих оператора.}
+\newpage
+\hdr{Как различить две алгебры над \(k\)}
+Для \(f\in L^\ast\) обозначим \(B_f(x,y)=f([x,y])\). Минимальный ранг \(B_f\) по всем \(f\ne0\) инвариантен при изоморфизмах. Используем базис, вычисленный на с. 5–6, с нумерацией от нуля.
+\[
+ \begin{array}{c|l|c}
+ & f & \rank B_f\\ \hline
+ B00 & e_1^\ast+e_8^\ast+e_9^\ast-e_{10}^\ast-e_{17}^\ast-e_{18}^\ast+e_{19}^\ast&4\\
+ B01 & e_1^\ast&6
+ \end{array}
+\]
+\sect{Нижняя оценка для \(B01\)}
+На с. 8 дана целочисленная градуировка \(L=\bigoplus_{j=-3}^3 L_j\). При \(a_{ikj}\ne0\), где \(a_{ikj}\) есть коэффициент выхода \(k\) в \([e_i,e_j]\), проверяется \(w_i+w_j=w_k\) в целых числах. Пусть \(f=\sum f_j\), где \(f_j\) поддержан на \(L_j\), и \(m\) — младший индекс с \(f_m\ne0\). Преобразование \(e_i\mapsto t^{w_i}e_i\) при \(t\ne0\) есть автоморфизм. Поэтому форма для \(\sum t^{j-m} f_j\) имеет тот же ранг, что и \(B_f\). При \(t=0\) ранг может только уменьшиться по минорам. Достаточно доказать нижнюю оценку для однородных функционалов.
+
+Для каждой степени выпишем все главные пфаффианы порядка шесть формы \(B_{f_j}\) как кубические многочлены от координат \(f_j\). Вычисляем коэффициенты разложением по разбиениям шести индексов на три пары со знаком перестановки. Деление на \(3!\) в характеристике три недопустимо. Получаем
+\[
+\begin{array}{c|rrrrrrr}
+ j&-3&-2&-1&0&1&2&3\\ \hline
+ d_j=\dim L_j&1&3&6&6&6&3&1\\
+ \text{ранг пфаффианов}&1&10&56&56&56&10&1
+\end{array}
+\]
+Ранг равен \(\binom{d_j+2}{3}\). Таким образом, в линейной оболочке этих пфаффианов есть куб каждой координаты. При \(f_j\ne0\) хотя бы один пфаффиан ненулевой и ранг формы не ниже шести. Это доказательство работает над любым расширением \(\F\).
+
+\boxnote{Для \(B01\) минимум равен шести, для \(B00\) он не выше четырёх. Следовательно, классы различны. Вместе с R14–R16 и с. 1–3 получена ровно одна алгебра каждого из двух типов в рассматриваемой ветви и размерности. \done}
+\src{Дополнительно на с. 9 первая таблица явно отождествлена с контактной моделью. Для различения классов этот расчёт не требуется.}
+\newpage
+\hdr{Матрицы семи модулей}
+Код на с. 5–9 продолжает программу из R15 в том же процессе Python 3 с NumPy. Все блоки выполняются подряд с включёнными проверками.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+# Continue the code of R15. The order is H,Z,X,Y,P,Q,R,S.
+mon = [(1,1),(0,0),(1,0),(0,1),(2,0),(0,2),(2,1),(1,2)]
+G = np.zeros((8,8,8),int)
+for a,(i,j) in enumerate(mon):
+    for b,(l,m) in enumerate(mon):
+        pos = (i+l-1,j+m-1)
+        if pos in mon: G[a,mon.index(pos),b] = (i*m-j*l)%3
+I = np.eye(3,dtype=int)
+O = 0*I
+D = np.array([[0,1,0],[0,0,2],[0,0,0]])
+def mult(c): return np.array([[0,0,c],[1,0,0],[0,1,0]])
+K = np.kron
+
+def build(x,p,q,h,r,s):
+    y = -D
+    R = K(x@x@y-x,I)+K(y,p)-K(x,h)+K(I,r)
+    S = K(x@y@y-y,I)+K(x,q)-K(y,h)+K(I,s)
+    return np.array([K(x@y+I,I)+K(I,h),K(I,I),K(x,I),K(y,I),
+                     K(x@x,I)+K(I,p),K(y@y,I)+K(I,q),R,S])%3
+
+def alpha(i):
+    x=mult(1)
+    p,r=-x,D
+    return build(x,p,-r+p@r@r+i*p@p,-I-p@r,r,-r@r+i*p)
+
+def special(t):
+    x,p,h=mult(0),mult(1),np.diag([0,1,2])
+    Y=-K(D,I)+K(x,p@p@h)+t*K(I,p)
+    Q=K(I,p@p@(h@h-h))-2*K(D@D,I)+K(x@D,p@p@h)+t*K(D,p)
+    return np.array([K(I,h)-K(x@D,I),K(I,I),K(x,I),Y,K(I,p),Q,
+                     -K(D,p),K(D,h)-2*K(x@D@D,I)])%3
+x=mult(0)
+idx=[4,0,5]
+p,h,q=[G[i][idx][:,idx] for i in idx]
+mods={'A':[alpha(0),alpha(1)],
+      'B':[build(x,x@x,D@D,I-x@D,x,D),build(x,p,q,h,O,O)],
+      'T':[special(i) for i in range(3)]}
+
+def diag(u):
+    J=np.eye(9,dtype=int)
+    assert all(len(ker(u[0]-i*J))==3 for i in range(3))
+    C=np.vstack([ker(u[0]-i*J) for i in range(3)]).T
+    B=ker(np.hstack((C,-J)))[:,:9].T
+    assert not ((B@C-J)%3).any()
+    return B@u@C%3
+\end{verbatim}
+}
+\newpage
+\hdr{Эквивариантность и тождество Якоби}
+В массиве \texttt{A} идут два аргумента, затем результат. В \texttt{D} результат стоит между аргументами. В словаре \texttt{cases} сохраняются двенадцать таблиц.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def table(a,b,name):
+    for M in (a,b):
+        for i,j in product(range(8),repeat=2):
+            z=np.einsum('s,sij->ij',G[i,:,j],M)
+            assert not ((M[i]@M[j]-M[j]@M[i]-z)%3).any()
+    u,v=diag(a),dual(diag(b))
+    P,Q,R=hom(u,u,v,True),hom(v,v,u,True),hom(u,v,G)
+    print(name,len(P),len(Q),len(R))
+    if name in ['A00','B11','T00','T11','T22']:
+        assert (len(P),len(Q),len(R))==(0,0,1)
+        assert not R[:,:,:,[0,2,3,4,5,6,7]].any()
+        return None
+    assert len(P)==len(Q)==1
+    assert len(R)==1+int(name in ['A11','B00'])
+    P,Q=P[0],Q[0]
+    eq=[]
+    for r in R:
+        k=np.einsum('jka,ami->ijkm',r,u)
+        eq.append((k-k.swapaxes(0,1)).ravel())
+    eq.append(np.einsum('ijl,lkm->ijkm',P,Q).ravel())
+    w,=ker(np.array(eq).T)
+    assert w[-1]==1
+    r=np.einsum('a,aijk->ijk',w[:-1],R)%3
+    assert len(ker(r.reshape(-1,8)))==0
+    g,i,j=slice(8),slice(8,17),slice(17,26)
+    A=np.zeros((26,26,26),int)
+    A[g,g,g]=G.transpose(0,2,1)
+    for l,m,n,t in [(g,i,i,u.transpose(0,2,1)),
+                    (g,j,j,v.transpose(0,2,1)),(i,j,g,r)]:
+        A[l,m,n]=t
+        A[m,l,n]=-t.swapaxes(0,1)
+    A[i,i,j],A[j,j,i]=P,Q
+    assert not ((A+A.swapaxes(0,1))%3).any()
+    C=np.einsum('ijl,lkm->ijkm',A,A)
+    assert not ((C+C.transpose(1,2,0,3)+C.transpose(2,0,1,3))%3).any()
+    D=A.transpose(0,2,1)%3
+    assert len(ker(D.reshape(26,-1).T))==0
+    assert len(ker(np.vstack((D,D@D@D%3)).reshape(52,-1).T))==26
+    return D
+
+cases={}
+for tag,ms in mods.items():
+    for i,j in product(range(len(ms)),repeat=2):
+        name=tag+str(i)+str(j)
+        d=table(ms[i],ms[j],name)
+        if d is not None: cases[name]=d
+assert len(cases)==12
+\end{verbatim}
+}
+\newpage
+\hdr{Координаты новых сечений}
+Каждая строка данных после склейки содержит восемь строк матрицы \(J\) по 26 цифр в порядке базиса со с. 3.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+raw={
+'A01': (
+    '0001002011000110100000000001010020000000000000000000'
+    '0000000011000110100000000001010020000000000011201110'
+    '0000000000000000000000201201010020220212002022102220'
+    '0000000020020102000000201200020010110001101021112022'
+),
+'A10': (
+    '0001002012011002200000000001010020000000000000000000'
+    '0000000012011002200000000001010020000000000022100211'
+    '0000000000000000000102020101010020220212002011200122'
+    '0000000000021010000102020100020010120110022020121100'
+),
+'A11': (
+    '0000210200000000000000000001001201000000000000000000'
+    '0000000000000000001202212200000000120202002000000000'
+    '0000000020122202200000000000000000000000000102220222'
+    '0000000000000000000011101200000000000120222000000000'
+),
+'B01': (
+    '0001002021010001100000000001010020000000000000000000'
+    '0000000021010001100000000001010020000000000020101011'
+    '0000000000000000000201010201010020020201012010202022'
+    '0000000000011010000201010200020010210100011012211101'
+),
+'B10': (
+    '0001002002020020200000000001010020000000000000000000'
+    '0000000002020020200000000001010020000000000002010100'
+    '0000000000000000000000102101010020000020200001020200'
+    '0000000020010102000000102100020010020200202011211020'
+),
+}
+
+def intertwine(A,B):
+    J=np.eye(9,dtype=int)
+    W=np.stack([K(y,J)-K(J,x.T) for x,y in zip(A,B)])
+    f,=ker(W.reshape(-1,81))
+    f=f.reshape(9,9)
+    assert len(ker(f))==0 and not ((f@A-B@f)%3).any()
+    return f
+
+def module_at(D,e):
+    V=ker(D[1]-e*np.eye(26,dtype=int))
+    assert len(V)==9
+    L=np.einsum('ijk,lk->ilj',D,V)
+    W=ker(np.vstack((V,L.reshape(72,26))).T)
+    assert len(W)==72
+    u=-W[:,:9].reshape(8,9,9).transpose(0,2,1)%3
+    assert not ((L-u.transpose(0,2,1)@V)%3).any()
+    return u if e==1 else dual(u)
+\end{verbatim}
+}
+\newpage
+\hdr{Как сравниваются компоненты}
+После проверки сечений задаём функционалы и градуировку со с. 4.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def section(a,J,target):
+    assert not len(ker(J.T))
+    D=np.einsum('mi,ijk->mjk',J,a)%3
+    w=np.einsum('ijk,lk->ilj',D,J)
+    assert not ((w-np.einsum('ikj,kl->ijl',G,J))%3).any()
+    assert len(ker(D[1]))==8
+    for e,i in zip([1,-1],target[1:]):
+        intertwine(module_at(D,e),mods[target[0]][int(i)])
+
+rot=np.eye(8,dtype=int)[[0,1,3,2,5,4,7,6]]
+rot=rot*np.array([-1,1,1,-1,1,1,-1,1])[:,None]
+data={'A01':(-1,'T02'),'A10':(1,'T20'),'A11':(0,'B00'),
+      'B01':(-1,'T20'),'B10':(1,'T02')}
+for name,(t,target) in data.items():
+    J=np.array(list(map(int,raw[name]))).reshape(8,26)
+    if t:
+        R=G[6].T
+        J=(np.eye(8,dtype=int)+t*R+2*t*t*R@R)@rot@J%3
+    section(cases[name],J,target)
+
+def rank(B): return len(B[0])-len(ker(B))
+v=np.zeros(26,int)
+v[[1,8,9,10,17,18,19]]=[1,1,1,-1,-1,-1,1]
+assert rank(np.einsum('k,ikj->ij',v,cases['B00']))==4
+a=cases['B01']
+assert rank(a[:,1,:])==6
+w=np.array([0,0,-1,1,-2,2,-1,1,0,0,0,1,1,-2,2,-1,-1,-3,0,
+            3,-1,2,-1,1,-2,1])
+i,k,j=np.nonzero(a)
+assert np.all(w[i]+w[j]==w[k])
+\end{verbatim}
+}
+\sect{Контактная реализация \(B00\)}
+В \(k[x,y,t]/(x^3,y^3,t^3-1)\) берём линейную оболочку мономов с показателями от нуля до двух, кроме \(x^2y^2t^2\). Для \(D(f)=2f-xf_x-yf_y\) задаём
+\[
+ [f,g]=D(f)g_t-f_tD(g)+f_xg_y-f_yg_x .
+\]
+Замена \(t=1+u\) даёт ту же модель с \(u^3=0\). На с. 9 проверяется, что коэффициент исключённого монома всегда нулевой. В начале нового базиса стоят \(x^l y^m t^{(l+m+1)\bmod 3}\) в порядке списка \texttt{mon}. На этих восьми векторах \(F\) задана единичной матрицей, на остальных компонентах берутся сплетающие операторы с указанными знаками.
+\newpage
+\hdr{Пфаффианы и контактная модель}
+Первая часть вычисляет ранги со с. 4. Вторая проверяет изоморфизм \(F\) на всех парах векторов базиса.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+from itertools import combinations_with_replacement as cwr
+from math import comb
+
+def pfaffians(m):
+    n=len(m)
+    cols={v:i for i,v in enumerate(cwr(range(n),3))}
+    edges={}
+    for i,j in combinations(range(26),2):
+        x=m[:,i,j]
+        if x.any(): edges[i,j]=[(l,x[l]) for l in np.flatnonzero(x)]
+    rows={}
+    for b,c,d in combinations(edges,3):
+        v=b+c+d
+        if len(set(v))!=6: continue
+        sign=(-1)**sum(v[i]>v[j] for i,j in combinations(range(6),2))
+        key=tuple(sorted(v))
+        if key not in rows: rows[key]=np.zeros(len(cols),int)
+        f=rows[key]
+        for (i,x),(j,y),(k,z) in product(edges[b],edges[c],edges[d]):
+            f[cols[tuple(sorted((i,j,k)))]]+=sign*x*y*z
+    R=rank(np.array(list(rows.values())))
+    assert R==len(cols)==comb(n+2,3)
+    print(n,R)
+for g in range(-3,4):
+    pfaffians(a.transpose(1,0,2)[w==g])
+print('R17 OK')
+
+# Contact table, t^3=1. The last monomial is omitted.
+labels=list(product(range(3),repeat=3))[:-1]
+b=np.zeros((26,26,26),int)
+for i,(l,m,t) in enumerate(labels):
+    for j,(u,v,z) in enumerate(labels):
+        for h,k,d,c in [(l+u,m+v,t+z-1,(2-l-m)*z-(2-u-v)*t),
+                        (l+u-1,m+v-1,t+z,l*v-m*u)]:
+            if d<0 or max(h,k)>2 or min(h,k)<0: continue
+            key=(h,k,d%3)
+            if key in labels: b[i,labels.index(key),j]+=c
+            else: assert c%3==0
+b%=3
+ids=[labels.index((l,m,(l+m+1)%3)) for l,m in mon]
+ids += [i for j in [1,2] for i,x in enumerate(b[ids[1]].diagonal())
+        if x==j]
+assert len(set(ids))==len(ids)==26
+b=b[ids][:,ids][:,:,ids]
+a=cases['B00']
+F=np.eye(26,dtype=int)
+for sl,c in [(slice(8,17),1),(slice(17,26),-1)]:
+    F[sl,sl]=c*intertwine(a[:8,sl,sl],b[:8,sl,sl])
+L=np.einsum('mi,ikj,jn->mkn',F.T,b,F)
+assert not ((L-np.einsum('ki,min->mkn',F,a))%3).any()
+print('Contact OK')
+\end{verbatim}
+}
+\end{document}

@@ -1,0 +1,301 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 03 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R15}
+\newcommand{\running}{Исключение сечения \(\slthree\) в размерности 26}
+\begin{document}
+\start
+\hdr{Почему сечение \(\slthree\) невозможно}
+\boxnote{\term{Утверждение R15.} В условиях R14 ни одно из четырёх выбранных сечений не изоморфно \(\slthree(k)\). Следовательно, все они изоморфны пуассоновой алгебре \(\mathcal P\) из R14. Восстанавливаем аргумент шагов 35–36 и исправляем применение куба \(B\) на с. 2.}
+
+\sect{Выбор координат}
+Предположим \(M=\slthree\). Центр \(kI\) лежит в \(H\), и \(I\) действует на \(U,V\) скалярами \(\lambda,-\lambda\), где \(\lambda\ne0\) по R14. В \(H\) можно выбрать \(h=\operatorname{diag}(1,-1,0)\) в подходящем базисе. Действительно, класс нормированного подъёма диагонали удовлетворяет \(\bar h^{[3]}=\bar h\) по точности присоединённого действия фактора. Вычитая скаляр, получаем \(h^3=h\). След нулевой, матрица нескалярна, значит, её собственные значения попарно различны.
+
+Пусть простой подфактор одного из \(U,V^\ast\) имеет ненулевой \(3\)-характер \(\xi\), определённый как в R11 по матричному кубу. Запишем \(\xi(z)=\tr(Dz)\), где \(D\) определена по модулю скаляров. Обозначим
+\[
+        (F,X,Y,A,B,C)=(E_{21},E_{31},E_{32},E_{12},E_{23},E_{13}).
+\]
+Временно изменим базис в \(k^3\) для вычисления подфактора, сохраняя обозначения матричных единиц и диагонали \(h\). Добьёмся \(\xi(X)=1,\ \xi(F)=\xi(Y)=0\). Выберем \(v_1=Dv_3\) вне \(kv_3\), линейную форму \(f\) со значениями \(1,0\) на \(v_1,v_3\) и \(0\ne v_2\in\ker f\cap\ker(fD)\). Так как \(fD(v_3)=1\), эти векторы образуют базис и дают нужные три координаты.
+
+\sect{Девятимерный подфактор}
+На нём \(X^3=1,\ Y^3=F^3=0,\ [Y,F]=X\). В \(W=\ker Y\) оператор \(X\) циклически сдвигает собственные значения \(h\) на \(-1\), а \(h\) диагонализируем по \(h^3-h=\xi(h)^3\). Сумма \(W+FW+F^2W\) прямая по применению \(Y^2,Y\), поскольку \(Y^2F^2|_W=2X^2\). Значит, размерность не меньше девяти. Это весь модуль, и на \(W\)
+\[
+   h|_W=H_0=\operatorname{diag}(u,u-1,u-2),\qquad
+   Xw_i=w_{i+1}\quad(i\in\F).
+\]
+\src{В обоих случаях \(U\) и \(V^\ast\) получают один и тот же характер по нулевым ядрам смешанной скобки и тождеству кубов из R11, с. 5.}
+\newpage
+\hdr{Характер ранга один}
+Из \([Y,A]=0,\ [X,A]=Y\) следует \(A|_W=tX\) по весу. Из \([Y,B]=I-h,\ [X,B]=-F\) находим
+\[
+    B|_W=dX+Fg,\qquad g=X^{-1}(\lambda-H_0).
+\]
+Действительно, \(B-Fg\) переводит \(W\) в себя и там коммутирует с \(X\), поскольку \([X,g]=-1\). Вес равен \(-1\). Используя \([A,F]=h,\ [B,F]=0,\ [A,B]=C\), получаем \(C|_W=H_0g-tF\). Положим \(c=H_0g\). Подстановка в \([A,C]=0\) и проекция \([B,C]=0\) на \(W\) при \(t=0\) дают последовательно
+\[
+ t([X,c]-H_0)=t\lambda=0,\qquad
+ d([X,c]+Xg)=2d\lambda=0 .
+\]
+Здесь использованы \([X,c]=H_0+\lambda\), \([C,F]=-B\). Следовательно, \(t=d=0\).
+
+\boxnote{\term{Исправление шага 35.} Из \(B|_W=Fg\) не следует \(BW=0\), как утверждалось в архивной рукописи. Для \(w\in W\) по \([B,F]=0\) и \(gW\subseteq W\) имеем \(B^j w=F^j g^j w\). Поэтому \(B^3W=0\). Матричный куб \(E_{23}\) нулевой и скалярная разность кубов даёт \(\xi(B)=0\). Для \(A\) достаточно \(AW=0\).}
+
+После вычитания \(D_{22}I\) из \(D\) получаем
+\[
+ D=\begin{pmatrix}p&0&1\\0&0&0\\q&0&r\end{pmatrix},\qquad
+ p^3=u^3-u,\quad r^3=\lambda^3-\lambda-p^3,\quad q^3=p^3r^3 .
+\]
+Последнее равенство следует из \(C^3|_W=c^3\) умножением трёх коэффициентов цикла. Значит, \(q=pr\). Матрица ранга один сопряжена с \(E_{13}+\tr(D)E_{33}\) по жордановой форме. Вновь применяем вычисление с. 1–2, теперь с \(u=0\). Все матрицы восстанавливаются по их значениям на \(W\) и коммутаторам с \(F\).
+
+\sect{Образ смешанной скобки}
+В этой форме \(\Hom_M(U\otimes U^\ast,M)\) состоит из спаривания со значениями в \(kI\). Для \(h,F,X,Y,A\) система оставляет четыре параметра. На этом ядре оставшиеся строки линейны по \(\lambda\). Три из них равны \(e_1,e_3,\lambda e_2\) в нумерации с единицы, четвёртая колонка нулевая. Расчёт приведён на с. 4–6. Тогда \(kI+U+V\) — собственный идеал. Значит, все простые подфакторы имеют нулевые характеры.
+\newpage
+\hdr{Ограниченные подфакторы}
+Теперь \(\lambda^3=\lambda\). Меняя \(U,V\) местами, добьёмся \(\lambda=1\). На простом подфакторе \(U\) или \(V^\ast\) старший вектор убивается верхними матричными единицами. Его веса на \(h,h-I\) равны \((1,0),(0,2)\) или \((2,1)\). Как в R14, с. 4, каждому весу соответствует единственная простая голова. Их реализуют
+\[
+     N=k^3,\qquad B=\operatorname{Sym}^2 N^\ast,\qquad
+                  (\Lambda^2 B)^\ast
+\]
+соответственно. Размерности порождённых ассоциативных алгебр равны \(9,36,225\) по с. 5, что доказывает простоту и после расширения поля. Последний модуль имеет размерность 15 и не подходит.
+
+\sect{Четыре нулевых пространства}
+На с. 6 проверены следующие равенства, в том числе при замене обоих модулей на двойственные.
+\[
+ \begin{aligned}
+ \Hom_M(\Lambda^2 B,N^\ast)&=\Hom_M(\Lambda^2 B,B^\ast)=0,\\
+ \Hom_M(\operatorname{Sym}^2 N\otimes B^\ast,N)
+          &=\Hom_M(N\otimes N^\ast,M/kI)=0 .
+ \end{aligned}
+\]
+Если \(B\subseteq U\), то \([B,B]=0\) по фильтрации \(V\) и первой строке. Но каждый вес \(h\) у \(B\) двумерен, что противоречит (1) из R14. Здесь возвращаемся к исходной диагонали с. 1. Аналогично \(B^\ast\) не вкладывается в \(V\).
+
+\sect{Исключение нерасщеплённого модуля}
+Берём \(N\subset U\). Эквивариантное отображение
+\[
+ V\longrightarrow\Hom_k(\operatorname{Sym}^2 N,N),\qquad
+ v\longmapsto f_v,\qquad f_v(x,y)=[[x,v],y]+[[y,v],x]
+\]
+ненулевое по R14, с. 1, на диагонали для весового \(0\ne x\in N\). Если в \(V\) есть фактор \(B^\ast\), то \(0\to N^\ast\to V\to B^\ast\to0\). На \(N^\ast\) отображение ненулевое по третьему равенству. По четвёртому \([N,N^\ast]\subseteq kI\), поэтому после масштабирования на \(N^\ast\) имеем \(f_v(x,y)=v(x)y+v(y)x\).
+
+Свёртка \(f_v\mapsto(x\mapsto\tr(y\mapsto f_v(x,y)))\) эквивариантна и на \(N^\ast\) равна \(4v=v\). Это ретракция, а её ядро даёт запрещённый подмодуль \(B^\ast\). Перестановка модулей исключает \(B\) в \(U\). Теперь \([U,V]\subseteq kI\) по фильтрациям и четвёртому равенству, что вновь даёт собственный идеал. \done
+\src{Проверки используют только ранги над \(\F\) и один минор с параметром \(\lambda\). Переход к произвольному \(k\) следует из неизменности рангов и условия \(\lambda\ne0\).}
+\newpage
+\hdr{Линейные системы над \(\F\)}
+На с. 4–6 дана одна программа для Python 3 с NumPy. Функция \texttt{ker} возвращает базис ядра по строкам. Для \texttt{hom} первый оператор диагонален. После отбора по весам применяются все уравнения эквивариантности.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+import numpy as np
+from itertools import product, combinations
+
+def ker(A):
+    original = np.asarray(A, dtype=int)
+    A = np.asarray(A, dtype=np.int64) % 3
+    n, m = A.shape
+    p = []
+    i = 0
+    for j in range(m):
+        c = np.flatnonzero(A[i:, j])
+        if not len(c):
+            continue
+        A[[i, i + c[0]]] = A[[i + c[0], i]]
+        if A[i, j] == 2:
+            A[i] = -A[i] % 3
+        v = np.flatnonzero(A[:, j])
+        v = v[v != i]
+        A[v] = (A[v] - A[v, j, None] * A[i]) % 3
+        p.append(j)
+        i += 1
+    free = np.delete(np.arange(m), p)
+    out = np.zeros((m, len(free)), dtype=int)
+    out[free] = np.eye(len(free), dtype=int)
+    out[p] = -A[:i, free]
+    assert not np.any(original @ out % 3)
+    return out.T % 3
+
+def hom(A, B, C, alt=False):
+    a, b, c = map(lambda x: x.shape[1], (A, B, C))
+    ijk = [(i,j,k) for i,j,k in product(range(a),range(b),range(c))
+           if (not alt or i<j)
+           and (A[0,i,i]+B[0,j,j]-C[0,k,k]) % 3 == 0]
+    t = np.zeros((len(ijk), a, b, c), int)
+    for l, (i, j, k) in enumerate(ijk):
+        t[l, i, j, k] = 1
+    if alt:
+        t -= t.transpose(0, 2, 1, 3)
+    eq = (np.einsum('sli,mljk->msijk', A, t)
+        + np.einsum('slj,milk->msijk', B, t)
+        - np.einsum('skl,mijl->msijk', C, t))
+    r = ker(eq.reshape(len(t), -1).T)
+    return np.einsum('lm,mijk->lijk', r, t) % 3
+\end{verbatim}
+}
+\src{Порядок индексов у оператора — номер генератора, выход, вход. У тензоров скобки первыми идут два входа. Эти функции используются также в R17.}
+\newpage
+\hdr{Простые модули и старшие веса}
+Проверяем кубы и соотношения, затем порождаем ассоциативную алгебру матриц из единицы последовательными левыми умножениями.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+I = np.eye(3, dtype=int)
+def e(i,j):
+    return np.outer(I[i-1], I[j-1])
+h = np.diag([1,-1,0])
+N = np.array([h,I,e(2,1),e(3,1),e(3,2),e(1,2),e(2,3),e(1,3)]) % 3
+def dual(a):
+    return -a.transpose(0,2,1) % 3
+def coords(m):
+    return [m[0,0]-m[2,2],m[2,2],m[1,0],m[2,0],m[2,1],m[0,1],m[1,2],m[0,2]]
+G = np.array([[coords(a@b-b@a) for b in N] for a in N]).transpose(0,2,1) % 3
+def square(a, alt=False):
+    n = len(a[0])
+    pairs = [(i,j) for i in range(n) for j in range(i+int(alt),n)]
+    out = np.zeros((8,len(pairs),len(pairs)),int)
+    for k,(i,j) in enumerate(pairs):
+        for r in range(n):
+            for x,y,v in [(r,j,a[:,r,i]),(i,r,a[:,r,j])]:
+                if x==y and alt:
+                    continue
+                m = pairs.index((min(x,y),max(x,y)))
+                out[:,m,k] += (-1 if alt and x>y else 1)*v
+    return out%3
+def check(a):
+    n = len(a[0])
+    assert np.array_equal(a[1],np.eye(n,dtype=int))
+    for i,b in enumerate(a):
+        assert not np.any((b@b@b - (b if i<2 else 0))%3)
+        for j,c in enumerate(a):
+            m = np.einsum('s,sij->ij',G[i,:,j],a)
+            assert not np.any((b@c-c@b-m)%3)
+    cols={}
+    def insert(v):
+        v=v.ravel()%3
+        for p,w in cols.items():
+            v=(v-v[p]*w)%3
+        if v.any():
+            p=np.flatnonzero(v)[0]
+            cols[p]=(v*v[p])%3
+    insert(np.eye(n,dtype=int))
+    todo=0
+    while todo<len(cols) and len(cols)<n*n:
+        u=list(cols.values())[todo].reshape(n,n)
+        todo+=1
+        for b in a:
+            insert(b@u)
+    print('dim, associative rank',n,len(cols))
+    assert len(cols)==n*n
+S=square(dual(N))
+D=square(S,True)
+for a in [N,S,dual(D)]:
+    check(a)
+    for i,j in product(range(3),repeat=2):
+        test=np.vstack([a[5],a[6],a[7],a[0]-i*a[1],
+                        a[0]-a[1]-j*a[1]])
+        if len(ker(test)):
+            print('highest',i,j)
+\end{verbatim}
+}
+\src{Ожидаемые ранги — \(9,36,225\), веса в том же порядке — \((1,0),(0,2),(2,1)\).}
+\newpage
+\hdr{Минор и нулевые пространства}
+Матрицы \texttt{mod(l)} аффинны по \(l=\lambda\) по формулам рекурсии. Три значения достаточны для соотношений степени не выше двух. Строки системы \texttt{eq} нумеруются с нуля.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+J=np.eye(9,dtype=int)
+E=np.eye(3,dtype=int)
+h=np.diag([0,-1,-2]);x=np.roll(E,1,axis=0)
+F=np.kron(np.roll(E,1,axis=0)@np.diag([1,1,0]),E)
+X=np.kron(E,x)
+Y=np.kron(np.diag([1,2],1),x)
+H=np.kron(E,h)+np.kron(np.diag([0,1,2]),E)
+def mod(l):
+ A,B,C=[J*0 for _ in range(3)]
+ B[3:6,:3]=x.T@(l*E-h)
+ C[:3,:3]=h@x.T@(l*E-h)
+ for j in [0,3]:
+  for a,b in [(A,H),(B,0*J),(C,-B)]:
+   a[:,j+3:j+6]=(F@a+b)[:,j:j+3]
+ return np.stack([H,l*J,F,X,Y,A,B,C])%3
+def eq(a,b,c,r):
+    w = (np.einsum('sli,mljk->msijk',a,r)
+       + np.einsum('slj,milk->msijk',b,r)
+       - np.einsum('skl,mijl->msijk',c,r))
+    return w.reshape(len(r),-1).T%3
+m=mod(0);n=mod(1)
+ix=[0,2,3,4,5]
+r=hom(m[ix],dual(m)[ix],G[ix])
+assert len(r)==4
+for l in range(3):
+    rep=mod(l)
+    assert not np.any((rep-m-l*(n-m))%3)
+    for i,j in product(range(8),repeat=2):
+        z=np.einsum('k,kab->ab',G[i,:,j],rep)
+        assert not np.any((rep[i]@rep[j]-rep[j]@rep[i]-z)%3)
+a=eq(m,dual(m),G,r)
+b=(eq(n,dual(n),G,r)-a)%3
+rows=np.hstack([a,b])
+cert=[]
+for j in [0,2,5]:
+    idx=np.flatnonzero(np.all(rows==np.eye(8,dtype=int)[j],axis=1))[0]
+    cert.append(int(idx))
+assert not np.any(rows[:,[3,7]])
+assert not np.any(r[3][:,:,[0,2,3,4,5,6,7]])
+assert np.array_equal(r[3][:,:,1],J)
+print('Minor rows:',cert)
+idx=[0,2,3,4,5,6,7]
+psl=G[:,idx][:,:,idx]
+for a,b in [(N,S),(dual(N),dual(S))]:
+    assert sorted(np.diag(b[0]))==[0,0,1,1,2,2]
+    for dest in [dual(a),dual(b)]:
+        assert len(hom(b,b,dest,True))==0
+    assert len(hom(square(a),dual(b),a))==0
+    assert len(hom(a,dual(a),psl))==0
+    assert len(hom(a,dual(a),G))==1
+    assert len(hom(square(a),dual(a),a))==1
+print('R15 OK')
+assert cert==[4033,3911,3894]
+\end{verbatim}
+}
+\src{Вычисления адаптированы из Lie26\_steps35\_36.py. На с. 2 исправлено рассуждение рукописи Lie26\_steps35\_36\_RU.md о действии \(B\) на \(W\).}
+\end{document}
