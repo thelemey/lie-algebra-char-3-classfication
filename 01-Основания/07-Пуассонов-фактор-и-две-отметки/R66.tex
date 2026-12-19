@@ -1,0 +1,143 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R66}
+\newcommand{\running}{Пуассонов фактор и две торальные отметки}
+\begin{document}
+\start
+\hdr{Одна алгебра и две отмеченные пары}
+Пусть в R65 \(S=\ps\) и \(\dim N=1\). Ненулевая образующая \(A\) пространства \(N\) нильпотентна. По жордановой форме и допустимой смене базиса из R65 она приводится к \(E_{12}\) или \(E_{12}+E_{23}\). Поэтому имеется не более двух пар \((Q,kh)\), где \(kh\) — прямая, задающая действие тора в сечении.
+
+Пары различаются рангом \(A\). Действительно, идеал \(S=[Q,Q]\) характеристичен, поскольку \(Q/S\) одномерен и \(S\) совершенен. Алгебра \(C_Q(h)\) на \(S_+\) действует через \(kI_3+kA\). Нильпотентная часть всякого оператора вне скалярной прямой имеет ранг \(A\). Изоморфизм пар переводит нормированный \(h\) в \(h'\) или \(-h'\) по спектру. На \(S_-\) переход к \(-A^{\mathsf T}\) сохраняет ранг.
+
+\sect{Пуассонова модель}
+Рассмотрим
+\[
+ \Po=k[x,y]/(x^3,y^3),\quad
+ \{f,g\}=f_xg_y-f_yg_x,\quad \Po^0=\ker\big(f\mapsto[x^2y^2]f\big).
+\]
+Скобка корректна, так как производные сохраняют идеал усечения. Якоби следует из коммутирования частных производных. Алгебра Ли \(\Po\) имеет центральную прямую \(k1\), по которой далее берём фактор только для скобки. Каждая скобка лежит в \(\Po^0\), поскольку
+\[
+     \{x^iy^j,x^ly^m\}=(im-jl)x^{i+l-1}y^{j+m-1}
+\]
+и для старшего монома требуется \(i+l=j+m=3\), откуда \(im-jl=0\) в \(k\). Слагаемые с отрицательными показателями считаем нулевыми.
+
+В \(\Po^0/k1\) возьмём
+\[
+ h=xy,\quad (u_1,u_2,u_3)=(y,x^2,xy^2),\quad
+ (v_1,v_2,v_3)=(-x^2y,-y^2,-x).
+\]
+Формула для мономов даёт веса \(1,-1\) и в точности (2) R65. Значит, \(\Po^0/k1\simeq\ps\). Простота видна также из таблицы. Всякий ненулевой идеал содержит весовой вектор относительно \(h\). Спаривание противоположных весов даёт \(h\), если он ещё не получен из нулевого веса. Скобки с \(h\) дают остальные шесть векторов.
+\newpage
+\hdr{Обе отметки в каждом таком сечении}
+В \(Q_{\rm P}=\Po/k1\) положим \(X=x+\lambda\), где \(\lambda=0,1\), и
+\[
+                     h_\lambda=Xy,\qquad n_\lambda=X^2y^2 .
+\]
+Мономы \(X^iy^j\) при \(0\le i,j\le2\) образуют базис \(\Po\) по треугольной замене. При вычислении используем \(X^3=\lambda\). Исключая \(1\), получаем в \(Q_{\rm P}\) собственные векторы для \(\ad h_\lambda\) веса \(j-i\). Следовательно, \(h_\lambda\in\Po^0/k1\) торален, а нулевой вес равен \(kh_\lambda+kn_\lambda\).
+
+На весе \(+1\) действие \(n_\lambda\) вычисляется непосредственно
+\[
+ \{n_\lambda,y\}=2Xy^2,\qquad
+ \{n_\lambda,X^2\}=-4\lambda y,\qquad
+ \{n_\lambda,Xy^2\}=0 .
+\]
+Ранг равен единице при \(\lambda=0\) и двум при \(\lambda=1\). Уже при \(\lambda=0\) видно, что это внешнее действие на простом идеале \(S=\Po^0/k1\). Внутреннее действие веса нуль на \(S_+\) скалярно. Поэтому \(C_{Q_{\rm P}}(S)=0\), так как центральный относительно \(S\) элемент должен лежать в \(kh_0+kn_0\), а скаляр и ненулевой нильпотентный оператор независимы. Разрешимый идеал пересекал бы \(S\) тривиально, значит, централизовал бы его. Итак, \(\rad Q_{\rm P}=0\).
+
+\sect{Переход от модели к произвольному фактору}
+Для обоих \(h_\lambda\) алгебра \(Q_{\rm P}\) вкладывается в \(\Der S\) и имеет вид \(\ad S+k\delta_A\) по матричному описанию R65. Для сопоставления нормируем \(h_\lambda\) в \(S\simeq\ps\) как в R61. Жорданова форма \(A\) полностью определена вычисленным рангом, а сопряжение на \(S_+\) реализуется автоморфизмом \(S\). Обе нормальные формы с с. 1 тем самым реализованы в одной алгебре.
+
+\boxnote{В любом фиксированном сечении с восьмимерным фактором обе отметки поднимаются по R65 при сохранении \(\ker a\). Полученные торы не сопряжены в нормализаторе этой прямой в \(\operatorname{Aut}L\). Такое сопряжение индуцировало бы изоморфизм отмеченных пар вопреки рангам. О сопряжённости в полной группе этот аргумент не говорит.}
+\newpage
+\hdr{Полная таблица распознавания}
+Пусть \(a\ne0\) в группе весов произвольного двумерного тора. В обозначениях R60, R64 положим
+\[
+ B_a(x,y)=\chi_a([x,y])\quad(x\in L_a,\ y\in L_{-a}),\qquad
+ E_a=L_a/\ker_{\rm left}B_a .
+\]
+По Якоби и \(\sigma([H,H])=0\) форма \(H\)-инвариантна, так что определён оператор действия \(\rho_a:H\to\End E_a\). При разрешимом сечении \(B_a=0\) по R60. При неразрешимом сечении противоположная скобка в факторе принимает значения в \(kh\), а её коэффициент при \(h\) равен \(\chi_a\) по R61. Эта скобка совершенна на \(S_+\times S_-\), поэтому
+\[
+       \ker_{\rm left}B_a=R_a\cap L_a,\quad
+       \ker_{\rm right}B_a=R_a\cap L_{-a},\qquad E_a\simeq S_+ .
+\]
+Действие нулевого пространства \(Q_a\) на \(S_+\) точно по R65. Получаем
+\[
+\begin{array}{c|c|c|c}
+ \rank B_a & \dim\rho_a(H)&\dim Q_a&Q_a\\\hline
+ 0&0&0&0\\
+ 1&1&3&\so\\
+ 3&1&7&\ps\\
+ 3&2&8&\Po/k1
+\end{array}
+\]
+В последней строке отметку определяет ранг \(\rho_a(w)-\chi_a(w)\id\) для любого \(w\in H\) с нескалярным действием. В частности, можно проверить регулярность ненулевым квадратом этой разности, как в R52.
+
+\sect{Граница вывода}
+Результат относится к одному сечению за раз. Он не утверждает совместимости любых четырёх выбранных строк за одним тором. Формула \(\dim L=\dim H+8n\) и выбор общего тора для всех направлений не использовались.
+
+\boxnote{Входные утверждения R50, с. 1–2, теперь следуют из R60–R66 с двумя указанными в R61 структурными теоремами. В R67 показано, что каждая строка таблицы встречается на простых алгебрах абсолютного торального ранга два.}
+\src{Архивный шаг 10, с. 5, 11. Здесь \(B_a=B_a^a\) и \(\dim\rho_a(H)=\epsilon_a\) в обозначениях R50.}
+\end{document}

@@ -1,0 +1,170 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R62}
+\newcommand{\running}{Последний член ряда и спаривания весов}
+\begin{document}
+\start
+\hdr{Последний член с ненулевым спектром}
+Работаем для фиксированного произвольного тора R60. Цель — доказать, что все элементы \([H,H]\) действуют на \(L\) нильпотентно. Предположим противное. Покажем, что тогда противоположные веса допускают целое семейство спариваний, в котором каждое ненулевое спаривание совершенно. Это даст ограничение на коэффициенты из R61.
+
+\sect{Порождение независимыми весами}
+Для любого направления \(a\) положим \(N_a=\bigoplus_{b\notin\F a}L_b\). Оно ненулевое по точности действия \(T\). По градуировке \([M_a,N_a]\subseteq N_a\), а по Якоби \([M_a,[N_a,N_a]]\subseteq[N_a,N_a]\). Кроме того,
+\[
+           [N_a,[N_a,N_a]]\subseteq[N_a,M_a]+[N_a,N_a].
+\]
+Значит, \(N_a+[N_a,N_a]\) — ненулевой идеал \(L\) и совпадает с \(L\). Выделяя весовые компоненты, получаем
+\[
+ H=\sum_{b\notin\F a}H_b,\qquad
+ L_{\pm a}=\sum_{\substack{c+d=\pm a\\c,d\notin\F a}}[L_c,L_d]. \tag{1}
+\]
+В первой сумме достаточно одного представителя от каждого из трёх оставшихся направлений. Во второй все пары независимы, так как их сумма ненулевая и лежит на исключённой прямой.
+
+\sect{Идеалы с нильпотентным действием}
+Введём ряд \(\gamma_1=H,\ \gamma_{i+1}=[H,\gamma_i]\). Всякий идеал \(J\lhd H\), каждый элемент которого действует нильпотентно на \(L\), убивает каждый простой подфактор \(H\)-модуля \(L\). Действительно, на таком подфакторе общее ядро \(J\) ненулевое по Энгелю и \(H\)-устойчивое по идеальности. Поэтому и сумма таких идеалов понижает композиционный ряд.
+
+Для двух независимых \(b,c\) этому условию удовлетворяет
+\[
+          J_{bc}=[H_b,H_b]\cap[H_c,H_c]\lhd H .
+\]
+Если \(w\in J_{bc}\), то по R61 \(b(\sigma(w))=c(\sigma(w))=0\). Значит, \(\sigma(w)=0\), и \(w^q=0\) на \(L\). Мы не использовали линейность \(\sigma\) на сумме идеалов.
+\newpage
+\hdr{Где спектральная функция линейна}
+Любой коммутатор длины шесть в \(H\) разложим по (1) с исключением одного направления. Среди шести позиций из трёх направлений две принадлежат одному \(H_b\). Оставляя их, разложим остальные четыре позиции заново с исключением \(b\). Теперь в двух позициях встретится один \(H_c\) с \(c\notin\F b\). Каждое полученное слагаемое принадлежит \(J_{bc}\). Действительно, по модулю \([H_b,H_b]\) идеал \(H_b\) абелев, и две позиции из него дают нуль при любом расположении скобок. Для \(H_c\) аналогично. По с. 1 все элементы \(\gamma_6\) действуют нильпотентно.
+
+По предположению есть наибольший \(r\) с \(\sigma(\gamma_r)\ne0\), причём \(2\le r\le5\). На любом простом подфакторе \(H\)-модуля \(L\) идеал \(\gamma_{r+1}\) действует нулём. Значит, \(\gamma_r\) действует скалярно по лемме Шура. Для присутствующего веса \(b\) на простом подфакторе \(L_b\) этот скаляр равен \(\chi_b(w)\) при \(w\in\gamma_r\) по R60. Он линейно зависит от \(w\). Присутствующие веса порождают \(T^*\) по точности, так что \(\sigma|_{\gamma_r}\) линейно.
+
+\sect{Отображения в тор}
+При \(z\in\gamma_{r-1}\) положим
+\[
+ D_z:H\to T,\quad D_z(v)=\sigma([v,z]),\qquad
+                    \DD=\{D_z:z\in\gamma_{r-1}\}.
+\]
+Это ненулевое линейное пространство линейных отображений по \(\gamma_r=[H,\gamma_{r-1}]\). Каждое \(D_z\) убивает \([H,H]\), поскольку \([\gamma_i,\gamma_j]\subseteq\gamma_{i+j}\) по индукции с помощью Якоби.
+
+Докажем \(D_z(H_a)\subseteq\ker a\). Для разрешимого сечения достаточно \([H_a,z]\subseteq H_a\) и R60. Иначе в обозначениях R61 имеем \(\delta_z(\mm)\subseteq\mm\). В самом деле, при \(f\in\mm\) с \(\ev(\delta_z f)\ne0\) поднимем \(h\otimes f^2\) до \(u\in H_a\). Тогда
+\[
+ [z,[z,u]]\in\gamma_{2r-1}\subseteq\gamma_{r+1},\qquad
+ \chi_a([z,[z,u]])=\ev(\delta_z^2(f^2))=2\ev(\delta_z f)^2\ne0,
+\]
+что невозможно. Теперь \(\ev(\delta_z g)=0\) для каждого \(g\in A\), что даёт требуемое включение по (4) R61.
+\newpage
+\hdr{Идеал ядер}
+Итак, при \(D\in\DD\) имеем
+\[
+                 D([H,H])=0,\qquad D(H_b)\subseteq\ker b. \tag{2}
+\]
+Всякое \(D\ne0\) сюръективно. Иначе образ лежал бы на одной прямой и по (2) только одно направление могло бы дать ненулевой вклад в \(D(H)\). Исключая это направление в (1), получаем противоречие.
+
+Зафиксируем такое \(D\). Для каждого \(b\ne0\) положим
+\[
+               K_b=\{x\in L_b:D([x,L_{-b}])=0\}.
+\]
+Эти ядра определены через \(D\). Обозначение \(K_b\) здесь локальное. Они \(H\)-устойчивы по Якоби и (2). Для \(x\in K_b,\ y\in L_c,\ u\in L_{-b-c}\) при независимых \(b,c\)
+\[
+ D([[x,y],u])=D([x,[y,u]])-D([y,[x,u]])=-D([y,[x,u]]).
+\]
+Левая сторона лежит в \(\ker(b+c)\), правая в \(\ker c\). Следовательно,
+\[
+                        [K_b,L_c]\subseteq K_{b+c}\qquad(c\notin\F b). \tag{3}
+\]
+Чтобы охватить \([K_b,L_b]\), разложим \(L_b\) по (1) в скобки весов \(c,d\) с \(c+d=b\). Пары \(b+c,d\) и \(b+d,c\) независимы, так как \(2\ne0\). Два применения (3) и Якоби дают \([K_b,L_b]\subseteq K_{-b}\).
+
+Положим \(K_0=\sum_{b\ne0}[K_b,L_{-b}]\subseteq\ker D\). Это \(H\)-устойчивое пространство. Для \(c\notin\F b\) имеем
+\[
+ [[K_b,L_{-b}],L_c]\subseteq[K_b,L_{c-b}]+[L_{-b},K_{b+c}]
+ \subseteq K_c .
+\]
+При \(c=\pm b\) применяем это включение к обоим аргументам разложения \(L_c\) из (1), а затем используем (3). Получили идеал \(K_0+\sum_{b\ne0}K_b\). Он собственный по \(K_0\subseteq\ker D\ne H\) и потому нулевой.
+
+\boxnote{Для каждого присутствующего \(b\) противоположный вес также присутствует. Спаривание \(L_b\times L_{-b}\to\ker b,\ (x,y)\mapsto D([x,y])\) невырожденно с обеих сторон. Никакого условия общего положения на тор в доказательстве нет.}
+\newpage
+\hdr{Единственность и действие на радикале}
+Выберем один присутствующий \(b\) и отождествим \(\ker b\) с \(k\). Если \(D_1,D_2\in\DD\) независимы, матрицы соответствующих спариваний \(B_1,B_2\) обратимы. Многочлен \(\det(B_1+tB_2)\) степени \(\dim L_b>0\) имеет корень в \(k\). Это противоречит невырожденности для ненулевого \(D_1+tD_2\). Итак,
+\[
+                             \dim\DD=1. \tag{4}
+\]
+
+\sect{Лемма о внешнем аргументе}
+Зафиксируем присутствующий \(a\). Пусть \(v\in H_a\) удовлетворяет
+\[
+ \chi_a([w_1,[w_2,\ldots,[w_{r-1},v]\ldots]])=0
+                         \qquad(w_i\in H). \tag{5}
+\]
+Тогда \(D_z(v)=0\) для всех \(z\in\gamma_{r-1}\). Действительно, \([z,v]\) есть сумма выражений из (5) по \(\ad[x,y]=[\ad x,\ad y]\). В каждом слагаемом разложим только внешний аргумент \(w_1\) по (1) с исключением \(a\). Если \(w_1\in H_b,\ b\notin\F a\), то значение \(\sigma\) на таком слагаемом принадлежит \(\ker b\) по (2), поскольку внутренний аргумент лежит в \(\gamma_{r-1}\). По (5) оно принадлежит и \(\ker a\), значит, нулевое. Остаётся линейность на \(\gamma_r\). При \(r=2\) внутренний аргумент равен \(v\), и доказательство сохраняется.
+
+Для ненулевого \(D\) имеем \(D(H_a)\ne0\) по с. 3. Поэтому (5) не выполнено на всём \(H_a\). Из этого следуют три ограничения.
+\begin{itemize}
+\item Сечение неразрешимо, иначе \(\chi_a(H_a)=0\) и \(H_a\lhd H\).
+\item В R61 число переменных \(m_a>0\). При \(m_a=0\) все \(\delta_w=0\), так что (4) R61 даёт (5) на всём \(H_a\).
+\item Для \(v\in H_a\cap R_a\) условие (5) выполнено по идеальности \(R_a\) в \(M_a\) и нильпотентности действия на \(M_a\). Значит, \(D(H_a\cap R_a)=0\). По невырожденности с. 3 имеем \(R_a\cap L_{\pm a}=0\).
+\end{itemize}
+По (3) R61 для каждого присутствующего \(a\) получаем
+\[
+           \dim L_{\pm a}=s_a\,3^{m_a},\qquad s_a=\dim S_+\in\{1,3\}.
+\]
+\src{Архивный шаг 10, с. A5–A8. Выводы (2)–(5) используются только внутри доказательства от противного.}
+\end{document}

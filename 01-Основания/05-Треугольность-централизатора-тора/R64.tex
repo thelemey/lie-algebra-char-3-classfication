@@ -1,0 +1,149 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R64}
+\newcommand{\running}{Треугольность централизатора произвольного тора}
+\begin{document}
+\start
+\hdr{Слишком много эндоморфизмов}
+Завершим доказательство от противного из R62–R63. Для любого присутствующего \(a\ne0\) мы получили \(I=S\otimes k[x]/(x^3)\) и совершенное \(M_a\)-инвариантное спаривание \(F\) на \(U\times V\). Пусть \(G(u,v)=\psi([u,v])\in Q\), где \(\psi:M_a\to Q\), и пусть \(\rho\) обозначает действие \(M_a\) на \(U\). Здесь \(F=f_a\circ G\), а \(f_a\) — коэффициент при \(\partial_x\) в проекции \(Q\to\Der A\).
+
+Для каждого \(\lambda\in Q^*\) по невырожденности существует единственный \(C_\lambda\in\End U\) с
+\[
+                  F(C_\lambda u,v)=\lambda(G(u,v)).
+\]
+Имеем \(C_{f_a}=\id_U\). По инвариантности \(F\) и Якоби
+\[
+ \begin{aligned}
+ F([\rho(m),C_\lambda]u,v)
+ &=-\lambda\big(G(u,[m,v])+G([m,u],v)\big)\\
+ &=-\lambda([\psi(m),G(u,v)])\qquad(m\in M_a).
+ \end{aligned} \tag{1}
+\]
+Факторизация действия \(M_a\) на \(U\) через \(Q\) не требуется.
+
+\sect{Два набора координат}
+Пусть \(d=\dim S\) в этом доказательстве, то есть \(d=3\) или \(7\). Возьмём базис \(e_i\) в \(S\) и функционалы на \(\Der S\), двойственные к \(\ad e_i\) на \(\ad S\). Продолжения выбираем произвольно. Применяя их к коэффициентам \(1,x\) части из \((\Der S)\otimes A\) и игнорируя компоненту \(k\partial_x\), получаем функционалы \(\lambda_{j,0},\lambda_{j,1}\) на \(Q\). Пишем \(C_{j,l}=C_{\lambda_{j,l}}\).
+
+Пусть \(X_i,Y_i\) — действия на \(U\) подъёмов \(e_i\otimes x,e_i\otimes x^2\) соответственно. Для \(q'\in Q,\ l=1,2\) коэффициенты степеней меньше \(l\) в \([e_i\otimes x^l,q']\) даёт только член
+\[
+                  -l f_a(q')e_i\otimes x^{l-1}.
+\]
+Другие слагаемые содержат \(x^l\) даже при наличии внешних дифференцирований \(S\). Подстановка в (1) даёт
+\[
+ [X_i,C_{j,0}]=\delta_{ij}\id_U,\quad
+ [Y_i,C_{j,0}]=0,\quad [Y_i,C_{j,1}]=2\delta_{ij}\id_U. \tag{2}
+\]
+\newpage
+\hdr{Независимость упорядоченных произведений}
+Рассмотрим в \(\End U\) семейство
+\[
+ C_0^A C_1^B=
+ C_{1,0}^{A_1}\cdots C_{d,0}^{A_d}
+ C_{1,1}^{B_1}\cdots C_{d,1}^{B_d},
+ \qquad A,B\in\{0,1,2\}^d.
+\]
+Порядок фиксирован. Не предполагаем взаимной коммутативности ни \(C_{j,l}\), ни \(X_i,Y_i\).
+
+В нетривиальном отношении между \(C_0^A\) выберем \(A\) с ненулевым коэффициентом и максимальной суммой показателей. Применим последовательно \((\ad X_i)^{A_i}\) по всем \(i\). По (2) и правилу Лейбница каждое действие понижает соответствующий показатель и умножает на него. Любой другой ненулевой член исчезает, поскольку хотя бы по одной координате показатель меньше требуемого. Остаётся выбранный коэффициент, умноженный на \(\prod_i A_i!\) и \(\id_U\), что невозможно по \(U\ne0\) и \(2!\ne0\).
+
+В отношении между всеми произведениями выберем \(B\) с максимальной суммой показателей среди групп с ненулевыми коэффициентами. Применим \((\ad Y_i)^{B_i}\) по всем \(i\). Они не затрагивают первый блок и оставляют выбранную группу в виде отношения между \(C_0^A\) с общим множителем \(2^{\sum B_i}\prod_i B_i!\ne0\). Получили противоречие. Вычислять \([X_i,C_{j,1}]\) не нужно.
+
+\sect{Два последовательных сравнения}
+По числу независимых произведений
+\[
+                 3^{2d}\le\dim\End U=(\dim U)^2,\qquad
+                 3^d\le\dim U\le27 .
+\]
+Верхняя граница следует из того, что каждое из трёх весовых пространств в \(U\) имеет размерность \(0,3\) или \(9\) по R62–R63.
+
+Если хотя бы в одном присутствующем направлении \(S=\ps\), берём именно его за \(a\). Тогда \(3^7=2187>27\). Значит, повсюду \(S=\so\) и каждое ненулевое весовое пространство имеет размерность не выше трёх. Для любого присутствующего \(a\) получаем
+\[
+                         27=3^3\le\dim U\le9 .
+\]
+Так исключён и случай равенства при первой оценке. Предположение R62 опровергнуто.
+\newpage
+\hdr{Треугольность и простой минимальный идеал}
+Итак, каждый элемент \([H,H]\) действует нильпотентно на \(L\). Поскольку это идеал \(H\), он убивает любой простой подфактор \(H\)-модуля \(L\) по Энгелю и инвариантности общего ядра. На простом подфакторе остаются коммутирующие операторы, а над алгебраически замкнутым полем у них есть общий собственный вектор. Подфактор одномерен. Композиционный ряд даёт одновременную треугольность. Аргумент можно применять по отдельности на каждом \(L_b\).
+
+\sect{Два следствия}
+Теперь уже на всём \(H\) функции \(\chi_b(w)\) для присутствующих весов линейны как диагональные элементы матриц. Такие веса порождают \(T^*\) по точности действия. Поэтому определённое в R60 отображение \(\sigma:H\to T\) линейно и
+\[
+         \sigma([H,H])=0,\qquad
+         \ad w|_{L_b}=\chi_b(w)\id_{L_b}+N_b(w)
+\]
+с одновременными строго верхнетреугольными \(N_b(w)\). Этот вывод не опирается на теорему Ли о разрешимых алгебрах в характеристике нуль.
+
+Пусть \(Q_a\ne0\). Если \(m_a>0\), лемма R63, с. 1, построит элемент \(\gamma_{2m_a+1}\subseteq[H,H]\) с ненулевым собственным значением на \(L_a\). Это невозможно. В частности, устранены и однопеременные минимальные идеалы обоих типов. Из R61 следует
+\[
+             S\subseteq Q_a\subseteq\Der S,\qquad
+             S=\so\ \text{или}\ \ps.
+\]
+Здесь \(S\) — единственный минимальный идеал, \(\tau=\ad_Q h\) при ненулевом торальном \(h\in S\). Равенство \(\tau=\ad_Q h\) следует из точности ограничения \(P_Q\to\Der S\).
+
+\boxnote{Результат доказан для каждого двумерного тора \(T\subset P_L\) при \(\TR(L)=2\). Треугольность относится к \(H=C_L(T)\). Не требовалось, чтобы \(T\) входил в ограниченную подалгебру, порождённую \(\ad_L H\). В R65 смена тора внутри фиксированного сечения позволит ограничить \(\dim(Q_a/S)\).}
+\src{Архивный шаг 10, с. A11–A12. Вся цепочка R60–R64 предшествует выбору тора общего положения и сравнению кратностей.}
+\end{document}

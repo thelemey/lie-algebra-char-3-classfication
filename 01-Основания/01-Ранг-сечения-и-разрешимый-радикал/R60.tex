@@ -1,0 +1,145 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R60}
+\newcommand{\running}{Ранг сечения и разрешимый радикал}
+\begin{document}
+\start
+\hdr{Локальная задача шага 10}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два. Для алгебры \(B\) обозначим через \(P_B\) подалгебру в \(\Der B\), порождённую \(\ad_B B\) относительно линейных операций, скобок и кубов. Используем определение
+\[
+           \TR(B)=\max\{\dim T:T\text{ — тор в }P_B\}.
+\]
+Оно согласовано с определением через \(3\)-оболочку по модулю центра. Здесь \(3\)-оболочка означает ограниченную алгебру, порождённую вложенной в неё \(B\) с помощью скобок, линейных операций и кубов. Действительно, действие любой \(3\)-оболочки на \(B\) по скобке имеет образ \(P_B\), а ядро централизует порождающую алгебру, значит, и всю оболочку. При этом \(B\) есть идеал своей оболочки по \([X^3,Y]=(\ad X)^3Y\).
+
+Отождествим \(L\) с \(\ad_L L\subseteq P=P_L\). Выберем \term{произвольный} двумерный тор \(T\subset P\). Это коммутативная подалгебра полупростых операторов, замкнутая относительно кубов. В одновременной диагонализации можно взять две независимые диагональные координаты. Двойственный базис \(t_1,t_2\) удовлетворяет \(t_i^3=t_i\), так как куб возводит в куб каждую координату. Значит, веса принадлежат \(\G=\F^2\). Отождествляем их с линейными формами на \(T\).
+
+\sect{Обозначения для R60–R68}
+Для \(a\in\G\setminus\{0\}\) пишем
+\[
+ \begin{aligned}
+ H&=C_L(T)=L_0,\qquad H_a=[L_a,L_{-a}],\\
+ M_a&=C_L(\ker a)=H\oplus L_a\oplus L_{-a},\\
+ R_a&=\rad M_a,\qquad Q_a=M_a/R_a .
+ \end{aligned}
+\]
+Радикал здесь разрешимый. Направление есть пара \(a,-a\), даже если оба веса отсутствуют. Все \(H_a\) — идеалы в \(H\) по Якоби. Ограничиваемость \(L\), равенство кратностей и линейность спектральных функций пока не предполагаются.
+
+\boxnote{Докажем, что при \(Q_a\ne0\) радикал \(R_a\) нильпотентен и \(T\)-устойчив. В R61–R66 из этого будут выведены треугольность \(H\) на всём \(L\) и список факторов. Выбор тора общего положения из R50–R52 нигде в выводе не нужен.}
+\newpage
+\hdr{Подъём тора и неравенство рангов}
+Пусть \(\phi:\mathfrak u\to\mathfrak v\) — сюръекция ограниченных матричных алгебр Ли, совместимая с кубом. Каждый тор \(C\subseteq\mathfrak v\) есть образ тора в \(\mathfrak u\). Для доказательства выберем торальный базис \(c_1,\ldots,c_s\) как на с. 1. При \(s>0\) вектор \(c=\sum_i\lambda_i c_i\) можно выбрать так, что
+\[
+             c,c^3,\ldots,c^{3^{s-1}}\quad\text{порождают }C .
+\]
+Определитель \(\det(\lambda_i^{3^j})_{1\le i\le s,\,0\le j<s}\) имеет различные мономы в разложении и потому не тождественно нулевой. Поле бесконечно. Для подъёма \(x\) элемента \(c\) достаточно высокая степень \(x^{3^l}\) полупроста по жордановой форме. Она вместе с последующими кубами порождает тор, проецирующийся на \(C\), так как определитель возведён в степень \(3^l\). Для нулевого тора утверждение очевидно.
+
+\sect{Идеал и фактор}
+Пусть \(J\lhd B\). Обозначим через \(E\subseteq P_B\) ограниченную подалгебру, порождённую \(\ad_B J\). Все элементы \(P_B\) сохраняют \(J\). Из \([D,\ad x]=\ad(Dx)\) и формулы для скобки с кубом следует, что \(E\) — идеал \(P_B\). Он действует нулём на \(B/J\), а ограничение на \(J\) отображает его на \(P_J\). По лемме в \(E\) есть тор \(C_1\) размерности не меньше \(\TR(J)\).
+
+Образ \(P_B\) на \(B/J\) равен \(P_{B/J}\). Все ненулевые веса действия \(C_1\) на \(P_B\) лежат в \(E\), так как \([C_1,P_B]\subseteq E\). Поэтому уже \(C_{P_B}(C_1)\) отображается на \(P_{B/J}\). Поднимем максимальный по размерности тор оттуда в тор \(C_2\) этого централизатора. Сумма \(C_1+C_2\) есть тор по одновременной диагонализации. В его образе на \(B/J\) имеется \(\TR(B/J)\) измерений, а в ядре содержится \(C_1\). Получаем
+\[
+                     \TR(J)+\TR(B/J)\le\TR(B). \tag{1}
+\]
+Кроме того, \(\TR(B)=0\) равносильно нильпотентности \(B\). В одну сторону достаточно строгой треугольности \(\ad B\) по Энгелю, которая сохраняется при кубах. В другую сторону ненильпотентный \(\ad x\) дал бы ненулевой тор посредством высокой \(3\)-степени.
+\newpage
+\hdr{Радикал и действие тора}
+Положим \(M=M_a,\ R=R_a,\ Q=Q_a\), выберем торальный \(z_0\) с \(kz_0=\ker a\). Ограниченная подалгебра в \(P\), порождённая \(M\), централизует \(z_0\) и при ограничении на \(M\) отображается на \(P_M\). Поднимем в неё тор максимальной размерности из \(P_M\) по с. 2. Присоединив \(kz_0\), получаем тор в \(P\) размерности как минимум \(\TR(M)+1\), так как \(z_0\) убивает \(M\). Следовательно, \(\TR(M)\le1\).
+
+Пусть \(q=3^\nu\ge\dim L,\ \nu\ge1\). Для \(w\in H\) и \(x\in L_{\pm a}\)
+\[
+ w^q=\sigma(w)^q\in T,\qquad x^q\in\ker a,\qquad
+                   \chi_b(w)=b(\sigma(w)).
+\]
+Действительно, обе степени диагонализируемы и централизуют \(T\), поскольку уже \(x^3\) имеет вес нуль. Присоединение коммутирующего полупростого элемента с его кубами не увеличивает максимальный тор. Уточнение для \(x\ne0\) следует из \(x^q(x)=0\). Корень в \(T\) единственен по биективности Фробениуса. У \(w\) на любом присутствующем \(L_b\) единственное собственное значение \(\chi_b(w)\). На \(H\) оно нулевое, поэтому \(H\) нильпотентна по Энгелю.
+
+\sect{Неразрешимое сечение}
+Если \(Q\ne0\), то \(\rad Q=0\) и \(Q\) не нильпотентна. По (1)
+\[
+            1\le\TR(Q)\le\TR(M)\le1,\qquad \TR(R)=0.
+\]
+Значит, \(R\) нильпотентен. Каждый \(y\in R\) действует нильпотентно на \(M\), поскольку первая скобка попадает в \(R\), а на \(R\) оператор \(\ad y\) нильпотентен. Это утверждение само по себе не даёт нильпотентности на поперечных весах.
+
+Если \(Q=0\), то \(\chi_a(H_a)=0\). Иначе некоторый \(w\in H_a\) действовал бы обратимо на обоих \(L_{\pm a}\). Ненулевое \(H_a\) требует присутствия обоих знаков. По индукции из \(L_{\pm a}\subseteq M^{(j)}\) получаем \(w\in M^{(j+1)}\) и \(L_{\pm a}=[w,L_{\pm a}]\subseteq M^{(j+1)}\). Это противоречит разрешимости.
+\newpage
+\hdr{Почему разложение спускается на фактор}
+\sect{Градуированная лемма Энгеля}
+Пусть \(\mathfrak g\) конечномерна и градуирована по абелевой группе. Если все однородные элементы нильпотентны в присоединённом действии и на ненулевом конечномерном модуле \(V\), то \(V^{\mathfrak g}\ne0\). Градуировка на \(V\) не нужна.
+
+При \(\mathfrak g=0\) всё ясно. Иначе возьмём максимальную собственную градуированную подалгебру \(B\). По индукции для \(B\) на \(\mathfrak g/B\) есть ненулевой инвариантный класс. В этом градуированном модуле инварианты градуированы, поэтому класс можно выбрать однородным. Его однородный подъём \(x\) нормализует \(B\). Значит, \(\mathfrak g=B+kx\). По индукции \(V^B\ne0\), это пространство устойчиво относительно \(x\), и ядро \(x\) в нём ненулевое. Повторение на факторах даёт строгую треугольность.
+
+\sect{Индуцированная образующая}
+Пусть \(Q\ne0\). Если бы \(\chi_a(H)=0\), все однородные элементы \(M\) действовали бы на \(M\) нильпотентно по с. 3. По лемме \(M\) была бы нильпотентна. Поэтому найдётся \(w\in H\) с \(\chi_a(w)\ne0\). Положим
+\[
+                   z=\chi_a(w)^{-q}w^q\in T,\qquad a(z)=1.
+\]
+На \(M\) каждый \(t\in T\) действует как \(a(t)z\), а \(z|_M\) кратен степени внутреннего дифференцирования. Поэтому всякий идеал \(M\), включая \(R\), устойчив под \(T\). Это важно в положительной характеристике, где устойчивость разрешимого радикала под произвольным дифференцированием не предполагается.
+
+На \(Q\) индуцируется \(\tau\in P_Q\) с \(\tau^3=\tau\) по весам \(0,\pm1\). Если бы \(\tau=0\), то \(Q\) был бы образом нильпотентной \(H\), что невозможно.
+
+\boxnote{При \(Q\ne0\) получены \(\TR(Q)=1\), нильпотентность и \(T\)-устойчивость \(R\), а также ненулевое торальное действие на \(Q\). На этом этапе не требуется аддитивность \(\sigma\) на \(H\).}
+\src{Архивный шаг 10, с. A1–A3. Сравнение определений и оценок ранга см. у А. Премета и Х. Штраде, arXiv:math/0601380v2, § 2.2, пп. 2.2.1–2.2.6. Выводы, относящиеся к рангу, доказаны выше.}
+\end{document}

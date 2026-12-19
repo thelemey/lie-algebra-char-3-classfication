@@ -1,0 +1,159 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R65}
+\newcommand{\running}{Смена тора и исключение размерностей девять и десять}
+\begin{document}
+\start
+\hdr{Смена тора внутри сечения}
+Пусть \(Q=Q_a\ne0,\ M=M_a,\ R=R_a\). По R64
+\[
+           S\subseteq Q\subseteq\Der S,\qquad
+           S=\so\quad\text{или}\quad S=\ps .
+\]
+При этом \(C_Q(S)=0\). Пусть \(\psi:M\to Q\) — проекция, а \(z_0\) — торальная образующая \(\ker a\subset T\).
+
+\sect{Лемма о любой торальной прямой в \(S\)}
+Возьмём \(0\ne X\in S\) с \(X^{[3]}=X\). Для подъёма \(x\in M\) положим \(\Delta=(\ad_L x)^q,\ q=3^\nu\ge\dim L\). Этот оператор полупрост и коммутирует с \(z_0\). На \(M=C_L(z_0)\) он сохраняет \(R\) по идеальности и индуцирует на \(Q\) оператор \(\ad_Q X\), так как
+\[
+                  (\ad_Q X)^3=\ad_Q X
+\]
+по ограниченному вложению \(S\subset P_Q\) из R61. Оператор ненулевой уже на \(S\). Поэтому \(\Delta,z_0\) независимы, и в силу \(\TR(L)=2\) они порождают двумерный тор \(T_X=k\Delta+kz_0\). То, что \(\Delta\) полупрост, достаточно. Если нужен торальный базис, \(\Delta^3-\Delta\) лежит в \(kz_0\) по действию на \(Q\), и заменой \(\Delta\mapsto\Delta+\lambda z_0\) эту разность можно обнулить.
+
+При смене тора сохраняется само сечение \(M=C_L(z_0)\). Имеем
+\[
+                       \psi(C_L(T_X))=C_Q(X).
+\]
+В самом деле, можно взять любой подъём в \(M\) и спроектировать на нулевое собственное пространство \(\Delta\), поскольку факторизация совместима с этим полупростым действием.
+
+\boxnote{По R64 для нового тора каждое дифференцирование \(\ad_Q y\) при
+\(y\in[C_Q(X),C_Q(X)]\) нильпотентно на \(Q\). В частности,
+\[
+                     X\notin[C_Q(X),C_Q(X)]. \tag{1}
+\]
+Здесь существенно, что треугольность доказана для всех двумерных торов.}
+\newpage
+\hdr{Дифференцирования простого идеала}
+Пусть \(h\) задаёт исходную отметку из R61. Действие \(\ad h\) полупросто. Ненулевые веса \(\Der S\) относительно \(\ad h\) внутренние по \([D,\ad h]=\ad(Dh)\). Дифференцирование нулевого веса убивает \(h\), поскольку центр \(S\) нулевой.
+
+Если \(S=\so\), то на двух корневых прямых такое дифференцирование действует противоположными скалярами по правилу Лейбница для их скобки. Оно кратно \(\ad h\). Значит, \(\Der S=\ad S\) и \(Q=S\).
+
+\sect{Семимерный случай}
+Пусть \(S=\ps=\slthree/kI_3,\ h=\diag(1,-1,0)\) по модулю скаляров. Используем базис R61
+\[
+ (u_1,u_2,u_3)=(E_{21},E_{32},E_{13}),\qquad v_i=u_i^{\mathsf T}.
+\]
+Для циклических \((i,j,l)\) имеем
+\[
+ [u_i,u_j]=-v_l,\quad [v_i,v_j]=u_l,\qquad [u_i,v_j]=-\delta_{ij} h . \tag{2}
+\]
+В разложении \(kh+S_++S_-\) дифференцирование нулевого веса имеет вид
+\[
+               \delta_A=\diag(0,A,-A^{\mathsf T}),\qquad A\in\slthree .
+\]
+Действительно, последний блок определяется спариванием \(S_+\times S_-\to kh\). На \(\Lambda^2 S_+\simeq S_+^*\) индуцированный оператор равен \((\tr A)I_3-A^{\mathsf T}\), что следует из действия на форме объёма. Сравнение с последним блоком даёт \(\tr A=0\). Обратно, это условие обеспечивает правило Лейбница для обеих скобок из внешних квадратов. Остальные соотношения сохраняются по построению. В частности,
+\[
+       \delta_{I_3}=\ad h,\quad
+       [\delta_A,\delta_B]=\delta_{[A,B]},\quad
+       \dim\Der S=3+8+3=14 .
+\]
+Скалярные матрицы имеют нулевой след именно потому, что характеристика равна трём. Они уже учтены во внутренних дифференцированиях.
+\newpage
+\hdr{Двумерная внешняя часть невозможна}
+Имеем \(\psi(H)=C_Q(h)\). По R60 и R64 на \(S_+=\psi(L_a)\) действие треугольно и каждый оператор имеет три одинаковых диагональных элемента. Любую смену базиса в \(S_+\) для сопряжения матриц можно домножить на скаляр до матрицы \(g\) определителя один. Тогда \(\diag(1,g,g^{-\mathsf T})\) сохраняет (2) по сохранению объёма и спаривания. Вычитая скалярную часть за счёт \(\ad h\), получаем
+\[
+ Q=\ad S+\delta_N,\quad
+ N\subseteq kE_{12}+kE_{23}+kE_{13},\qquad \dim Q=7+\dim N .
+\]
+Здесь \(N\) — подалгебра матриц на \(S_+\). В обозначении \(\delta_A\) единицы относятся к этому трёхмерному пространству, а в записи \(u_i,v_i\) — к исходным представителям в \(\slthree\).
+
+Если \(\dim N\ge2\), то \(E_{13}\in N\). Иначе проекция по \(kE_{13}\) была бы инъективна и два независимых образа дали бы скобкой ненулевое кратное \(E_{13}\). Вычитая \(E_{13}\)-компоненту и нормируя, получаем в \(N\) также \(A=E_{12}+cE_{23}\) при некотором \(c\in k\) либо \(A=E_{23}\).
+
+\sect{Случай \(A=E_{12}+cE_{23}\)}
+Положим
+\[
+ X=u_1+v_1,\qquad F=\delta_A-\ad u_3,\qquad G=\delta_{E_{13}}+\ad u_2 .
+\]
+Представитель \(X=E_{21}+E_{12}\) имеет куб, равный ему самому. По (2)
+\[
+ \delta_A X=-v_2=[u_3,X],\qquad \delta_{E_{13}}X=-v_3=-[u_2,X].
+\]
+Значит, \(F,G\) централизуют \(X\). Поскольку \([A,E_{13}]=0\), получаем
+\[
+       [F,G]=\ad(\delta_Au_2+\delta_{E_{13}}u_3-[u_3,u_2])
+             =\ad(2u_1-v_1)=-\ad X .
+\]
+Это противоречит (1) при каждом \(c\), включая нуль.
+
+\sect{Случай \(A=E_{23}\)}
+Берём \(X=u_3+v_3,\ F=\delta_{E_{23}}+\ad v_1,\ G=\delta_{E_{13}}-\ad v_2\). Снова \(X^{[3]}=X\). Внешние части дают на \(X\) векторы \(u_2,u_1\), а внутренние \(-u_2,-u_1\). При этом
+\[
+ [F,G]=\ad(-\delta_{E_{23}}v_2-\delta_{E_{13}}v_1-[v_1,v_2])
+       =\ad(2v_3-u_3)=-\ad X.
+\]
+Снова нарушено (1). Итак, \(\dim N\le1\), и размерности \(9,10\) исключены. \done
+\src{Архивный шаг 10, с. 2–4. В R68 приведена дополнительная проверка обеих матричных формул.}
+\end{document}

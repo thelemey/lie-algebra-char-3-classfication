@@ -1,0 +1,163 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R61}
+\newcommand{\running}{Минимальный идеал и действие на коэффициентах}
+\begin{document}
+\start
+\hdr{Две внешние структурные теоремы}
+В обозначениях R60 пусть \(Q=Q_a\ne0\). Тогда \(\rad Q=0,\ \TR(Q)=1\). Каждый ненулевой идеал \(J\lhd Q\) имеет положительный ранг, иначе он был бы нильпотентным. По неравенству R60 фактор \(Q/J\) нильпотентен. Если бы было два разных минимальных идеала, один вкладывался бы в фактор по другому и был бы нильпотентен. Поэтому минимальный идеал \(I\) единственен. Его центр нулевой, так как это абелев идеал \(Q\). Отсюда и \(C_Q(I)=0\), поскольку ненулевой централизатор содержал бы \(I\).
+
+\sect{Теорема Блока}
+Для конечномерной полупростой алгебры над алгебраически замкнутым полем характеристики \(p>0\) с единственным минимальным идеалом применяем теорему Блока. Здесь полупростота означает нулевой разрешимый радикал. При \(p=3\) получаем
+\[
+ \begin{gathered}
+ A=k[x_1,\ldots,x_m]/(x_1^3,\ldots,x_m^3),\quad m\ge0,\quad I=S\otimes A,\\
+ I\subseteq Q\subseteq (\Der S)\otimes A\rtimes(1\otimes\Der A)
+                        \subseteq\Der I ,
+ \end{gathered}
+\]
+где \(S\) проста неабелева. При \(m=0\) берём \(A=k\). Вложение задано действием на \(I\), внутренние дифференцирования отождествлены с элементами \(I\).
+
+\sect{Теорема Скрябина}
+Пусть \(\mm=(x_1,\ldots,x_m)\), а \(\ev:A\to k\) есть взятие постоянного члена. Имеем \(S\simeq I/(S\otimes\mm)\). Применяя R60 сначала к \(I\lhd Q\), затем к \(S\otimes\mm\lhd I\), получаем
+\[
+              1\le\TR(S)\le\TR(I)\le\TR(Q)=1.
+\]
+Идеальность \(S\otimes\mm\) в \(Q\) не требуется. Теорема Скрябина для конечномерных простых алгебр абсолютного торального ранга один над алгебраически замкнутым полем характеристики три даёт
+\[
+                          S\simeq\so(k)\quad\text{или}\quad S\simeq\ps(k).
+\]
+\src{R. E. Block, Annals of Mathematics 90 (1969), 433–459, теорема 9.3. S. M. Skryabin, Journal of Algebra 200 (1998), 650–700. Использованные формулировки см. также A. Premet, H. Strade, arXiv:math/0601380v2, теорема 13 и § 6 перед задачей 1.}
+\newpage
+\hdr{Почему торальная образующая лежит в \(I\)}
+Рассмотрим \(P_Q\subseteq\Der Q\). Каждый его элемент сохраняет \(I\). Ограничение на \(I\) инъективно, так как при \(D(I)=0\) равенство \([DQ,I]=0\) следует из правила Лейбница, а \(C_Q(I)=0\). Отождествляем \(P_Q\) с образом в \(\Der I\).
+
+Идеал \(I\) замкнут относительно кубов в \(P_Q\). Для чистого тензора в \(\Der I\)
+\[
+        (\ad(s\otimes f))^3=\ad(s^{[3]}\otimes f^3).
+\]
+Для \(\so\) и \(\ps\) используем матричный куб. След куба равен кубу следа, а смена представителя в \(\ps=\slthree/kI_3\) меняет куб на скаляр. Для суммы применяем
+\[
+          (X+Y)^3-X^3-Y^3=[X,[X,Y]]+[Y,[Y,X]] . \tag{1}
+\]
+Кроме того, \([D,\ad u]=\ad(Du)\) при \(D\in P_Q,\ u\in I\).
+
+Возьмём ненулевой торальный \(h_0\in S\), например диагональный с первыми двумя элементами \(1,-1\). Ненулевые веса действия \(h_0\otimes1\) на \(P_Q\) лежат в \(I\). Каждый класс \(P_Q/I\) имеет поэтому представителя, коммутирующего с \(h_0\otimes1\). Его достаточно высокая \(3\)-степень полупроста и коммутирует с тем же элементом. По \(\TR(Q)=1\) она лежит в \(k(h_0\otimes1)\). Следовательно, каждый класс в ограниченном факторе \(P_Q/I\) уничтожается некоторой \(3\)-степенью.
+
+\boxnote{Торальный оператор \(\tau\) из R60, удовлетворяющий \(\tau^3=\tau\), имеет нулевой класс в \(P_Q/I\). Получили \(\tau\in I\). Его образ в \(S\) при взятии постоянного члена ненулевой. Действительно, действие \(S\otimes\mm\) на \(I\) строго повышает степень по \(\mm\), и ненулевой торальный оператор не может быть нильпотентным.}
+
+Обозначим этот образ через \(h\). В \(\so\) он сопряжён с \(\diag(1,-1)\). В случае \(\ps\) для представителя \(B\) имеем \(B^3-B=cI_3\). Вычитая \(\lambda I_3\) с \(\lambda^3-\lambda=c\), получаем диагонализируемую матрицу нулевого следа со спектром в \(\F\). Повтор одного значения вынуждает совпадение всех трёх по следу. Поэтому можно взять \(h=\diag(1,-1,0)\) по модулю скаляров.
+\newpage
+\hdr{Устранение поправок к \(h\)}
+Пусть уже \(\tau=h\otimes1+u\), где \(u\in S\otimes\mm^j,\ j\ge1\). В слое по модулю \(S\otimes\mm^{j+1}\) условие \(\tau^{[3]}=\tau\) по (1) даёт
+\[
+                 u=(\ad(h\otimes1))^2u .
+\]
+Здесь \(u^{[3]}\) имеет порядок не меньше \(3j\) по формуле для чистых тензоров и (1). Возьмём \(w=[h\otimes1,u]\), тогда \([w,h\otimes1]=-u\) в рассматриваемом слое. Разложим \(w\) в сумму мономиальных слагаемых \(w_i=s_i\otimes f_i\) порядка не ниже \(j\). Применим последовательно
+\[
+               1+\ad w_i+\tfrac12(\ad w_i)^2
+\]
+на \(I\). Это \(A\)-линейные автоморфизмы алгебры Ли. До второй степени по \(f_i\) сохранение скобки есть правило Лейбница, выше все члены исчезают по \(f_i^3=0\). Обратный оператор получается сменой знака. В текущем слое суммарное изменение равно \([w,h\otimes1]\). По индукции до \(\mm^{2m+1}=0\) получаем \(\tau=h\otimes1\).
+
+\sect{Что происходит с дифференцированиями}
+Пишем \(m_f\) для умножения на \(f\) в \(I\). Для \(D\) в правой полупрямой сумме с с. 1 проекция \(\pi(D)\in\Der A\) определяется формулой
+\[
+                   [D,m_f]=m_{\pi(D)f}.
+\]
+Она сохраняется при \(A\)-линейном сопряжении. Оператор после вычитания \(1\otimes\pi(D)\) есть \(A\)-линейное дифференцирование, то есть принадлежит \((\Der S)\otimes A\), как видно по действию на \(S\otimes1\) в базисе \(A\). Скобка и куб сохраняют указанную форму коммутатора с \(m_f\) по Якоби и \([D^3,m_f]=(\ad D)^3m_f\). Поэтому \(\pi\) определена и на \(P_Q\) и согласована с кубами.
+
+В частности, \(\pi(I)=0\), а каждый элемент \(\pi(Q)\) нильпотентен как оператор на \(A\) по с. 2. У \(A\) нет ненулевого собственного идеала, устойчивого под \(\pi(Q)\). Иначе его тензорное произведение с \(S\) противоречило бы минимальности \(I\).
+\newpage
+\hdr{Как \(H\) действует на коэффициентах}
+В выбранных координатах пишем \(\psi:M_a\to Q\), \(S_\pm=\ker(\ad h\mp1)\subset S\). Нулевое пространство в \(S\) равно \(kh\) в обоих случаях. При \(S=\so\) пространства \(S_\pm\) — противоположные корневые прямые. При \(S=\ps\) положим
+\[
+       (u_1,u_2,u_3)=(E_{21},E_{32},E_{13}),\qquad v_i=u_i^{\mathsf T}
+\]
+по модулю центра. Это базисы \(S_+\) и \(S_-\). Для циклических \((i,j,l)\) матричная скобка даёт
+\[
+ [u_i,u_j]=-v_l,\quad [v_i,v_j]=u_l,\qquad
+                  [u_i,v_j]=-\delta_{ij} h . \tag{2}
+\]
+В обоих случаях \([S_+,S_-]=kh\), а скобка как спаривание совершенна.
+
+Так как \([\tau,Q]\subseteq I\), все ненулевые веса \(Q\) уже лежат в \(I\), и выделение весов коммутирует с факторизацией по \(R_a\). Поэтому
+\[
+ \psi(L_{\pm a})=S_\pm\otimes A,\qquad
+ \psi(H_a)=kh\otimes A,\qquad \pi(\psi(H))=\pi(Q). \tag{3}
+\]
+Для \(v\in H\) положим \(\delta_v=\pi(\psi(v))\). Дифференцирование \(\psi(v)\) убивает \(h\otimes1\), так как коммутирует с \(\tau\). По формуле с \(m_f\) и действию на \(S_+\otimes A\) имеем
+\[
+ \begin{aligned}
+ {}[\psi(v),h\otimes f]&=h\otimes\delta_v(f),\\
+ \chi_a(u)&=\ev(f)\qquad\text{при }\psi(u)=h\otimes f,\quad u\in H .
+ \end{aligned} \tag{4}
+\]
+Действительно, во второй строке на ненулевом факторе \(L_a\) оператор действует умножением на \(f\), а \(f-\ev(f)\) нильпотентен. Единственность собственного значения дана в R60.
+
+\boxnote{В частности, для любого направления \(\chi_a([H_a,H_a])=0\). При \(Q\ne0\) образ \(H_a\) абелев, а \(R_a\) действует нильпотентно на \(M_a\). При \(Q=0\) это следует из \(\chi_a(H_a)=0\) по R60. Аддитивность \(\chi_a\) на \(H\) ещё не установлена.}
+\src{Архивный шаг 10, с. A3–A5. Остаётся исключить переменные в \(A\). Одной теоремы о минимальном идеале для этого недостаточно.}
+\end{document}

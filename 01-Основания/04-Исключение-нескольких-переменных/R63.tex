@@ -1,0 +1,144 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R63}
+\newcommand{\running}{Число переменных и инвариантное спаривание}
+\begin{document}
+\start
+\hdr{Старший моном и длина ряда}
+Сохраним предположение R62 о ненильпотентном действии некоторого элемента \([H,H]\). Для каждого присутствующего \(a\) тогда
+\[
+ Q=Q_a\ne0,\qquad I=S\otimes A,\qquad
+ A=k[x_1,\ldots,x_m]/(x_1^3,\ldots,x_m^3),\quad m=m_a\ge1 .
+\]
+Пишем \(\gamma_1=H,\ \gamma_{j+1}=[H,\gamma_j]\). Последнее \(r\) с \(\sigma(\gamma_r)\ne0\) удовлетворяет \(2\le r\le5\). По R61 при \(v\in H\) все дифференцирования \(\delta_v\) вместе образуют \(\pi(Q)\), и у \(A\) нет ненулевого собственного идеала, устойчивого под ними.
+
+\sect{Лемма о числе производных}
+Возьмём \(f=x_1^2\cdots x_m^2\). Идеал в \(A\), порождённый \(f\) и всеми результатами последовательного применения дифференцирований \(\delta_v\), ненулевой и устойчив по правилу Лейбница. Он равен \(A\). Если бы все результаты имели нулевой постоянный член, идеал лежал бы в \(\mm=(x_1,\ldots,x_m)\). Поэтому найдутся \(v_1,\dots,v_l\in H\) с
+\[
+                        \ev(\delta_{v_1}\cdots\delta_{v_l} f)\ne0 .
+\]
+Любая производная переводит \(\mm^i\) в \(\mm^{i-1}\), а \(f\in\mm^{2m}\). Значит, \(l\ge2m\). Возьмём \(u\in H_a\) с \(\psi(u)=h\otimes f\). По (4) R61
+\[
+ u'=[v_1,[\ldots,[v_l,u]\ldots]]\in\gamma_{l+1},
+ \qquad \chi_a(u')=\ev(\delta_{v_1}\cdots\delta_{v_l} f)\ne0 .
+\]
+
+\boxnote{При любом \(m>0\) наличие такого сечения даёт элемент \(\gamma_{2m+1}\) с ненильпотентным действием на \(L_a\). Сама лемма не зависит от предположения R62. При этом предположении дополнительно имеем
+\[
+                 2m+1\le l+1\le r\le5 .
+\]
+Остаются \(m=1\) и \(m=2\).}
+\newpage
+\hdr{Исключение двух переменных}
+Пусть \(m=2\), тогда \(l=4,\ r=5\). Положим \(x=x_1,\ y=x_2\). Выделим постоянный вектор каждого дифференцирования
+\[
+    p(v)=(\ev(\delta_v x),\ev(\delta_v y)),\qquad
+    P_v=p_1(v)\partial_x+p_2(v)\partial_y .
+\]
+При вычислении постоянного члена четырёх последовательных производных \(x^2y^2\) каждую \(\delta_v\) можно заменить на \(P_v\). Действительно, \(\delta_v-P_v\) сохраняет все \(\mm^i\). Если хотя бы на одном шаге порядок снизится меньше чем на единицу, положительный порядок сохранится до конца. Это рассуждение учитывает и производные коэффициентов при композиции.
+
+Если \(\dim p(H)\le1\), все \(P_v\) кратны некоторой одной постоянной производной \(P_0\). Но \(P_0^3=0\) по коммутированию \(\partial_x,\partial_y\), равенствам \(\partial_x^3=\partial_y^3=0\) и характеристике три. Это противоречит ненулевому постоянному члену с с. 1. Значит, \(p:H\to k^2\) сюръективно.
+
+\sect{Два независимых отображения вместо одного}
+Выберем \(v_x,v_y\) с \(p(v_x)=(1,0),\ p(v_y)=(0,1)\) и \(u\in H_a\) с \(\psi(u)=h\otimes x^2y^2\). Положим
+\[
+ z_x=[v_x,[v_y,[v_y,u]]],\qquad
+ z_y=[v_y,[v_x,[v_x,u]]].
+\]
+Оба элемента принадлежат \(\gamma_4=\gamma_{r-1}\). Для \(D_z(v)=\sigma([v,z])\) по правилу постоянных частей получаем
+\[
+ \begin{aligned}
+ a(D_{z_x}(v))&=\ev(P_v\partial_x\partial_y^2(x^2y^2))=4p_1(v),\\
+ a(D_{z_y}(v))&=\ev(P_v\partial_y\partial_x^2(x^2y^2))=4p_2(v).
+ \end{aligned}
+\]
+Так как \(4=1\) в \(k\), эти функционалы независимы. Но в R62 все \(D_z\) образуют одномерное пространство. Противоречие.
+
+Итак, при предполагаемом нарушении треугольности каждое присутствующее направление обязано иметь \(m_a=1\), а каждый присутствующий ненулевой вес имеет кратность \(3\) или \(9\).
+\newpage
+\hdr{Единственная переменная}
+Теперь \(A=k[x]/(x^3)\). Некоторый \(\delta\in\pi(Q)\) имеет вид \(g\partial_x\) с \(\ev(g)\ne0\), иначе сохранялся бы идеал \((x)\). По R61 оператор \(\delta\) нильпотентен. Он имеет ранг два, так как \(g\) обратим. Следовательно, он состоит из одной клетки размера три, его ядро \(k1\) лежит в образе. Найдётся \(t\in(x)\) с \(\delta t=1\). Линейный член \(t\) ненулевой, поэтому \(1,t,t^2\) — базис. В новой координате, снова названной \(x\), получаем \(\delta=\partial_x=\partial\).
+
+После вычитания кратного \(\partial\) любой элемент \(\pi(Q)\) имеет вид \((b x+c x^2)\partial\). По нильпотентности на \((x)/(x^2)\) имеем \(b=0\). Если \(c\ne0\), скобка с \(\partial\) даёт \(2cx\partial\), что невозможно. Значит,
+\[
+       \pi(q')=f_a(q')\partial\quad(q'\in Q),\qquad f_a([Q,Q])=0 .
+\]
+
+\sect{Совпадение функционалов}
+Уже \(r\ge3\) по с. 1. При \(r\ge4\) условие (5) R62 выполнялось бы на всём \(H_a\), поскольку каждая скобка с \(H\) на \(kh\otimes A\) действует как кратное \(\partial\), а \(\partial^3=0\). Итак, \(r=3\). Возьмём \(\delta_w=\partial,\ w\in H\) и \(\psi(u)=h\otimes x^2/2,\ u\in H_a\). Тогда \(z=[w,u]\in\gamma_2,\ \psi(z)=h\otimes x\), откуда
+\[
+                   a(D_z(v))=f_a(\psi(v))\qquad(v\in H). \tag{1}
+\]
+В частности, \(D_z\ne0\) по подстановке \(w\).
+
+Пусть \(a,b\) независимы, \(U=\bigoplus_i L_{b+ia},\ V=\bigoplus_i L_{-b+ia}\), где \(i\in\F\). Обе суммы ненулевые по точности \(T\) и R62. На этих \(M_a\)-модулях
+\[
+                         F(u,v)=f_a(\psi([u,v]))
+\]
+есть совершенное спаривание. Вне противоположных весов оно нуль по \(\pi(I)=0\) и (3) R61. На паре \(c,-c\) оно по (1) есть совершенное спаривание R62 со значениями в \(\ker c\), за которым следует изоморфизм \(a:\ker c\to k\). Наконец, \(F\) инвариантно относительно \(M_a\) по Якоби и \(f_a([Q,Q])=0\).
+\src{Архивный шаг 10, с. A9–A10. В R64 спаривание преобразует скобку в семейство эндоморфизмов \(U\).}
+\end{document}

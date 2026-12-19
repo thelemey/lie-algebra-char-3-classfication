@@ -1,0 +1,456 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R68}
+\newcommand{\running}{Проверка скобок, проекций и таблицы рангов}
+\begin{document}
+\start
+\hdr{Проверки над простым полем}
+Блоки выполняются подряд в одном процессе Python с SymPy и включёнными проверками. Команда в PLAN.md извлекает код из этого файла. За основу взята программа \texttt{section\_factors\_char3.py} шага 10. Добавлено прямое распознавание пяти вариантов сечений по инвариантам R66, включая обе отметки.
+
+Функция \texttt{coord} даёт координаты матрицы нулевого следа по модулю скаляров в базисе \(h,u_1,u_2,u_3,v_1,v_2,v_3\) из R65. Ранги вычисляются в \(\F\) и сохраняются при расширении до \(k\) по минорам.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+from itertools import product, combinations
+from math import comb
+import sympy as sp
+from sympy.polys.matrices import DomainMatrix
+
+def rank(A):
+    return DomainMatrix.from_Matrix(A).convert_to(sp.GF(3)).rank()
+
+def zero(A):
+    assert A % 3 == sp.zeros(*A.shape)
+
+def E(i,j):
+    return sp.eye(3).col(i-1)*sp.eye(3).row(j-1)
+
+def comm(A,B):
+    return A*B-B*A
+
+h=sp.diag(1,-1,0)
+u=[E(2,1),E(3,2),E(1,3)]
+v=[a.T for a in u]
+S=[h]+u+v
+
+def coord(M):
+    assert sp.trace(M)%3==0
+    return sp.Matrix([M[0,0]-M[2,2]]+[sp.trace(a.T*M) for a in S[1:]])
+
+def ad(Z):
+    return sp.Matrix.hstack(*(coord(comm(Z,y)) for y in S))%3
+
+def delta(A):
+    return sp.diag(sp.zeros(1),A,-A.T)
+\end{verbatim}
+}
+\src{Программа проверяет таблицы и конечные равенства. Структурные доказательства простоты и верхние границы торальных рангов приведены отдельно в R67.}
+\newpage
+\hdr{Внешние дифференцирования}
+Ядро матрицы \texttt{D} состоит из решений правила Лейбница для неизвестного оператора размера \(7\times7\). Проверяются размерность ядра и порождение его указанными матрицами. Для обоих случаев R65 проверяются \([F,\ad X]=[G,\ad X]=0\) и \([F,G]=-\ad X\). Проверка идёт по коэффициентам в \(\F[c]\).
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def small_matrices():
+    c=sp.Symbol("c")
+    def vanish(A):
+        assert all(sp.Poly(t,c,modulus=3).is_zero for t in A)
+    L=[ad(z) for z in S]
+    def defects(Z):
+        return sp.Matrix.vstack(*[Z*L[i].col(j)-L[i]*Z.col(j)+L[j]*Z.col(i)
+                                  for i,j in combinations(range(7),2)])
+    D=sp.Matrix.hstack(*(defects(sp.eye(49).col(j).reshape(7,7)) for j in range(49)))
+    assert 49-rank(D)==14
+    deriv=L+[delta(A) for A in S+[sp.eye(3)]]
+    assert rank(sp.Matrix.hstack(*(m.reshape(49,1) for m in deriv)))==14
+    for Z in deriv:
+        zero(defects(Z))
+    zero(delta(sp.eye(3))-L[0])
+    for i in range(3):
+        j,k=(i+1)%3,(i+2)%3
+        zero(coord(comm(u[i],u[j])+v[k]))
+        zero(coord(comm(v[i],v[j])-u[k]))
+        for q in range(3):
+            zero(coord(comm(u[i],v[q])+int(q==i)*h))
+    for X,F,G in [
+            (u[0]+v[0], delta(E(1,2)+c*E(2,3))-ad(u[2]), delta(E(1,3))+ad(u[1])),
+            (u[2]+v[2], delta(E(2,3))+ad(v[0]), delta(E(1,3))-ad(v[1]))]:
+        Z=ad(X)
+        assert Z!=sp.zeros(7)
+        for B in (X**3-X, Z**3-Z, comm(F,Z),comm(G,Z),comm(F,G)+Z):
+            vanish(B)
+    print("Der psl3: 14. Polynomial identities OK")
+\end{verbatim}
+}
+\src{Таким образом, вычисление препятствия для двух внешних направлений действительно охватывает все \(c\in k\).}
+\newpage
+\hdr{Формирование таблиц и Якоби}
+Ключи \texttt{C[i,j]} — номера ненулевых координат скобки векторов \(i,j\). Сначала проверяется кососимметричность. Далее достаточно неупорядоченных троек различных индексов, так как выражение Якоби знакопеременно.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def inc(a,j,t):
+    b=list(a)
+    b[j]+=t
+    return tuple(b)
+
+def shift(a,b,*positions):
+    c=tuple(x+y for x,y in zip(a,b))
+    for j in positions:
+        c=inc(c,j,-1)
+    return c
+
+def add(out,key,value):
+    v=(out.get(key,0)+value)%3
+    if v: out[key]=v
+    else: out.pop(key,None)
+
+def good(a):
+    return min(a)>=0 and max(a)<=2
+
+class Table:
+    def __init__(self,labels,function):
+        self.labels=list(labels)
+        self.n=len(self.labels)
+        self.idx={a:i for i,a in enumerate(labels)}
+        assert len(self.idx)==self.n
+        self.C={}
+        for i,j in product(range(self.n),repeat=2):
+            c=function(self.labels[i],self.labels[j])
+            self.C[i,j]={self.idx[a]:v%3 for a,v in c.items() if v%3}
+    def jacobi(self):
+        for i,j in product(range(self.n),repeat=2):
+            assert self.C[i,j]=={l:(-v)%3 for l,v in self.C[j,i].items()}
+        for i,j,k in combinations(range(self.n),3):
+            ans={}
+            for a,b,c in [(i,j,k),(j,k,i),(k,i,j)]:
+                for t,p in self.C[b,c].items():
+                    for l,q in self.C[a,t].items(): add(ans,l,p*q)
+            assert not ans,(i,j,k,ans)
+        return comb(self.n,3)
+\end{verbatim}
+}
+\src{Нумерация с нуля. Для каждого индекса словарь хранит только ненулевые коэффициенты по модулю три.}
+\newpage
+\hdr{Проекции и производные ряды}
+Метод \texttt{verify\_map} проверяет сюръективность и скобку на всех парах. В \texttt{ideal\_test} проверяются идеальность и убывание координатных оболочек членов производного ряда. Этот тест достаточен для разрешимости рассматриваемых ядер. Функция \texttt{poisson} задаёт кольцо с первой переменной \(X^3=z\) по модулю констант.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+    def verify_map(self,key,images,quot):
+        assert set(images.values())-{None}==set(range(quot.n))
+        for i,j in product(key, repeat=2):
+            a,b=images[i],images[j]
+            lhs={}
+            for k,v in self.C[i,j].items():
+                assert k in images
+                if images[k] is not None:add(lhs,images[k],v)
+            rhs={} if a is None or b is None else quot.C[a,b]
+            assert lhs==rhs,(i,j,lhs,rhs)
+    def ideal_test(self,key,rad):
+        assert set(rad)<=set(key)
+        for i,j in product(key,rad):
+            assert set(self.C[i,j])<=set(rad)
+        W=set(rad)
+        while W:
+            new=set().union(*(set(self.C[i,j]) for i,j in combinations(W,2)))
+            assert new<W
+            W=new
+    def weights(self,index):
+        A=self.idx[index]
+        assert all(set(self.C[A,i])<={i} for i in range(self.n))
+        return [self.C[A,i].get(i,0) for i in range(self.n)]
+
+def poisson(n,z=0,top=False):
+    labels=list(product(range(3),repeat=n))[1:]
+    if not top:labels=labels[:-1]
+    def fn(a,b):
+        ans={}
+        for i in range(0,n,2):
+            c=shift(a,b,i,i+1)
+            t=a[i]*b[i+1]-a[i+1]*b[i]
+            if c[0]>=3:
+                c=inc(c,0,-3)
+                t*=z
+            if good(c) and any(c):add(ans,c,t)
+        return ans
+    return Table(labels,fn)
+\end{verbatim}
+}
+\src{Для определения всего радикала дополнительно нужна нулевость радикала фактора, доказанная в R65–R67.}
+\newpage
+\hdr{Прямое распознавание сечений}
+Внутри сечения \texttt{key} по оставшейся координате веса \texttt{wt} выделяем \(H,L_a,L_{-a}\). Матрицы действия \(A_h\) заданы над \(\F\), и при размере до девяти \(A_h^9=\chi_a(h)^9 I=\chi_a(h)I\) по R60 и биективности Фробениуса. Действительно, скаляр девятой степени лежит в \(\F\) и совпадает со своим единственным девятым корнем. Так вычисляется \(B=B_a\) из R66.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def recognize(T,key,wt,expected):
+    H,X,Y=([j for j in key if wt[j]==u] for u in range(3))
+    n=len(X)
+    assert 0<n<=9 and len(Y)==n
+    acts={}
+    chi={}
+    for h in H:
+        assert all(set(T.C[h,i])<=set(X) for i in X)
+        A=sp.Matrix([[T.C[h,j].get(i,0) for j in X] for i in X])
+        P=(A**9)%3
+        chi[h]=P[0,0]
+        zero(P-chi[h]*sp.eye(n))
+        acts[h]=A
+    def value(i,j):
+        return sum(t*chi[h] for h,t in T.C[i,j].items())%3
+    B=sp.Matrix([[value(i,j) for j in Y] for i in X])
+    images=[]
+    nil=[]
+    for h,A in acts.items():
+        C=A.T*B
+        images.append(C.reshape(n*n,1))
+        nil.append(rank(C-chi[h]*B))
+    result=rank(B),rank(sp.Matrix.hstack(*images)),max(nil)
+    assert result==expected,(result,expected)
+    print("Section",len(key),result)
+\end{verbatim}
+}
+\src{Столбцы из \(A_h^{\mathsf T}B\) измеряют размерность образа \(H\) на \(E_a\), поскольку спаривание совершенно после удаления ядер. Третий показатель — максимум рангов \((A_h-\chi_a(h)I)^{\mathsf T}B\) по базису \(H\). Для восьмимерного фактора все такие операторы кратны одной матрице, так что максимум равен рангу отметки. Для остальных он нулевой.}
+\newpage
+\hdr{Семь и восемь измерений}
+Сначала сверяется таблица \(\Po^0/k1\) с матричной моделью R65. Затем для \(X=x+z,\ z=0,1\) проверяются обратимость и сохранение скобки при замене мономиального базиса, а также ранги на обоих знаках.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def poisson_classes():
+    P=poisson(2,top=True)
+    S0=poisson(2)
+    assert (P.n,S0.n)==(8,7)
+    assert S0.jacobi()==35 and P.jacobi()==56
+    labels=[(1,1),(0,1),(2,0),(1,2),(2,1),(0,2),(1,0)]
+    signs=[1,1,1,1,-1,-1,-1]
+    for i,j in product(range(7),repeat=2):
+        c=S0.C[S0.idx[labels[i]],S0.idx[labels[j]]]
+        zero(sp.Matrix([c.get(S0.idx[w],0)*signs[i]*signs[j]*signs[l]
+                        for l,w in enumerate(labels)])-ad(S[i]).col(j))
+    for z in [0,1]:
+        R=poisson(2,z,top=True)
+        M=sp.zeros(8)
+        for i,(a,b) in enumerate(R.labels):
+            for j in range(a+1):
+                if (j,b)!=(0,0):
+                    M[P.idx[j,b],i]=comb(a,j)*z**(a-j)
+        assert rank(M)==8
+        for i,j in product(range(8),repeat=2):
+            lhs=sum((M.col(k)*v for k,v in R.C[i,j].items()),sp.zeros(8,1))
+            rhs=sp.zeros(8,1)
+            for a,b in product(range(8),repeat=2):
+                for k,v0 in P.C[a,b].items():rhs[k]+=M[a,i]*M[b,j]*v0
+            zero(lhs-rhs)
+        w=R.weights((1,1))
+        assert w==[(b-a)%3 for a,b in R.labels]
+        for r in [1,2]:
+            J=[i for i in range(8) if w[i]==r]
+            N=sp.Matrix([[R.C[R.idx[2,2],j].get(i,0) for j in J] for i in J])
+            assert rank(N)==1+z
+            zero(N**3)
+\end{verbatim}
+}
+\src{Цикл по \(z\) продолжается на следующей странице, где строятся сечения гамильтоновой модели.}
+\newpage
+\hdr{Гамильтонова и контактная скобки}
+Здесь проверяется подстановка \(zw=0\) в обозначениях R67, то есть отбрасывание всех членов с положительной степенью \(zw\). Параметр \texttt{z} в коде обозначает куб первой переменной. В функции \texttt{contact} он обозначает куб третьей переменной.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+        T=poisson(4,z)
+        assert T.n==79
+        tr=T.jacobi()
+        wi=T.weights((1,1,0,0))
+        wj=T.weights((0,0,1,1))
+        assert len(set(zip(wi,wj)))==9
+        key=[i for i,u0 in enumerate(wj) if u0==0]
+        images={}
+        for i in key:
+            a,b,c,d=T.labels[i]
+            assert c==d
+            images[i]=R.idx.get((a,b)) if c==0 else None
+        rad=[i for i in key if images[i] is None]
+        assert (len(key),len(rad))==(25,17)
+        T.ideal_test(key,rad)
+        T.verify_map(key,images,R)
+        assert tr==79079
+        recognize(T,key,wi,(3,2,1+z))
+        print("H4",z,tr)
+
+def contact(z):
+    labels=list(product(range(3),repeat=3))[:-1]
+    def fn(a,b):
+        s,t,i=a
+        u,w,j=b
+        out={}
+        for key,d in [(shift(a,b,2),(2-s-t)*j-i*(2-u-w)),
+                      (shift(a,b,0,1),s*w-t*u)]:
+            if key[2]>=3:
+                key=inc(key,2,-3)
+                d*=z
+            if good(key):add(out,key,d)
+        return out
+    return Table(labels,fn)
+\end{verbatim}
+}
+\src{Для каждой гамильтоновой таблицы проверено \(\binom{79}{3}=79\,079\) троек, а также размерность сечения \(25\), ядра \(17\) и фактора \(8\).}
+\newpage
+\hdr{Сдвиг контактной координаты}
+Проверяются обе системы координат, появление исключительных мономов в доказательстве простоты и отождествление сечения по модулю центральной прямой с \(\Po^0/k1\). Сдвиг \(\tau=1+t\) разворачивается по биному.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def check_contact():
+    S0=poisson(2)
+    old=contact(0)
+    T=contact(1)
+    assert old.jacobi()==T.jacobi()==2600
+    one=old.idx[0,0,0]
+    time=old.idx[0,0,1]
+    exceptional=old.idx[2,2,1]
+    generated={k for i in range(old.n) for k in old.C[one,i]}
+    assert {i for i,a in enumerate(old.labels) if a[2]<2}-generated=={exceptional}
+    assert old.C[time,exceptional]=={exceptional:1}
+    assert time in generated
+    for i,(a,b,j) in enumerate(old.labels):
+        coeff=(2*j-2+a+b)%3
+        assert old.C[time,i]==({i:coeff} if coeff else {})
+    assert old.C[old.idx[2,0,0],old.idx[0,1,2]]=={old.idx[1,0,2]:2}
+    assert old.C[old.idx[0,2,0],old.idx[1,0,2]]=={old.idx[0,1,2]:1}
+    def expansion(a):
+        s,t,i=a
+        return {old.idx[s,t,j]:comb(i,j) for j in range(i+1)}
+    E0=[expansion(a) for a in T.labels]
+    for i,j in product(range(T.n),repeat=2):
+        test={}
+        for k,r in T.C[i,j].items():
+            for a,x in E0[k].items():add(test,a,r*x)
+        for a,x in E0[i].items():
+            for b,y in E0[j].items():
+                for k,r in old.C[a,b].items():add(test,k,-r*x*y)
+        assert not test
+    w=T.weights((0,0,1))
+    w2=T.weights((1,1,0))
+    assert len(set(zip(w,w2)))==9
+    key=[i for i in range(T.n) if not w[i]]
+    images={i:S0.idx.get(T.labels[i][:2]) for i in key}
+    rad=[i for i in key if images[i] is None]
+    assert len(key)==8 and rad==[T.idx[0,0,1]]
+    T.ideal_test(key,rad)
+    T.verify_map(key,images,S0)
+    recognize(T,key,w2,(3,1,0))
+    print("Contact 2600 x 2")
+\end{verbatim}
+}
+\src{При сдвиге проверяются все \(26^2\) пар. Само тождество Якоби проверяется на \(2600\) тройках в каждой из двух таблиц.}
+\newpage
+\hdr{Векторные поля и запуск}
+Для знака \(-1\) проверяется разрешимость всего сечения. Для \(+1\) проверяется проекция линейной части на \(\mathfrak{gl}_2\). Дополнительная скалярная прямая в радикале учтена в R67. Обе строки распознаются также по рангам.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def witt():
+    labels=[(a,i) for a in product(range(3),repeat=2) for i in (0,1)]
+    def fn(X,Y):
+        a,i=X
+        b,j=Y
+        ans={}
+        for k,l,c in [(i,j,b[i]),(j,i,-a[j])]:
+            u=shift(a,b,k)
+            if good(u):add(ans,(u,l),c)
+        return ans
+    T=Table(labels,fn)
+    assert T.jacobi()==816
+    w=T.weights(((1,0),0))
+    u=T.weights(((0,1),1))
+    for sign in (-1,1):
+        key=[i for i in range(T.n) if not (w[i]+sign*u[i])%3]
+        assert len(key)==6
+        assert {w[i] for i in key}=={0,1,2}
+        if sign==-1:
+            for label,wt in [(((0,2),0),2),(((2,1),0),1)]:
+                i=T.idx[label]
+                assert i in key and w[i]==u[i]==wt
+            T.ideal_test(key,key)
+        else:
+            rad=[i for i in key if sum(T.labels[i][0])>1]
+            assert len(rad)==2
+            T.ideal_test(key,rad)
+            lin=[i for i in key if i not in rad]
+            def unit(i):
+                a,j=T.labels[i]
+                return sp.eye(2).col(a.index(1))*sp.eye(2).row(j)
+            for i,j in product(lin,repeat=2):
+                rhs=sum((r*unit(k) for k,r in T.C[i,j].items()),sp.zeros(2))
+                zero(comm(unit(i),unit(j))-rhs)
+        recognize(T,key,w,(0,0,0) if sign==-1 else (1,1,0))
+    print("W2 816")
+
+if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
+    small_matrices()
+    witt()
+    check_contact()
+    poisson_classes()
+\end{verbatim}
+}
+\src{Ожидаемые тройки инвариантов в порядке запуска равны \((0,0,0),(1,1,0),(3,1,0),(3,2,1),(3,2,2)\). Команда и контрольные значения приведены в PLAN.md.}
+\end{document}
