@@ -1,0 +1,171 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R27}
+\newcommand{\running}{Подъёмы пуассонова фактора и сопряжения}
+\newcommand{\OOO}{\mathcal C}
+\newcommand{\om}{\omega}
+\begin{document}
+\start
+\hdr{Подъёмы пуассонова фактора}
+\term{Условия R27–R31.} Рассматриваем ветвь IV при \(d_*=8,\ d=3\) над алгебраически замкнутым полем \(k\) характеристики три. Используем R18–R24 с предпосылками шагов 10–11 и 69, с. 2–14. Фиксируем одно сечение \(M\), отождествлённое с его точным действием на \(V=\OO^3\). Обозначим
+\[
+ \OO=k[x,y]/(x^3,y^3),\quad N=x^2y^2,\quad \Int(f)=[N]f,\quad
+ \OOO=\ker\Int,\quad Q=\OO/k,\quad S=\OOO/k .
+\]
+Пишем \(D=\partial_t,\ Y=t\) на \(k[t]/(t^3)\), \(A_g=gI\), \(W(p\,dx+q\,dy)=pD+qY\), \(W_g=W(dg)\). Обозначим \(D_f=\{f,-\}=f_x\partial_y-f_y\partial_x\). Как в R24,
+\[
+ K_f=D_f+\tfrac12 f_{xx}D^2+f_{xy}(YD+\tfrac12 I)+\tfrac12 f_{yy}Y^2.
+\]
+Фиксированы радикал \(R=A_{\OOO}+W_{\OOO}\) и проекция на \(Q\), определяемая дифференцированием скалярных матриц. Сначала классифицируем образы сечения. Представитель каждого класса можно менять на любой элемент того же смежного класса по \(R\). Условие, чтобы сами представители давали гомоморфизм \(Q\to M\), исследуется в R28.
+
+\boxnote{\term{Утверждение R27.} Все замкнутые по скобке образы имеют вид
+\[
+ \begin{aligned}
+ M&=M'+kZ,\qquad M'=R+K_{\OOO},\\
+ Z&=K_N+W(\om)+\ell A_N,\\
+ \om&=\eta\,dN+b x^2dx+c y^2dy+e x\,dy .
+ \end{aligned}                                                    \tag{1}
+\]
+Пять параметров произвольны до наложения условий на поперечные скобки. С точностью до сопряжения в \(\operatorname{GL}_3(\OO)\) список таков.
+\begin{itemize}
+\item При \(b=c=e=0\) остаётся \(Z=K_N+\lambda A_N\), где \(\lambda=\ell-\eta^2\). Разные \(\lambda\) дают разные классы.
+\item При \((b,c,e)\ne0\) можно положить \(\eta=\ell=0\). Тройка определяется с точностью до общего знака.
+\end{itemize}}
+\src{Здесь буквы \(b,c,e\) обозначают локальные коэффициенты формы. В R29 вся вторая строка списка исключается эквивариантностью смешанной скобки.}
+\newpage
+\hdr{Семь фиксированных подъёмов}
+По (6)–(7) R24 любой линейный выбор представителей имеет вид
+\[
+      T_f=K_f+W(\alpha_f)+A_{u_f},\qquad
+      \alpha_f=p_f\,dx+q_f\,dy,\qquad
+      \kappa_f=(q_f)_x-(p_f)_y\in k .
+\]
+Положим \(\delta(p\,dx+q\,dy,r\,dx+s\,dy)=ps-qr\). Напомним правила
+\[
+ \begin{aligned}
+ {}[K_f,K_g]&=K_{\{f,g\}}, & [K_f,A_u]&=A_{\{f,u\}},\\
+ [W(\alpha),W(\beta)]&=A_{\delta(\alpha,\beta)},&
+ [K_f,W(\alpha)]&=W(\mathcal L_{D_f}\alpha).
+ \end{aligned}
+\]
+Если \(d\alpha=\kappa\,dx\wedge dy\) с постоянным \(\kappa\), то
+\[
+ \mathcal L_{D_f}\alpha=d\rho_f(\alpha),\qquad
+ \rho_f(\alpha)=\alpha(D_f)-\kappa f,\qquad
+ \Int(\rho_f(\alpha))=-2\kappa\Int(f).                             \tag{2}
+\]
+Последнее равенство получается переносом производных с \(f\) на коэффициенты формы. Обе производные имеют нулевой интеграл.
+
+\sect{Часть, соответствующая формам}
+В коммутаторе \([T_f,T_g]\) эта часть равна \(W(d(\rho_f(\alpha_g)-\rho_g(\alpha_f)))\). Поэтому \(\kappa\) обращается в нуль на \([Q,Q]=S\), ведь добавление элемента \(R\) меняет форму лишь на точную. Следовательно, \(\kappa_f=\kappa_N\Int(f)\). Теперь по (2) интеграл разности двух первообразных нулевой. Итак, \(\alpha_f\in d\OOO\) для всех \(f\bmod k\in S\), поскольку такие классы порождаются скобками.
+
+\sect{Скалярная часть}
+Вычтем соответствующие \(W_g\in R\) и выберем \(\alpha_f=\Int(f)\alpha_N\). Тогда \(\delta(\alpha_f,\alpha_g)=0\), а скалярная часть коммутатора равна \(A_{\{f,u_g\}-\{g,u_f\}}\) и принадлежит \(R\). Значит, для \(f\in\OOO\) можно брать сам \(K_f\).
+
+\boxnote{Остался только подъём \(N\). Любая форма с постоянным внешним дифференциалом и любая скалярная часть в этом подъёме дают замкнутое сечение. Формула (2) при \(f\in\OOO\) даёт \([K_f,Z]\in M'\), а \(\Int\delta(\alpha_N,dg)=\kappa_N\Int(g)=0\) для \(g\in\OOO\).}
+\newpage
+\hdr{Нормализатор радикала и сечения}
+После вычитания \(\kappa_N x\,dy\) форма замкнута. Из её коэффициента при \(dx\) интегрированием по \(x\) убираем все члены с показателем \(x\) ниже двух. Замкнутость заставляет оставшийся коэффициент при \(x^2dx\) быть постоянным, а коэффициент при \(dy\) зависеть только от \(y\). Аналогично остаётся \(c y^2dy\). Таким образом, по модулю \(d\OOO\) получаем единственную запись (1). Независимость следует из внешнего дифференциала, двух неинтегрируемых мономов и \(\ker d=k\). Скаляр по модулю \(\OOO\) задаётся \(\ell=\Int(u_N)\).
+
+\sect{Что может сделать сопряжение}
+Пусть \(G\in\operatorname{GL}_3(\OO)\) сопрягает два образа (1). Оно сохраняет \(R\) как разрешимый радикал, так как \(Q\) не имеет ненулевых разрешимых идеалов по R22. Оно действует тождественно на \(Q\) по коммутаторам с \(A_x,A_y\). Поэтому на \(R/Z(R)\simeq S\) оператор сопряжения коммутирует с присоединённым действием \(S\). По простоте \(S\) это скаляр \(\varepsilon\), а \([D,Y]=I\) влечёт \(\varepsilon^2=1\). Знак минус реализуется подстановкой \(t\mapsto-t\), сохраняющей все \(K_f\).
+
+После учёта знака остаются
+\[
+        D\longmapsto D+sI,\qquad Y\longmapsto Y+rI,\qquad
+        s,r\in(x,y).
+\]
+Условие на постоянные члены следует из нулевых кубов. Пусть \(v=s\partial_x+r\partial_y\). Из \(W_f\mapsto W_f+A_{v(f)}\) получаем \(\Int(v(f))=0\) при \(f\in\OOO\). Это равносильно
+\[
+                      s_x+r_y=\tau\in k
+\]
+по переносу производных и невырожденности спаривания \(\Int(uv)\).
+
+\sect{Реализация всех сдвигов}
+Подходит матрица \(G_v=E(-sY)E(rD)\), где \(E(B)=1+B+B^2/2\). Прямое умножение с учётом \(s^3=r^3=0\) даёт указанные сдвиги. Две реализации отличаются скалярным множителем \(aI\), \(a\in\OO^\times\), поскольку \(D,Y\) порождают все постоянные матрицы. Он добавляет к \(K_f\) скаляр \(-D_f(a)/a\) с нулевым интегралом. Действительно, \(\partial_x(a_y/a)=\partial_y(a_x/a)\).
+\newpage
+\hdr{Действие на параметры}
+При сопряжении \(G_v\) производная \(\partial_i\) переходит в \(\partial_i+s_iY-r_i(D+sI)\) для \(i=x,y\). Это следует дифференцированием двух множителей с учётом \(D^3=Y^3=0\). Подстановка в \(K_f\) даёт
+\[
+ \begin{aligned}
+  G_v K_f G_v^{-1}&=K_f+W_{v(f)-\tau f}+A_{B_v(f)},\\
+  B_v(f)&=\tfrac12 s^2 f_{xx}+sr f_{xy}+\tfrac12 r^2 f_{yy}-sD_f(r).
+ \end{aligned}                                                     \tag{3}
+\]
+В частности, \(G_v\) нормализует \(M'\). Для проверки скалярной части можно перенести все производные с \(f\). Коэффициент в интеграле равен
+\[
+   \tfrac12(s^2)_{xx}+(sr)_{xy}+\tfrac12(r^2)_{yy}+\{s,r\}
+       =(s_x+r_y)^2+v(s_x+r_y)=\tau^2 .
+\]
+Для части с \(W\) имеем \(\Int(v(f)-\tau f)=-2\tau\Int(f)=\tau\Int(f)\).
+
+\sect{Параметры старшего монома}
+Запишем \(s_{ij}=[x^iy^j]s,\ r_{ij}=[x^iy^j]r\) только в формулах ниже. Вклад \(W(\om)\) в новый скаляр равен \(\om(v)\). Получаем
+\[
+ \begin{aligned}
+  \eta'&=\eta+\tau,\qquad (b',c',e')=(b,c,e),\\
+  \ell'&=\ell+\tau^2-\eta\tau+b s_{02}+c r_{20}+e r_{12}.
+ \end{aligned}                                                     \tag{4}
+\]
+Четыре числа \(\tau,s_{02},r_{20},r_{12}\) независимы. Например, для произвольных \(u,w,z\in k\) можно взять
+\[
+          s=\tau x+u y^2-zx^2y,\qquad r=w x^2+zxy^2 .
+\]
+Поэтому \(\eta\) всегда убирается. При ненулевой тройке одновременно убирается \(\ell\). При нулевой тройке \(\ell-\eta^2\) сохраняется по (4). Знак на с. 3 меняет одновременно \(\eta,b,c,e\) на противоположные, не меняя \(\ell\).
+
+\boxnote{Это доказывает классификацию (1) при фиксированных координатах \(\OO\). В частности, весь набор \(K_N+\eta W_N+\eta^2 A_N\) даёт один образ с точностью до сопряжения. \done}
+\end{document}

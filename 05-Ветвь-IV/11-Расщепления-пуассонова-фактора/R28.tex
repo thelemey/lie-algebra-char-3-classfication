@@ -1,0 +1,201 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R28}
+\newcommand{\running}{Расщепления пуассонова фактора}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Lcal}{\mathcal L}
+\begin{document}
+\start
+\hdr{Расщепления пуассонова фактора}
+Сохраним обозначения R27. Выясним, когда у проекции \(M\to Q\) существует линейное правое обратное, сохраняющее скобку. Такое отображение называем расщеплением. В R29–R31 его существование заранее не предполагается.
+
+\boxnote{\term{Утверждение R28.} В списке R27 расщепление существует в точности в следующих случаях.
+\begin{itemize}
+\item При нулевой тройке \((b,c,e)\) требуется \(\lambda=0\).
+\item При ненулевой тройке требуется \(e=0\).
+\end{itemize}
+Все расщепления, с точностью до сопряжения всей пары из сечения и расщепления в \(\operatorname{GL}_3(\OO)\), приведены на с. 5.}
+
+\sect{Два уравнения}
+Представим расщепление в виде
+\[
+ j(f)=K_f+W(\alpha_f)+A_{u_f},\qquad f\in Q .
+\]
+Здесь \(\alpha_f,u_f\) линейны и обращаются в нуль на константах. Для \(f\in\Ccal\) имеем \(\alpha_f\in d\Ccal,\ u_f\in\Ccal\). По формулам R27 условие \([j(f),j(g)]=j(\{f,g\})\) равносильно системе
+\begin{align}
+\alpha_{\{f,g\}}&=\Lcal_{D_f}\alpha_g-\Lcal_{D_g}\alpha_f,       \tag{1}\\
+ u_{\{f,g\}}&=\{f,u_g\}+\{u_f,g\}+\delta(\alpha_f,\alpha_g).       \tag{2}
+\end{align}
+В (2) равенство понимается в \(\OO\), включая постоянные члены. Именно они дают первое препятствие.
+
+\sect{Что происходит на квадратичных мономах}
+Пусть \(q=x^2,xy,y^2\). Имеем \(\{q,N\}=0\). В (1) правая часть равенства \(\Lcal_{D_q}\alpha_N=\Lcal_{D_N}\alpha_q\) имеет коэффициенты степени не ниже двух. Поэтому постоянная и линейная части \(\alpha_N\) инвариантны под всеми тремя квадратичными гамильтонианами. По весам \(xy\) остаются лишь \(x\,dy,y\,dx\), а действие \(x^2\) оставляет прямую \(k(x\,dy-y\,dx)\).
+\newpage
+\hdr{Препятствие и дифференцирования}
+Положим \(P=xy^2,\ B=x^2y\). Если линейная часть \(\alpha_N\) равна \(a(x\,dy-y\,dx)\), то по \(\{y,N\}=P,\ \{x,N\}=-B\) из (1) следуют
+\[
+                 \alpha_P(0)=-a\,dy,\qquad \alpha_B(0)=a\,dx .
+\]
+Но \(\{P,B\}=0\), и оба поля \(D_P,D_B\) нулевые в точке. Подстановка в (2) даёт \(a^2=0\). Таким образом, \(d\alpha_N=0\), поскольку коэффициент при \(dx\wedge dy\) постоянен. Это означает \(e=0\) в R27.
+
+\sect{Лемма о \(Q\)}
+Любое дифференцирование \(T:Q\to Q\) имеет вид
+\[
+           T(f)=v(f)-\tau f \pmod k,\qquad
+           v=s\partial_x+r\partial_y,\quad \diver v=\tau\in k .   \tag{3}
+\]
+Обратно, все такие операторы подходят по правилу дифференцирования определителя.
+
+Выберем представители \(T(x)=p,\ T(y)=q\). Из \(\{x,y\}=0\) в \(Q\) следует \(p_x+q_y\in k\). Положив \(\tau=-(p_x+q_y)\), \(s=p+\tau x,\ r=q+\tau y\), получаем (3) на \(x,y\) и \(\diver v=\tau\). Вычтем этот оператор. Остаток \(T_0\) убивает \(x,y\), значит, образы квадратичных мономов линейны по коммутированию с частными производными в \(Q\). Вычитанием постоянного поля добьёмся \(T_0(xy)=0\), сохранив первые два равенства.
+
+Тогда \(T_0(N)\in kxy+kN\) по весам \(xy\). Для \(w=x^2,y^2\) имеем
+\[
+                  \{T_0(w),N\}+\{w,T_0(N)\}=0 .
+\]
+Первое слагаемое кубическое, второе квадратичное. Поэтому \(T_0(w)=0\) и \(T_0(N)=zN\). Скобки \(x,y\) с \(N\) дают \(T_0(P)=zP,\ T_0(B)=zB\). Скобка \(x\) с \(P\) есть ненулевая квадратичная функция, откуда \(z=0\). Это доказывает (3). Поле в (3) единственно, что видно по значениям на \(x,y,xy\) и условию на дивергенцию.
+
+\boxnote{В частности, \(T(Q)\subseteq S\) тогда и только тогда, когда \(\tau=0\), так как \(\Int(v(f)-\tau f)=-2\tau\Int(f)\).}
+\newpage
+\hdr{Все возможности для формы}
+При \(e=0\) рассмотрим
+\[
+                \beta_f=-b f_{yy}\,dx-c f_{xx}\,dy .
+\]
+У \(\beta_N\) получаем ровно \(b x^2dx+c y^2dy\), а при \(f\in\Ccal\) имеем \(\beta_f\in d\Ccal\) по мономам. Формы \(\beta_f\) удовлетворяют (1). Например, для слагаемого с \(f_{yy}\) нужно сравнить
+\[
+ \partial_y^2\{f,g\}=\{f_{yy},g\}+\{f,g_{yy}\}+2\{f_y,g_y\}
+\]
+с действием на \(g_{yy}\,dx\). Часть от производных \(dx\) равна
+\[
+        -g_{yy}\,df_y+f_{yy}\,dg_y=-\{f_y,g_y\}\,dx ,
+\]
+что совпадает с последним слагаемым ввиду \(2=-1\). Для \(f_{xx}\,dy\) получаем \(g_{xx}\,df_x-f_{xx}\,dg_x=-\{f_x,g_x\}\,dy\).
+
+\sect{Сведение к постоянному полю}
+Разность \(\alpha_f-\beta_f\) всегда точна, включая \(f=N\). Через изоморфизм \(d:Q\to d\OO\) она задаёт дифференцирование \(Q\) по (1), поскольку \(\Lcal_{D_f}dg=d\{f,g\}\). Следовательно,
+\[
+                 \alpha_f=d(v(f)-\tau f)+\beta_f .
+\]
+Пусть \(X=a_1\partial_x+a_2\partial_y\) — постоянная часть \(v\). Сопряжение матрицей \(G_{X-v}\) из R27 применимо, так как поле \(X-v\) имеет коэффициенты в \((x,y)\) и постоянную дивергенцию. По (3) R27 форма переходит в
+\[
+          \boxed{\quad\alpha_f=d(Xf)-b f_{yy}\,dx-c f_{xx}\,dy .\quad}     \tag{4}
+\]
+Скалярную часть вычислим заново из (2). Этот переход допускает замену всего образа на сопряжённый.
+
+\sect{Остаточная свобода}
+По единственности (3) дальнейшее сопряжение, сохраняющее вид (4), имеет нулевой сдвиг. Остаются умножения на скалярные единицы и замена \(t\mapsto-t\). Последняя меняет общий знак \(a_1,a_2,b,c\).
+\newpage
+\hdr{Скалярный член расщепления}
+Для формы (4) частное решение (2) равно
+\[
+ u_f^0=\tfrac12 X^2 f-a_1 b f_{yy}-a_2 c f_{xx}-bc f_{xy}.         \tag{5}
+\]
+Проверим это тождество непосредственно. Обозначим через \(\partial P(f,g)\) разность \(P\{f,g\}-\{Pf,g\}-\{f,Pg\}\) для линейного оператора \(P\). По правилу Лейбница
+\[
+\begin{aligned}
+ \partial(\tfrac12 X^2)(f,g)&=\{Xf,Xg\},\\
+ \partial(\partial_y^2)(f,g)&=2\{f_y,g_y\},\qquad
+ \partial(\partial_x^2)(f,g)=2\{f_x,g_x\},\\
+ \partial(\partial_x\partial_y)(f,g)&=f_{xx}g_{yy}-f_{yy}g_{xx}.
+ \end{aligned}
+\]
+Раскрытие определителя (4) даёт
+\[
+ \delta(\alpha_f,\alpha_g)=\{Xf,Xg\}
+ +a_1 b\{f_y,g_y\}+a_2 c\{f_x,g_x\}
+ +bc(f_{yy}g_{xx}-f_{xx}g_{yy}),
+\]
+как и требуется.
+
+\sect{Однородное уравнение}
+Пусть \(P(f)=u_f-u_f^0\). Его проекция в \(Q\) есть дифференцирование. По (3) для некоторого поля \(w\) и \(\sigma=\diver w\in k\) она равна классу \(w(f)-\sigma f\). Для \(x,y\) в однородном уравнении имеем равенство функций
+\[
+                  0=P(1)=\{P(x),y\}+\{x,P(y)\}=-\sigma .
+\]
+Значит, \(P(f)-w(f)\) скалярно, обращается в нуль на \(S\) и равно \(h\Int(f)\) с некоторым \(h\in k\). Получили
+\[
+                   u_f=u_f^0+w(f)+h\Int(f),\qquad \diver w=0.       \tag{6}
+\]
+Все слагаемые (6) имеют нулевой интеграл, в том числе при \(f=N\). В (4) также нет члена \(dN\) по модулю \(d\Ccal\). Поэтому в этом базисе \(\eta=\ell=0\). Вместе с R27 это доказывает критерий существования. Обратно, формулы (4)–(6) задают расщепление для всех указанных параметров.
+\newpage
+\hdr{Какие расщепления сопряжены}
+Осталось учесть сопряжение умножением на \(a\in\OO^\times\). Полю \(w=s\partial_x+r\partial_y\) нулевой дивергенции сопоставим замкнутую форму
+\[
+                   \gamma=-r\,dx+s\,dy,\qquad w(f)=\gamma(D_f).
+\]
+Сопряжение вычитает \(da/a\) из \(\gamma\) по R27. Всякая замкнутая форма по модулю таких вычитаний имеет единственного представителя
+\[
+                          P x^2dx+Q_0 y^2dy .                      \tag{7}
+\]
+
+\sect{Устранение точных слагаемых}
+По разложению с. 3 R27 имеем \(\gamma=dz+p x^2dx+q y^2dy\), где \(z\in(x,y)\). Для монома \(m\) положительной степени с коэффициентом из \(k\) возьмём \(a_m=1+m+m^2/2\). Тогда
+\[
+                 da_m/a_m=dm-\tfrac12 m^2dm .
+\]
+При степени \(m\) не ниже двух последнее слагаемое исчезает по степени. При \(m=\mu x\) или \(\mu y\) оно меняет лишь соответствующий коэффициент в (7). Произведение единиц \(a_m\) по всем членам \(z\) устраняет \(dz\), поскольку логарифмическая производная произведения равна сумме.
+
+Если \(da/a=P x^2dx+Q_0 y^2dy\), нормируем \(a(0)=1\). На оси \(y=0\) получаем \(a_x(x,0)=P x^2 a(x,0)=P x^2\). Слева степень не выше единицы, значит, \(P=0\). На другой оси получаем \(Q_0=0\). Это доказывает единственность (7).
+
+\boxnote{\term{Итог.} В формулах (4)–(6) можно и нужно оставить
+\[
+               w=Q_0 y^2\partial_x-P x^2\partial_y .
+\]
+Параметры \(a_1,a_2,b,c,P,Q_0,h\in k\) произвольны. Единственное отождествление меняет одновременно знаки первых четырёх параметров. Действительно, поле и \(h\) в (6) определены однозначно по значениям на \(x,y,N\), а (5) не меняется при общей смене знака. В сечении модели R25 нужно положить \(b=c=0\). \done}
+\src{Различные расщепления одной проекции не дают сами по себе разных алгебр Ли. Классификация полной скобки в R29–R31 обходится без выбора расщепления.}
+\end{document}

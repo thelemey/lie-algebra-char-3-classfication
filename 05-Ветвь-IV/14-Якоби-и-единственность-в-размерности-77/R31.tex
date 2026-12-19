@@ -1,0 +1,187 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R31}
+\newcommand{\running}{Якоби и единственность в размерности 77}
+\newcommand{\LL}{\mathfrak L}
+\begin{document}
+\start
+\hdr{Единственность в размерности 77}
+\boxnote{\term{Теорема R31.} В условиях R18, то есть при абсолютном торальном ранге два, в ветви IV с \(d_*=8,\ d=3\) и при структурных предпосылках шагов 10–11 и 69, с. 2–14, имеется ровно один класс изоморфизма над алгебраически замкнутым полем характеристики три. Его представляет простая алгебра \(\LL\) из R25–R26.
+
+Точнее, в нормировке R29–R30 все решения тождества Якоби имеют вид
+\[
+ \boxed{\quad\lambda=\mu=p=r=0,\qquad q\in k^\times,\qquad s=q^{-1}.\quad}    \tag{1}
+\]
+После одной замены базиса получается таблица R25.}
+
+\sect{От исходной задачи к шести коэффициентам}
+По R18–R24 имеем \(L=M\oplus U\oplus V\) размерностей \(23+27+27\). Достаточно зафиксировать одно из четырёх сечений общего тора. Два поперечных модуля исчерпывают остальные шесть ненулевых весов, поэтому в этом разложении учитываются также скобки между разными направлениями.
+
+По R27 и R29 выберем базис \(V\) и двойственный базис \(U\), так что \(M=M_\lambda\) и
+\[
+ [u,v]=B(u,v)=B_0(u,v)+\lambda A_{u\cdot v}+\mu u(v)I .
+\]
+По R30 формы для двух оставшихся скобок равны \(pP_V+q\Phi_V\) и \(rP_U+s\Phi_U\). Задача сводится к уравнениям над \(k\) на эти шесть чисел.
+
+\sect{Две тройки}
+Обозначим постоянные столбцы в \(V\) через \(e_0,e_1,e_2\), в \(U\) через \(\epsilon_0,\epsilon_1,\epsilon_2\). Для \(v,v'\in V,\ u\in U\) тождество Якоби записывается так
+\[
+         [[v,v'],u]+B(u,v)v'-B(u,v')v=0 .                           \tag{2}
+\]
+Возьмём \(u=N\epsilon_0,\ v=e_0\) и по очереди \(v'=e_1,\ y e_0\). Тогда \(u\) извлекает постоянный член нулевой координаты. В частности, \(u(e_0)=1\).
+\src{В доказательстве необходимости используются только две тройки (2). Достаточность для всех троек доказывается на с. 3.}
+\newpage
+\hdr{Вычисление двух тождеств}
+Положим \(J=xy^2 e_0-x^2y e_2\). Формулы (1) R30 дают
+\[
+ [e_0,e_1]=p\epsilon_2,\qquad [e_0,y e_0]=q\epsilon_2,\qquad
+ [\epsilon_2,N\epsilon_0]=rN e_1+sJ .
+\]
+В первом равенстве выживает только определитель. Во втором дифференцируется \(y\), и используется \(C^y_{V,002}=1\). В последнем определитель даёт \(N e_1\), а коэффициенты \(C^x_{U,200}=-1,\ C^y_{U,202}=1\) дают \(-N_x e_0+N_y e_2=J\).
+
+\sect{Вклад смешанной скобки}
+Из суммы (1) R25 при \(u=N\epsilon_0\) получаем
+\[
+ \begin{array}{c|l|l}
+ z&\text{операторы с }u(g_jz)\ne0 &B_0(u,z)\\ \hline
+ e_0& A_1,\ K_{xy} & K_N-A_{xy}\\
+ e_1& W_x & W_{xy^2}\\
+ y e_0& K_x & A_{xy^2}
+ \end{array}
+\]
+Здесь \(A_1=I\) означает умножение на функцию \(1\), индексы в таблице являются функциями. У \(K_{xy}\) коэффициент на \(e_0\) равен \(1/2=-1\). Операторы в правой колонке выбираются по обратному порядку базиса.
+
+Имеем \((K_N-A_{xy})e_1=W_{xy^2} e_0=-xy e_1\) и \((K_N-A_{xy})(y e_0)=x^2y e_2\). Поэтому разность двух смешанных членов для \(B_0\) равна соответственно нулю и \(-J\). Поправка с \(\lambda\) даёт \(\lambda N e_1\) в первой тройке и нуль во второй, поскольку \(Ny=0\). Поправка с \(\mu\) даёт \(\mu e_1\) и \(\mu y e_0\).
+
+\sect{Сравнение коэффициентов}
+Таким образом, (2) даёт два векторных равенства
+\[
+ \begin{aligned}
+           (pr+\lambda) N e_1+psJ+\mu e_1&=0,\\
+                 qr N e_1+(qs-1)J+\mu y e_0&=0 .
+ \end{aligned}
+\]
+Сравниваем мономы. Имеем \(\mu=0,\ qs=1\), поэтому \(q,s\ne0\). Теперь \(ps=qr=0\) влечёт \(p=r=0\), а \(pr+\lambda=0\) даёт \(\lambda=0\). Получено (1) без деления на заранее неизвестные коэффициенты.
+\newpage
+\hdr{Изоморфизм и все остальные тройки}
+Пусть выполнены (1). Тогда сечение равно \(M_0\) из R25. В нём можно выбрать гомоморфный подъём \(f\bmod k\mapsto K_f\). Смешанная скобка равна \(B_0\), а скобки на \(V,U\) получаются из таблицы R25 умножением на \(q,q^{-1}\) соответственно.
+
+\sect{Устранение последнего параметра}
+Выберем \(a\in k^\times\) с \(a^3=q\), что возможно по алгебраической замкнутости. Рассмотрим отображение в модель R25
+\[
+             F_a(m+u+v)=m+a^{-1}u+av .
+\]
+Оно обратимо, сохраняет скобки с \(M_0\) и сохраняет смешанную скобку по билинейности. Для остальных двух пар требуются в точности равенства
+\[
+   \begin{array}{c|c|c}
+      &F_a([z,z'])&[F_a(z),F_a(z')]_{\LL}\\ \hline
+       z,z'\in V &a^{-1}q\,[z,z']_{\LL}&a^2[z,z']_{\LL}\\
+       z,z'\in U &a q^{-1}[z,z']_{\LL}&a^{-2}[z,z']_{\LL}
+   \end{array}
+\]
+Обе строки совпадают по выбору \(a\).
+
+\sect{Достаточность и существование}
+Для любых трёх аргументов образ суммы Якоби при \(F_a\) равен сумме Якоби их образов в \(\LL\). В R26 она проверена на всех \(77^3=456\,533\) упорядоченных тройках базиса по таблице R25 над \(\F\). По трилинейности и расширению скаляров это доказывает тождество над \(k\), включая тройки из одного поперечного модуля и тройки из трёх разных направлений. Тем самым весь список (1) достаточен.
+
+Простота и абсолютный торальный ранг два модели установлены в R25 с проверками R26. В R26 также проверены параметры четырёх сечений и дан переход к параметрам общего тора при принятых предпосылках. Следовательно, класс существует и единственен. \done
+
+\boxnote{\term{Граница результата.} Доказана единственность в ветви IV при \(d=3\). Для распространения вывода на произвольную простую алгебру размерности 77 потребовалось бы доказать, что она удовлетворяет исходным гипотезам. Восстановление исторической формулировки задачи 59 в доказательство не входит.}
+\newpage
+\hdr{Проверка коэффициентов}
+Этот блок запускается после четырёх блоков R26 в том же процессе Python 3 с NumPy. Команда дана в PLAN.md. По таблице R26 заново вычисляются все \(27^3\) троек типа \((V,V,U)\) со значениями в \(V\). Переменные \(\texttt{pr},\ldots,\texttt{qs}\) обозначают массивы коэффициентов при соответствующих произведениях параметров. Массивы \(\texttt{R0},\texttt{Ra},\texttt{Rb}\) отвечают за \(B_0,\lambda,\mu\) в разности смешанных членов (2).
+
+{\footnotesize\linespread{.98}\selectfont
+\begin{verbatim}
+alt=np.zeros((3,3,3),int)
+for i in range(3):
+    j,l=(i+1)%3,(i+2)%3
+    alt[i,j,l],alt[j,i,l]=1,-1
+C=mul.transpose(0,2,1)[:,:,::-1]
+PV=E('ijl,abc->iajblc',C,alt).reshape(27,27,27)
+PU=PV.reshape(9,3,9,3,9,3)[::-1,:,::-1,:,::-1,:].reshape(PV.shape)
+def mixed(D,H):
+    B=E('lia,ajk->ijlk',D,H)
+    return (B-B.swapaxes(0,1))%3
+dotprod=E('lai,bc->lbica',mul[::-1],eye(3)).reshape(27,27,9)
+act=np.kron(mul,eye(3)).transpose(0,2,1)
+pr,ps,qr,qs=[E('ija,alk->ijlk',X,Y)
+             for X in (PV,A[v,v,u]) for Y in (PU,A[u,u,v])]
+R0=mixed(A[u,v,m],A[m,v,v])
+Ra=mixed(dotprod,act)
+Rb=mixed(eye(27)[:,:,None],eye(27)[None])
+assert not ((R0+qs)%3).any() and not ((Ra-pr)%3).any()
+T=np.stack([pr,ps,qr,qs,Rb])
+e=eye(27)
+J=e[15]-e[23]
+o=0*J
+def check(j,expected):
+    assert not ((T[:,0,j,0]-np.array(expected))%3).any()
+check(1,[e[25],J,o,o,e[1]])
+check(3,[o,o,e[25],J,e[3]])
+assert rk(T[:,0][:,[1,3],0].reshape(5,-1))==5
+print('R31 OK',27**3,'rank',5)
+\end{verbatim}
+}
+\sect{Чтение результата}
+Проверяются две зависимости \(\texttt{R0}=-\texttt{qs}\), \(\texttt{Ra}=\texttt{pr}\). Поэтому на всех этих тройках сумма Якоби есть комбинация пяти массивов \(\texttt{T}\) с коэффициентами
+\[
+                        pr+\lambda,\ ps,\ qr,\ qs-1,\ \mu .
+\]
+Ограничение на две тройки с. 2 имеет ранг пять. Индексы \(1,3\) соответствуют \(e_1,y e_0\) в \(V\), индекс \(0\) в двойственном базисе соответствует \(N\epsilon_0\). Ранг сохраняется при расширении до \(k\). В частности, проверяются коэффициенты многочленов до подстановки значений параметров.
+\src{Последняя строка протокола — \texttt{R31 OK 19683 rank 5}.}
+\end{document}

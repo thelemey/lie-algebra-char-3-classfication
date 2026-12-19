@@ -1,0 +1,189 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R29}
+\newcommand{\running}{Эквивариантные смешанные скобки}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\om}{\omega}
+\begin{document}
+\start
+\hdr{Эквивариантные смешанные скобки}
+Возвращаемся к образам R27. По R18–R20 отождествим \(U\) с \(V^\ast\) спариванием \(u(v)=\Int(\pi[u,v])\), где \(\pi:M\to Q\). В координатах столбцов функций это означает
+\[
+           u(v)=\Int(u\cdot v),\qquad u\cdot v=\sum_{i=0}^2 u_i v_i\in\OO .
+\]
+Пишем \(B(u,v)=[u,v]\) как оператор на \(V\). Через \(B_0\) обозначим скобку (1) R25. В явном виде для \(m_i=x^{\lfloor i/3\rfloor}y^{i\bmod 3}\) она равна
+\[
+ B_0(u,v)=\sum_{j=0}^{22}u(g_{22-j}v)g_j,\qquad
+ (g_j)=(A_{m_0},\ldots,A_{m_7},W_{m_1},\ldots,W_{m_7},K_{m_1},\ldots,K_{m_8}).
+\]
+
+\boxnote{\term{Утверждение R29.} После сопряжения R27 возможны только
+\[
+ \begin{aligned}
+ M_\lambda&=R+K_{\Ccal}+k(K_N+\lambda A_N),\\
+ B(u,v)&=B_0(u,v)+\lambda A_{u\cdot v}+\mu\,u(v)I ,
+                 \qquad \lambda,\mu\in k .                         
+ \end{aligned} \tag{1}
+\]
+Все эти скобки эквивариантны и имеют полный линейный образ в \(M_\lambda\). Оставшиеся тождества Якоби будут наложены в R31.}
+
+\sect{Двойственное отображение}
+Для \(\xi\in M^\ast\) определим \(T(\xi)\in\End_k V\) по \(u(T(\xi)v)=\xi(B(u,v))\). Якоби с одним аргументом в \(M\) даёт
+\[
+          [m,T(\xi)]=T(m\cdot\xi),\qquad
+          (m\cdot\xi)(z)=-\xi([m,z]).                              \tag{2}
+\]
+В базисе (1) R27 введём три группы функционалов, продолжая каждый нулём на остальных слагаемых. Индексы из \(S,Q\) всегда представлены без константы.
+\[
+ \begin{array}{c|l|l}
+  &\text{значения}&\text{индекс}\\ \hline
+ F_g& F_g(m)=\Int(g\pi m)&g\in\Ccal\\
+ G_g& G_g(W_h)=\Int(gh)&g\in S\\
+ E_g& E_g(A_h)=\Int(gh)&g\in Q
+ \end{array}
+\]
+Они дают всё \(M^\ast\) по дополнительным мономам. Начальная часть уже зафиксирована в R19, с. 3, а именно \(T(F_g)=A_g\).
+\newpage
+\hdr{Как исключаются неточные формы}
+Выберем \(\eta=0\) в R27. В формулах ниже \(f,h\in\Ccal,\ g\in S\). Обозначим \(\bar p=p-p(0)\). Из скобок R27 и (2) следуют
+\[
+ \begin{aligned}
+ A_h\cdot G_g&=0,\quad W_h\cdot G_g=F_{\{h,g\}},\\
+ K_f\cdot G_g&=G_{\overline{\{f,g\}}}-\Int(g\rho_f(\om))F_1 .
+ \end{aligned}                                                      \tag{3}
+\]
+Именно значение на \(Z\) даёт последний член, поскольку \([K_f,Z]\) имеет часть \(W_{\rho_f(\om)}\), где \(\rho_f(\om)=\om(D_f)-\kappa f\), \(d\om=\kappa\,dx\wedge dy\).
+
+\sect{Восстановление по коммутаторам}
+Оператор \(T(G_g)\) коммутирует с \(A_x,A_y\), значит, является матрицей над \(\OO\). Его коммутаторы с \(W_x,W_y\) совпадают с коммутаторами \(W_g\). Поэтому \(T(G_g)=W_g+A_{p(g)}\). Из (3) имеем
+\[
+      \{f,p(g)\}=p(\overline{\{f,g\}})-\Int(g\rho_f(\om)).           \tag{4}
+\]
+По модулю констант \(p:S\to Q\) есть гомоморфизм \(S\)-модулей. Он переводит \(S\) в \(S\) по совершенности и тривиальности \(Q/S\), а там скалярен по лемме Шура. Запишем
+\[
+       p(g)=a g+\Int(zg),\qquad z\in S .
+\]
+Подстановка в (4) и равенство \(\{f,g\}(0)=\Int(N\{f,g\})\) дают
+\[
+          \Int\big(g(\{z-aN,f\}-\rho_f(\om))\big)=0 .
+\]
+Обе функции в скобках имеют интеграл нуль по (2) R27. Поэтому они равны по модулю констант.
+
+\sect{Четырёх функций достаточно}
+Положим \(\nu=\om+d(z-aN)\). Получено \(\nu(D_f)=\kappa f\bmod k\). При \(f=x,y\) это даёт \(\nu=(-\kappa y+r)\,dx+(\kappa x+s)\,dy\) с \(r,s\in k\). Подстановка \(x^2,y^2\) даёт \(\kappa=r=s=0\). Итак, \(\om=d(aN-z)\). По единственности записи R27 при \(\eta=0\) имеем \(\om=0,\ a=0,\ z=0\).
+
+\boxnote{Осталось \(Z=K_N+\lambda A_N\). На втором блоке имеем в точности \(T(G_g)=W_g\).}
+\newpage
+\hdr{Последний блок скобки}
+Пусть теперь \(g\in Q\), а \(f,h\in\Ccal\). По определению двойственного действия
+\[
+\begin{aligned}
+ A_h\cdot E_g&=F_{\{h,g\}},\qquad W_h\cdot E_g=G_{\overline{\{h,g\}}},\\
+ K_f\cdot E_g&=E_{\overline{\{f,g\}}}+\lambda\{f,g\}(0)F_1.           
+\end{aligned} \tag{5}
+\]
+Например, последнее слагаемое получается из
+\(-\lambda\Int(g\{f,N\})=\lambda\Int(N\{f,g\})\). Сравнение первых двух коммутаторов с \(K_g\) показывает, что \(T(E_g)-K_g\) коммутирует с \(A_x,A_y,D,Y\). Таким образом,
+\[
+                  T(E_g)=K_g+\lambda A_g+A_{P(g)}
+\]
+для некоторого линейного \(P:Q\to\OO\). Последнее равенство (5) даёт
+\[
+                 \{f,P(g)\}=P(\overline{\{f,g\}}).
+\]
+
+\sect{Почему остаётся ровно одна константа}
+Итак, \(P\) есть гомоморфизм \(S\)-модулей. Ограничение на \(S\) по модулю констант скалярно, как на с. 2. Этот скаляр нулевой, поскольку при \(f=x,g=y\) правая часть равна нулю, а левая равна скаляру. Тогда \(P(S)\subset k\), откуда \(P(S)=0\) по совершенности. На \(Q/S\) образ лежит в \(\OO^S=k\), что сразу видно по двум производным. Получили
+\[
+              \boxed{T(E_g)=K_g+\lambda A_g+\mu\Int(g)I .}         \tag{6}
+\]
+
+\sect{Проверка оставшегося оператора}
+Нужно ещё проверить эквивариантность на \(Z\). Из скобок получаем
+\[
+ \begin{aligned}
+ Z\cdot F_h&=F_{\{N,h\}},\qquad Z\cdot G_h=G_{\{N,h\}},\\
+ Z\cdot E_g&=E_{\{N,g\}}+\lambda F_{\{N,g\}} .
+ \end{aligned}
+\]
+Во второй формуле \(h\) берётся без константы. Скобка с \(N\) имеет нулевые постоянный член и интеграл. Поэтому последняя строка после применения \(T\) равна \(K_{\{N,g\}}+2\lambda A_{\{N,g\}}\), что совпадает с коммутатором \(Z\) и (6). Первые две формулы следуют также из действий на \(A_h,W_h\).
+\newpage
+\hdr{Возвращение к скобке}
+Введём базис \(g_j^\lambda\) сечения \(M_\lambda\), заменив в списке на с. 1 только \(g_{22}=K_N\) на \(Z=K_N+\lambda A_N\). Обозначим через \(t_j\) образ двойственного базисного вектора при \(T\). По трём найденным формулам имеем
+\[
+\begin{array}{c|l|l}
+ j & g_j^\lambda &t_j\\ \hline
+ 0\le j\le7 & A_{m_j}& K_{m_{8-j}}+\lambda A_{m_{8-j}}+\mu\delta_{j0}I\\
+ 8\le j\le14 & W_{m_{j-7}} & W_{m_{15-j}}\\
+ 15\le j\le22 & K_{m_{j-14}}+\lambda\delta_{j,22} A_N & A_{m_{22-j}}
+\end{array}
+\]
+Здесь \(W_{m_{15-j}}\) проходит от \(W_{m_7}\) до \(W_{m_1}\). Формулы (3), (5) и проверка для \(Z\), вместе с \(m\cdot F_h=F_{\{\pi m,h\}}\), устанавливают (2) на всех базисных парах.
+
+\sect{Две скалярные поправки}
+Из \(B(u,v)=\sum_j u(t_jv)g_j^\lambda\) при вычитании \(B_0\) остаётся
+\[
+   \lambda\sum_{i=0}^{8}\Int\big(m_{8-i}(u\cdot v)\big)A_{m_i}
+                  +\mu u(v)I .
+\]
+Слагаемое \(i=8\) происходит от замены \(g_{22}\). Сумма без коэффициента \(\lambda\) равна \(A_{u\cdot v}\) по двойственности мономов. Это и есть (1). Оба выражения сравниваются в \(\End_k V\), так как \(K_N\) при \(\lambda\ne0\) сам может не лежать в сечении.
+
+\sect{Полнота образа}
+Матрицы \(t_j\) линейно независимы. В любой связи коммутаторы с умножениями сначала выделяют все гамильтоновы поля, затем коммутаторы с \(D,Y\) выделяют все семь дифференциалов. Наконец, восемь оставшихся умножений независимы. Следовательно, \(T\) инъективно и линейная оболочка значений \(B\) совпадает с \(M_\lambda\).
+
+\boxnote{До проверки троек из поперечных модулей получена вся двухпараметрическая семья (1) при фиксированном спаривании \(u(v)\). Никакое предположение о расщеплении \(M_\lambda\to Q\) не использовалось. \done}
+\end{document}

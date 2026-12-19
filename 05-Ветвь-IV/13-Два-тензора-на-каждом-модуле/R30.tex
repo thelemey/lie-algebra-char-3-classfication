@@ -1,0 +1,176 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R30}
+\newcommand{\running}{Два тензора на каждом поперечном модуле}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Alt}{\operatorname{Alt}}
+\begin{document}
+\start
+\hdr{Два тензора на каждом модуле}
+Используем \(M_\lambda,U,V\) из R29. Элемент \(I\) действует на \(M_\lambda,U,V\) со значениями \(0,-1,1\). В характеристике три поэтому \([V,V]\subseteq U\) и \([U,U]\subseteq V\). Для каждого \(X=V,U\) отождествим подходящую скобку \(\Lambda^2 X\to X^\ast\) с формой \(T(f,g,l)\) на трёх столбцах функций из \(X\). Предполагаем кососимметрию только по первым двум аргументам. По Якоби с элементом \(M_\lambda\) форма инвариантна.
+
+\boxnote{\term{Утверждение R30.} Для каждого \(X\) и любого \(\lambda\) пространство таких инвариантных форм двумерно с базисом
+\[
+ \begin{aligned}
+ P_X(f,g,l)&=\Int\big(\det(f,g,l)\big),\\
+ \Phi_X(f,g,l)&=\Int\left(\sum_{\nu=x,y}
+ \big(C_X^\nu(f,\partial_\nu g,l)-C_X^\nu(\partial_\nu f,g,l)\big)\right).
+ \end{aligned}                                                      \tag{1}
+\]
+Симметричные трёхлинейные тензоры из R25 продолжаются по \(\OO\)-линейности. Их ненулевые коэффициенты перечислены с точностью до перестановок.
+\[
+ \begin{array}{c|c|c|c}
+ X&\nu&+1&-1\\ \hline
+ V&x&022&112\\
+ V&y&002,\ 011&\text{нет}\\
+ U&x&011&002\\
+ U&y&022,\ 112&\text{нет}
+ \end{array}
+\]}
+
+\sect{Три копии алгебры функций}
+Пусть \(E=k^3\) — пространство постоянных столбцов в \(X\). При фиксированных трёх векторах из \(E\) форма \(T\) задаёт линейный функционал на \(\OO^{\otimes3}\). Инвариантность относительно \(A_h,\ h\in\Ccal\), означает, что он убивает идеал, порождённый
+\[
+             h(x_1,y_1)+h(x_2,y_2)+h(x_3,y_3).
+\]
+В случае \(U\) общий знак отрицательный, что даёт тот же идеал. Действительно, подстановка трёх произвольных функций даёт произведение указанной суммы на произвольный простой тензор.
+\newpage
+\hdr{Почему достаточно первых производных}
+Положим \(x=x_3,\ y=y_3,\ \xi=x_2-x,\ \zeta=y_2-y\). Для \(h=x,y\) получаем \(x_1=x-\xi,\ y_1=y-\zeta\). Для \(h=x^2,xy,y^2\) получаем \(2\xi^2=2\xi\zeta=2\zeta^2=0\). Обратно, в алгебре
+\[
+              \OO[\xi,\zeta]/(\xi^2,\xi\zeta,\zeta^2)
+\]
+сумма трёх значений любой функции равна нулю, и все исходные соотношения усечения выполнены. Это в точности требуемый фактор.
+
+Операторы \(-K_y,K_x\) на \(V\) и на \(U\) действуют как \(\partial_x,\partial_y\), поскольку обе производные кососопряжены относительно \(\Int\). На факторе они дифференцируют коэффициенты при \(1,\xi,\zeta\), оставляя \(\xi,\zeta\) неподвижными. Единственный с точностью до скаляра функционал на \(\OO\), убивающий обе производные, есть \(\Int\). Действительно, каждый моном, кроме \(N\), интегрируется хотя бы по одной переменной.
+
+\sect{Разложение формы}
+Коэффициент при \(\xi\) в произведении трёх функций равен
+\[
+          \big(f\partial_x g-(\partial_x f)g\big)l ,
+\]
+и аналогично для \(\zeta\). Перестановка первых двух множителей меняет знаки \(\xi,\zeta\). Поэтому общий вид \(T\) до действия матриц есть
+\[
+ \Int\left(C^0(f,g,l)+\sum_{\nu=x,y}
+     \big(C^\nu(f,\partial_\nu g,l)-C^\nu(\partial_\nu f,g,l)\big)\right), \tag{2}
+\]
+где \(C^0\) кососимметричен в первой паре, а \(C^x,C^y\) симметричны в ней. Три тензора над \(k\) определяются однозначно по прямой сумме трёх копий \(\OO\) в факторе.
+
+\sect{Действие постоянных матриц}
+На \(E\) операторы \(W_x,W_y\) имеют матрицы
+\[
+   (P,Q)=(D,Y)\quad\text{для }V,\qquad
+   (P,Q)=(-D^{\mathsf T},-Y^{\mathsf T})\quad\text{для }U .
+\]
+Они действуют только на постоянных векторах. Значит, каждый из трёх тензоров в (2) инвариантен под \(P,Q\) по отдельности.
+\newpage
+\hdr{Ограничение на постоянные тензоры}
+Модуль \(E^\ast\) прост для двух операторов, поскольку \(D,Y\) порождают полную матричную алгебру. Для инвариантных тензоров с заданной симметрией первой пары получаем отображения модулей
+\[
+       \Lambda^2 E\longrightarrow E^\ast,\qquad
+       \operatorname{Sym}^2 E\longrightarrow E^\ast .
+\]
+Размерности соответствующих пространств отображений не выше \(1\) и \(2\). В самом деле, на простом факторе источника вклад не выше единицы по лемме Шура и возможен только для фактора размерности три. Остаётся сложить оценки по композиционному ряду, учитывая размерности \(3\) и \(6\).
+
+\sect{Достижение обеих границ}
+Определитель инвариантен, поскольку \(P,Q\) имеют след нуль. Два симметричных тензора \(C_X^x,C_X^y\) с с. 1 независимы. Проверка их инвариантности сводится к следующей таблице. Для матрицы \(B\) положим
+\[
+ \begin{aligned}
+ (\Sigma_B C)_{ijk}&=\sum_s(B_{si}C_{sjk}+B_{sj}C_{isk}+B_{sk}C_{ijs}),\\
+ (\Delta_B C)_{ijk}&=\sum_s(B_{sj}C_{isk}-B_{si}C_{sjk}).
+ \end{aligned}
+\]
+Подстановка \(D e_i=i e_{i-1},\ Y e_i=e_{i+1}\) с нулевыми крайними членами даёт для обоих \(X\)
+\[
+ \begin{array}{c|cc|cc}
+     &\Sigma_P&\Sigma_Q&\Delta_P&\Delta_Q\\ \hline
+ C_X^x&0&0&0&-\epsilon_X\,\det\\
+ C_X^y&0&0&\epsilon_X\,\det&0
+ \end{array}
+ \qquad \epsilon_V=1,\quad\epsilon_U=-1.                          \tag{3}
+\]
+Здесь \(\det(e_0,e_1,e_2)=1\). Например, для \(V\) значение \(\Delta_Q C_V^x\) на \(012\) равно \(C^x_{022}-C^x_{112}=1-(-1)=-1\). Остальные значения получаются теми же двумя сдвигами индекса, в двойственном случае с транспонированием и сменой знака.
+
+\boxnote{Итак, \(C^0\) кратен определителю, а \(C^x,C^y\) пока независимо лежат в плоскости \(\langle C_X^x,C_X^y\rangle\). Полная симметрия тензоров при производных получена из инвариантности.}
+\newpage
+\hdr{Одна комбинация производных}
+При \(h\in\Ccal\) действие \(W_h\) на столбцах имеет вид \(h_xP+h_yQ\). В условии инвариантности (2) все слагаемые без дифференцирования коэффициентов \(h_x,h_y\) исчезают по \(\Sigma_P=\Sigma_Q=0\) на наших тензорах. Остаётся интеграл тензора
+\[
+         h_{xx}\Delta_P C^x+
+         h_{xy}(\Delta_Q C^x+\Delta_P C^y)+
+         h_{yy}\Delta_Q C^y .
+\]
+Подстановка \(x^2/2,xy,y^2/2\) по отдельности показывает
+\[
+          \Delta_P C^x=0,\quad
+          \Delta_Q C^x+\Delta_P C^y=0,\quad
+          \Delta_Q C^y=0.
+\]
+Для выделения каждой координаты достаточно умножить третий постоянный аргумент на \(N\). По (3) первая и третья формулы оставляют \(C^x=q C_X^x,\ C^y=s C_X^y\), а вторая даёт \(q=s\).
+
+\sect{Достаточность для всего сечения}
+Для \(P_X\) матричные части \(K_f,W_h\) имеют нулевой след. В частности, \(\tr(YD+\tfrac12 I)=0\) в характеристике три. След скалярной матрицы тоже равен нулю. Дифференциальная часть даёт интеграл производной \(D_f\) от определителя, равный нулю.
+
+Для \(\Phi_X\) инвариантность под \(M_0\) следует из проверенного в R26 тождества Якоби с одним аргументом в сечении и двумя в \(X\). В самом деле, таблица R25 использует именно \(\Phi_X\), а действие на \(X^\ast\) двойственно действию на \(X\). Кроме того, любая форма (2) инвариантна под \(A_N\) по вычислению фактора на с. 2. Поэтому при замене \(K_N\) на \(K_N+\lambda A_N\) обе формы остаются инвариантными.
+
+\boxnote{В итоге имеются четыре скалярных параметра
+\[
+   [V,V]\ \longleftrightarrow\ pP_V+q\Phi_V,\qquad
+   [U,U]\ \longleftrightarrow\ rP_U+s\Phi_U .
+\]
+Обе пары форм независимы по (2). Все ограничения с хотя бы одним аргументом в сечении теперь выполнены. \done}
+\end{document}
