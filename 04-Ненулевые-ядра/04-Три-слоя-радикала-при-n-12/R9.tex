@@ -1,0 +1,237 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 04 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R9}
+\newcommand{\running}{Три слоя радикала при кратности двенадцать}
+\newcommand{\hP}{\widehat P}
+\newcommand{\hF}{\widehat F}
+\newcommand{\ffr}{\mathfrak f}
+\begin{document}
+\start
+\hdr{Три слоя радикала при \(n=12\)}
+\term{Задача.} В R8 найдено сечение, в котором при \(n=12\) каждый из весов \(a,-a\) встречается в трёх слоях нижнего центрального ряда радикала. Выясним, как связаны эти слои и какие скобки они вынуждают в других сечениях.
+
+\boxnote{\term{Утверждение R9.} При \(n=12\) на торе общего положения в каждом сечении имеем три слоя размерностей \(3+3+3\) в каждом знаке. Для общего \(w\in\ker\sigma\) и \(u\in L_a\setminus\hF_a\) векторы \((\ad w)^i u\), \(i=1,2,3\), дают ненулевые классы во всех трёх слоях по порядку. Второй из них действует с рангом три на каждом поперечном \(E_b\), третий — с рангом один и образом \(k u_{a+b}(a-b)\).
+
+При любом \(n>3\) из тех же условий следует, что \(H\oplus\bigoplus_{e\ne0}\hF_e\) замкнуто относительно скобки. В R10 проверяется совместимость действия этой подалгебры на восьмимерном факторе с тождеством Якоби.}
+
+\sect{Условия и обозначения}
+Сохраняем предпосылки шагов 10–11 и R1–R6, R8. Поле \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). Алгебра Ли \(L\) конечномерна, проста, неабелева, абсолютного торального ранга два. Работаем в ветви III при \(d_*=7,\ n>3\). Для тора \(T\) общего положения пишем
+\[
+ \G=\F^2,\quad V=k\otimes_{\F}\G,\quad H=C_L(T),\quad
+ \HH=\ker(\sigma:H\to T),\quad \dim L_e=n\quad(e\ne0).
+\]
+Оператор \(\ad h\) при \(h\in H\) имеет на \(L_e\) единственное собственное значение \(\chi_e(h)=e(\sigma(h))\). Для \(\xi\in V\) продолжаем \(\chi_\xi\) нулём вне \(H\) и полагаем \(\omega_\xi(v,t)=\chi_\xi([v,t])\). Пишем
+\[
+ \begin{gathered}
+ M_e=H\oplus L_e\oplus L_{-e},\qquad R_e=\rad M_e,\qquad
+ C_e=[R_e,R_e]\cap L_e,\\
+ K_e=R_e\cap L_e,\qquad
+ D_e=\{v\in L_e:\omega_\xi(v,L_{-e})=0\ \text{для всех }\xi\in V\}.
+ \end{gathered}
+\]
+По R5 имеем \(\HH\subset R_e,\ C_e\subseteq D_e\subset K_e\). По R6 в \(E_e=L_e/D_e\) с \(J_e=K_e/D_e\) выделен флаг
+\[
+ 0\subset I_e\subset P_e\subset P_e+J_e\subset F_e\subset E_e,
+ \qquad \text{размерности }0,1,2,3,4,5.
+\]
+Шляпка означает полный прообраз в \(L_e\). В частности, \(U_e=\widehat{P_e+J_e}=\hP_e+K_e\). Черта над вектором обозначает его класс в \(E_e\).
+\src{Здесь исследуются необходимые условия. Число слоёв относится к весам \(\pm e\). Нулевые весовые компоненты слоёв в этот подсчёт не входят.}
+\newpage
+\hdr{В каких сечениях нужен переход}
+\sect{Два действия на флаге}
+На \(E=\bigoplus_{e\ne0} E_e\) действует подалгебра \(H\oplus\bigoplus_{e\ne0}D_e\), сохраняющая все \(\omega_\xi\) в инфинитезимальном смысле (R2, с. 2). По R6, с. 1–3, плоскость \(P_e\) есть образ линейного вложения \(u_e:V\to E_e\). Если \(\xi\notin ke\), то \(k u_e(\xi)\) есть левое ядро \(\omega_\xi\) на \(E_e\times E_{-e}\). При этом \(k u_e(e)=I_e=P_e\cap J_e\), а \(F_e\) есть общий ортогонал к \(P_{-e}\).
+
+Ядро собственной формы \(\omega_e\) на \(E_e\times E_{-e}\) равно \(J_e\) слева и \(J_{-e}\) справа.
+
+Для \(x\in D_a\) пишем \(X=\ad x\) на \(E\). Если \(a,b\) независимы и \(c=a+b\), то
+\[
+ XP_b=0,\quad XF_b\subseteq P_c,\quad XE_b\subseteq F_c,\quad
+ XJ_b\subseteq k u_c(b),\qquad k u_c(b)\cap I_c=0.                 \tag{1}
+\]
+Фиксируем один общий \(w\in\HH\) для всех восьми весов. Это возможно, поскольку пересечение конечного числа непустых открытых подмножеств векторного пространства над \(k\) непусто. Через \(W\) обозначаем \(\ad w\) на \(L\) и на \(E\). По R6, с. 5,
+\[
+ WE_e=J_e,\quad WF_e=I_e,\quad \ker(W|_{E_e})=P_e+J_e,
+ \qquad K_e=WL_e+D_e.                                            \tag{2}
+\]
+\sect{Перенос по меткам}
+По R8, с. 5, хотя бы для одной независимой пары существует переход
+\[
+             x\in C_a,\quad u\in L_b,\qquad
+             z=[x,u]\in\hF_c\setminus U_c.                       \tag{3}
+\]
+Уточним тор по R2, с. 1–2. Сначала фиксируем максимальные размерности \(C_a\), затем ранги отображений
+\[
+           C_a\otimes L_b\longrightarrow L_{a+b}/U_{a+b},
+                  \qquad x\otimes u\longmapsto [x,u]+U_{a+b}.
+\]
+Действительно, \(R_a=(H\cap\ker\chi_a)\oplus K_a\oplus K_{-a}\), а \(C_a\) есть проекция образа скобки \(R_a\wedge R_a\) в вес \(a\). Для \(P_e\) достаточно сложить ядра в двух различных поперечных направлениях. Поэтому все пространства вычисляются по минорам на участках постоянных рангов. Суммы рангов по меткам не зависят от базиса тора, и применим перенос R2 сдвигами по двум осям.
+
+\boxnote{После фиксации базиса \(\G\) найдётся \(\varepsilon\in\{1,-1\}\), для которого (3) выполнено при \(\det(a,b)=\varepsilon\). Действительно, это одна орбита \(\SL_2(\F)\), а (3) равносильно рангу один по (1). В частности, для каждого \(a\ne0\) есть подходящий \(b\). Второй знак пока не требуется.}
+\newpage
+\hdr{Взаимодействие трёх слоёв}
+Для каждого \(a\ne0\) берём (3) и нумеруем члены ряда \(\gamma_1=R_a\), \(\gamma_{i+1}=[R_a,\gamma_i]\). Из (1)–(2) следует
+\[
+ WX\bar u\in I_c\setminus\{0\},\qquad XW\bar u\in k u_c(b).
+\]
+Значит, \(y=[w,x]\ne0\), поскольку его действие \([W,X]\) ненулевое на \(\bar u\). Пусть \(j\ge2\) максимально с \(C_a\subseteq\gamma_j\). Радикал нильпотентен, \(C_a\ne0\), так что \(j\) определён. В слое \(j\) есть вес \(a\), и \(y\in\gamma_{j+1}\cap L_a\) требует ещё одного слоя с этим весом.
+
+\sect{Подсчёт при \(n=12\)}
+По R5, с. 2–3, первый слой и каждый слой с ненулевым весом имеют хотя бы по три измерения в обоих весах \(\pm a\). Всего их по \(n-3=9\). Поэтому номера таких слоёв в обоих знаках одни и те же, \(1<j<\ell\). Для \(e=\pm a\) положим
+\[
+ N_e=\gamma_{j+1}\cap L_e=\gamma_\ell\cap L_e,\qquad
+ C_e=\gamma_2\cap L_e=\gamma_j\cap L_e,\qquad \gamma_{\ell+1}\cap L_e=0 .
+\]
+Получаем следующую таблицу. В последнем столбце используется (2) и \(\HH\subseteq R_a\).
+\[
+ \begin{array}{c|c|c|c}
+ \text{пространство}&\dim&\text{фактор в весе }e&\text{образ под }W\\ \hline
+ L_e&12&L_e/K_e&\subseteq K_e\\
+ K_e&9&K_e/C_e&\subseteq C_e\\
+ C_e&6&C_e/N_e&\subseteq N_e\\
+ N_e&3&N_e&0
+ \end{array}
+\]
+В частности, \(C_e\) имеет коразмерность один в \(D_e\). Для скобок в одном знаке из \([\gamma_r,\gamma_s]\subseteq\gamma_{r+s}\) следует
+\[
+ [K_e,K_e]\subseteq C_{-e},\qquad [K_e,C_e]\subseteq N_{-e},
+ \qquad [K_e,N_e]=[C_e,N_e]=0 .
+\]
+Для противоположных знаков \([K_e,C_{-e}]\subseteq\gamma_{j+1}\cap H\) и \([K_e,N_{-e}]\subseteq\gamma_{\ell+1}\cap H\). Пространство \(\gamma_{\ell+1}\) централизует \(L_{\pm a}\) по идеальности \(\gamma_{\ell+1}\) в \(M_a\). Его равенство нулю не требуется.
+
+\boxnote{Если \(x'\in N_a\), то \([w,x']=0\). Для \(X'=\ad x'\) равенство \(WX'=X'W\) на \(E_b\) и две различные прямые в (1) дают \(X'E_b\subseteq P_c+J_c\) и \(X'J_b=0\). Следовательно, переход (3) исходит из среднего слоя \(C_a/N_a\). Последний слой уже содержит \(y=[w,x]\), действующий ненулевым образом.}
+\src{Члены между указанными номерами могут иметь только нулевой вес. Последовательность номеров \(1,2,3\) не предполагается.}
+\newpage
+\hdr{Переход на противоположном весе}
+Вернёмся к произвольному \(n>3\). Пусть \(a,b,c,x,u,z\) удовлетворяют (3). На \(G_c=F_c/P_c\) и \(G_{-c}=F_{-c}/P_{-c}\) индуцированы формы \(\bar\omega_\xi\). По R6, с. 2, их ранг равен двум при \(\xi\notin kc\) и единице при \(0\ne\xi\in kc\). Во втором случае левое ядро равно \((P_c+J_c)/P_c\).
+
+\sect{Из одного вектора получается вся плоскость}
+Пишем \(z^\circ=\bar z+P_c\in G_c\). В силу (3) он не лежит в левом ядре ни одной формы с ненулевой меткой. Линейное отображение
+\[
+             V\longrightarrow G_{-c}^\ast,\qquad
+             \xi\longmapsto\bar\omega_\xi(z^\circ,\,\cdot\,)
+\]
+инъективно и потому биективно по размерности два. С другой стороны, для \(v\in\hF_{-c}\) и \(v^\circ=\bar v+P_{-c}\) имеем
+\[
+        \bar\omega_\xi(z^\circ,v^\circ)
+           =\omega_\xi([x,u],v)=-\omega_\xi(u,[x,v]).
+\]
+Здесь \(x\in D_a\) сохраняет все формы. По (1) оператор \(X\) индуцирует отображение \(G_{-c}\to P_{-b}\), поскольку \(a-c=-b\). Если \(X\bar v=0\), то на \(v^\circ\) обращается в нуль всё пространство \(G_{-c}^\ast\), откуда \(v^\circ=0\). Обе размерности равны двум. Итак,
+\[
+        X:G_{-c}\xrightarrow{\ \sim\ }P_{-b},\qquad
+        [x,\hF_{-c}]+D_{-b}=\hP_{-b}.                              \tag{4}
+\]
+\sect{Два знака в тождестве Якоби}
+Для любого \(t\), независимого с \(a\), и \(s=\pm a\) имеем
+\begin{align*}
+ \relax [[C_a,L_t],L_s]
+    &\subseteq [C_a,L_{t+s}]+[L_t,[C_a,L_s]]\\
+    &\subseteq \hF_{a+t+s}.                                      \tag{5}
+\end{align*}
+Первое слагаемое попадает в нужную гиперплоскость по (1), поскольку \(a,t+s\) независимы. При \(s=a\) используем \([C_a,L_a]\subseteq C_{-a}\) по идеальности коммутанта в \(M_a\), затем снова (1). При \(s=-a\) имеем \([C_a,L_{-a}]\subseteq\HH\) по определению \(D_a\), а \([\HH,L_t]\subseteq K_t\).
+
+\boxnote{Применяя (5) к \(t=b\) и \(t=-c\), получаем одновременно для \(s=\pm a\)
+\[
+       [z,L_s]\subseteq\hF_{c+s},\qquad
+       [\hP_{-b},L_s]\subseteq\hF_{-b+s}.                          \tag{6}
+\]
+Во втором включении использованы (4) и \([D_{-b},L_s]\subseteq\hF_{-b+s}\).}
+\newpage
+\hdr{Подалгебра коразмерности восемь}
+Положим \(\ffr=H\oplus\bigoplus_{e\ne0}\hF_e\). Сначала пусть \(e,t\) независимы. Из (6) получим два утверждения для \emph{каждой} такой пары.
+\begin{gather*}
+     \relax [\hP_e,L_t]\subseteq\hF_{e+t},                                \tag{7}\\
+     \exists\, z_e\in\hF_e\setminus U_e\quad
+                    [z_e,L_t]\subseteq\hF_{e+t}.                   \tag{8}
+\end{gather*}
+Для (7) берём \(b=-e\) и выбираем \(a=t\) или \(-t\) так, чтобы \(\det(a,b)=\varepsilon\) со с. 2. Тогда \(s=t\) допустим в (6). Для (8) берём \(a=\pm t,\ b=e-a\), выбирая знак из \(\det(a,b)=\det(a,e)=\varepsilon\). Теперь \(c=e\). Выбор \(z_e\) может зависеть от \(t\).
+
+\sect{Скобки при независимых весах}
+По (2) достаточно проверить действие \(K_e\) на \(\hF_t\) для элементов из \(D_e\) и из \(WL_e\). Для первых действует (1). При \(u\in L_e,\ v\in\hF_t\) имеем
+\[
+       [Wu,v]=W[u,v]-[u,Wv]\in\hF_{e+t},
+\]
+так как первое слагаемое лежит в \(K_{e+t}\), а \(Wv\in\hP_t\) и применимо (7). Значит, \([U_e,\hF_t]\subseteq\hF_{e+t}\). По (8) и \(\hF_e=U_e+kz_e\) получаем
+\[
+                  [\hF_e,\hF_t]\subseteq\hF_{e+t}.                \tag{9}
+\]
+\sect{Своё сечение и нулевой вес}
+В \(M_e/R_e\simeq\ps(k)\) пишем \(S_\pm=L_{\pm e}/K_{\pm e}\). Пусть \(p_{\pm e}\) и \(V_{\pm e}\) — образы \(\hP_{\pm e}\) и \(\hF_{\pm e}\) в \(S_\pm\). Это вложенные прямая и плоскость. По ортогональности для собственной формы \(V_{-e}=p_e^\perp\). По R1, с. 2, и R6, с. 4, собственное спаривание пропорционально следовому, а \(([v_1,v_2],v_3)\) на \(S_+\) есть ненулевая знакопеременная трёхлинейная форма. Поэтому
+\[
+             [p_e,S_+]=V_{-e},\qquad [V_e,V_e]=p_{-e}.
+\]
+Действительно, первое пространство имеет размерность два и ортогонально \(p_e\), второе одномерно и ортогонально \(V_e\). Веса \(e,-e\) дают скобку в \(H\). Действие \(H\) на каждом \(S_\pm\) скалярно, поэтому \(H\) сохраняет \(\hF_{\pm e}\), содержащие \(K_{\pm e}\).
+\boxnote{Итак, \(\ffr\) — подалгебра коразмерности восемь, причём \([\hP_e,L]\subseteq\ffr\). Для последнего включения на \(H\) достаточно устойчивости \(\hF_e\).}
+\newpage
+\hdr{Цепочка от первого слоя до третьего}
+\sect{Переход для каждого поперечного веса}
+Пусть \(a,b\) независимы, \(c=a+b,\ u\in L_a\setminus\hF_a,\ v\in L_b\setminus\hF_b\). По (2) оператор \(W\) индуцирует изоморфизм \(L_e/\hF_e\to K_e/(K_e\cap\hP_e)\). По R3 и R6, с. 4, активны в точности элементы \(K_e\setminus\hP_e\). В частности, \(Wu\) активен и \(\ad(Wu)\) изоморфно переводит \(L_b\) на \(L_c\), поскольку его большая степень тройки есть ненулевой элемент \(\ker a\subset T\). По (9) образ \(\hF_b\) равен \(\hF_c\) в силу равенства размерностей. Значит, \([Wu,v]\notin\hF_c\).
+
+Рассмотрим \(r=[W^2u,v]\) и \(s=[u,W^2v]\) в \(\hF_c\). Здесь \(W^2L_e\subseteq C_e\), так как \(\HH,K_e\subseteq R_e\). Дважды применяя Якоби, получаем
+\[
+        r-s=W[Wu,v]-W[u,Wv]=2W[Wu,v]-W^2[u,v]\in K_c\setminus\hP_c .
+                                                                    \tag{10}
+\]
+Последнее включение следует из (2), \(2\ne0\) и \(C_c\subseteq D_c\). Если хотя бы один из \(r,s\) лежит в \(U_c\), то там лежат оба. По (5) имеем \([r,L_a]\subseteq\ffr\) и \([s,L_b]\subseteq\ffr\). Но любой элемент \(U_c\setminus\hP_c\) есть сумма активного элемента \(K_c\) и элемента \(\hP_c\). Образ каждого поперечного весового пространства под его действием не содержится в \(\ffr\) по с. 5 и обратимости активного действия. Таким образом, из \(r,s\in U_c\) следовало бы \(r,s\in\hP_c\), вопреки (10).
+
+\sect{Два точных ранга}
+Итак, \(x=W^2u\in C_a\) осуществляет (3) для любого поперечного \(b\) и любого \(v\notin\hF_b\). Применим (4) к паре \((a,-c)\) с тем же \(x\). Получаем \(XF_b=P_c\). Поскольку \(X\bar v\notin P_c+J_c\), по (1) имеем \(\rank(X:E_b\to E_c)=3\), \(\ker X|_{E_b}=P_b\). Из \(P_b\cap J_b=I_b\) и (1) следует \(XJ_b=k u_c(b)\). Элемент \(y=W^3u=[w,x]\) действует как
+\[
+             Y=[W,X],\qquad YF_b=0,\qquad Y\bar v\ne0 .
+\]
+В самом деле, \(WXF_b=0=XWF_b\), а на \(\bar v\) первое слагаемое ненулевое и лежит на прямой, отличной от прямой второго. Получен ранг один.
+
+\sect{Какую прямую даёт третий слой}
+Пишем \(W\bar r=\alpha u_c(c)\) с \(\alpha\ne0\). По (10) и \(WJ_c=0\) имеем \(W\bar s=W\bar r\). По (1), применяя тот же расчёт с переставленными \(u,v\), получаем
+\[
+ \overline{[W^3u,v]}=\alpha u_c(c)-\beta u_c(b),\qquad
+ \overline{[W^3v,u]}=-\alpha u_c(c)-\beta' u_c(a).
+\]
+В кубе дифференцирования смешанные члены имеют коэффициент \(3=0\). Поэтому разность левых частей равна \(\overline{W^3[u,v]}=0\) ввиду \(W^3L_c\subseteq C_c\subseteq D_c\). Сравнение коэффициентов при \(u_c(a),u_c(b)\) даёт \(\beta=2\alpha=-\beta'\), откуда \(YE_b=k u_c(a-b)\).
+
+\boxnote{\term{При \(n=12\)} элемент \(Wu\) лежит вне \(C_a\) по активности, \(W^2u\) лежит в \(C_a\setminus N_a\), а \(0\ne W^3u\in N_a\) и \(W^4u=0\). Тем самым переходы между всеми тремя слоями обязательны. Для вывода о подалгебре число слоёв не использовалось. \done}
+\end{document}

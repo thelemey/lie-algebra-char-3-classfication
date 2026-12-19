@@ -1,0 +1,204 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 04 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R10}
+\newcommand{\running}{Тождество Якоби на восьми весовых прямых}
+\newcommand{\hP}{\widehat P}
+\newcommand{\hF}{\widehat F}
+\newcommand{\ffr}{\mathfrak f}
+\newcommand{\gfr}{\mathfrak g}
+\begin{document}
+\start
+\hdr{Якоби на восьми весовых прямых}
+\boxnote{\term{Утверждение R10.} В ветви III при структурных предпосылках шагов 10–11 и результатах R1–R6, R8–R9 случай \(n=12\) невозможен. То же доказательство исключает все \(n>3\). Следовательно, при \(d_*=7\) остаются
+\[
+                 n=3,\qquad D_e=K_e=0,\qquad \dim L\in\{25,26\}.
+\]
+Это необходимые условия. Для классификации в этих двух размерностях ещё требуется исследовать таблицы скобок и изоморфизмы.}
+
+\sect{Представление подалгебры}
+Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два над алгебраически замкнутым полем \(k\) характеристики 3. Предположим \(d_*=7,\ n>3\) и возьмём тор общего положения из R9. Сохраняем обозначения R9, с. 1–2. По R9, с. 5, для \(\G=\F^2\) определены
+\[
+ \ffr=H\oplus\bigoplus_{e\ne0}\hF_e,\qquad
+ A=L/\ffr=\bigoplus_{e\ne0} A_e,\qquad A_e=L_e/\hF_e,\quad\dim A_e=1.
+\]
+Положим \(A_0=0\). На \(A\) действует \(\ffr\) по правилу
+\[
+       \rho(x)(v+\ffr)=[x,v]+\ffr,\qquad \gfr=\rho(\ffr)\subseteq\End A .
+\]
+Замкнутость \(\ffr\) даёт корректность определения, а тождество Якоби даёт \([\rho(x),\rho(y)]=\rho([x,y])\). Действие градуировано по сдвигам меток. В частности, \(\gfr_0=\rho(H)\) состоит из диагоналей с коэффициентами \(\chi_e(h)=e(\sigma(h))\), линейными по \(e\). Диагональ, нулевая на двух независимых весах, равна нулю. Имеем \(\rho(\HH)=0\) и \(\rho(\hP_e)=0\) по R9.
+
+\sect{Действие собственного ядра}
+Образ \(K_e\) одномерен. Действительно, \(K_e/(K_e\cap\hP_e)\) одномерно, а любой \(y\in K_e\setminus\hP_e\) активен. При \(t\notin\F e\) оператор \(\ad y\) изоморфно переводит \(L_t\) на \(L_{e+t}\) и \(\hF_t\) на \(\hF_{e+t}\) по R9, с. 6. На своём сечении \([K_e,L_e]\subseteq K_{-e}\), а \([K_e,L_{-e}]\subseteq H\). Поэтому для образующей \(Z_e\) прямой \(\rho(K_e)\)
+\[
+ Z_e A_{\pm e}=0,\qquad Z_e A_t=A_{e+t}\ (t\notin\F e),\qquad
+ [Z_e,Z_{-e}]=0 .                                                 \tag{1}
+\]
+Последнее равенство следует из \([K_e,K_{-e}]\subseteq\HH\) по \(m=0\) и определению \(K_e\).
+\src{Вычисление сдвигов на с. 2–3 развивает приём архивного шага 69, с. 21–22. Все нужные свойства выведены здесь для семимерного фактора сечения. Утверждения ветви IV не используются.}
+\newpage
+\hdr{Два встречных сдвига}
+Фиксируем базис \(a,b\) группы \(\G\). Выберем образующие восьми прямых
+\[
+    u_l\in A_{la},\qquad v_i\in A_{b+ia},\qquad w_i\in A_{-b+ia},
+                  \quad l=\pm1,\quad i\in\F.
+\]
+Индексы считаются в \(\F\). Для \(l=\pm1\) можно выбрать \(T_l\in kZ_{la}\) и масштабы этих векторов так, что
+\[
+      T_lu_{\pm1}=0,\qquad T_lv_i=v_{i+l},\qquad T_lw_i=-w_{i+l}.   \tag{2}
+\]
+\sect{Одновременная нормировка}
+Начнём с ненулевого \(T_1=\rho(y)\), \(y\in K_a\). На каждой из двух троек \(T_1^3\) действует скаляром, равным произведению трёх ненулевых коэффициентов цикла. Для \(q=3^\nu\ge\dim L\) оператор \((\ad y)^q\) есть ненулевой элемент \(\ker a\subset T\), поэтому его скаляры на этих тройках противоположны. Они являются степенями \(q/3\) скаляров куба. Инъективность Фробениуса даёт противоположность уже для куба.
+
+Масштабируем \(T_1\) до кубов \(1,-1\). Взяв произвольные \(v_0,w_0\), положим \(v_i=T_1^i v_0\), \(w_i=(-T_1)^i w_0\) для \(i=1,2\). Для ненулевого \(T_{-1}\) из (1) следует постоянство коэффициентов обратного сдвига на каждой тройке. Тем же рассуждением о степенях эти две константы противоположны. Общий множитель даёт (2).
+
+\sect{Достаточно двух блоков}
+Для \(e=b+ia\) произвольный \(X\in\gfr_e\) имеет вид
+\[
+ Xu_l=A_l v_{i+l},\quad Xv_j=B_j w_{i+j},\quad Xw_{l-i}=C_l u_l,
+ \quad Xw_{-i}=0 .                                                \tag{3}
+\]
+В этой формуле \(A_l,B_j,C_l\) — скаляры. Покажем, что наборы \((A_l),(C_l)\) определяют \(X\). Предположим, что оба нулевые. Тогда диагональ \([X,Z_{-e}]\) убивает \(u_1,w_{-i}\). В самом деле, \(Z_{-e}u_1\in k w_{1-i}\), а \(Z_{-e}w_{-i}=0\). Метки независимы, поэтому диагональ нулевая.
+
+При \(j\ne i\) вектор \(Z_{-e}v_j\) лежит на \(k u_{j-i}\), а \(Z_{-e}w_{i+j}\ne0\) по (1). Из \(0=[X,Z_{-e}]v_j=-B_jZ_{-e}w_{i+j}\) получаем \(B_j=0\). Остался \(B_i\). Для \([T_1,X]\) веса \(e+a\) оба крайних блока снова нулевые. Его средний блок равен \(-B_j-B_{j+1}\) по (2). Только индекс \(i+1\) мог бы дать ненулевой коэффициент по уже доказанному. При \(j=i\) это даёт \(-B_i=0\). Итак, \(X=0\). \done
+\src{В (3) последняя стрелка равна нулю из-за \(A_0=0\) в весовой градуировке. Сумма весов при действии на \(v_j\) равна \(-b+(i+j)a\), поскольку \(2b=-b\).}
+\newpage
+\hdr{Три несовместимых равенства}
+\sect{Сумма коэффициентов}
+По (2)–(3) действие \(\ad T_l\) заменяет \(i\) на \(i+l\) и переводит блоки в
+\[
+     A'_r=A_r,\qquad B'_j=-B_j-B_{j+l},\qquad C'_r=C_r
+                          \quad(r=\pm1).
+\]
+В частности, для последней формулы на \(w_{r-i-l}\) первое слагаемое \(T_lX\) нулевое, а второе даёт \(-XT_lw_{r-i-l}=C_r u_r\). Значит, \([T_{-1},[T_1,X]]\) имеет исходный вес и те же крайние блоки. По с. 2 он равен \(X\). На среднем блоке это даёт
+\[
+        B_j=2B_j+B_{j+1}+B_{j-1},\qquad B_0+B_1+B_2=0.            \tag{4}
+\]
+Пусть \(e_i=b+ia\). Для \(X=Z_{e_i}\) из (1) имеем \(B_i=0\) и \(B_j\ne0\) при \(j\ne i\). Два ненулевых коэффициента противоположны по (4). Нормируя каждый \(Z_{e_i}\) независимо, получаем
+\[
+                        Z_{e_i}v_j=(j-i)w_{i+j}.                  \tag{5}
+\]
+\sect{Якоби с одним элементом нулевого веса}
+Берём общий \(w\in\HH\) из R9, \(W=\ad w\), и подъёмы \(\widetilde v_i\in L_{e_i}\) векторов \(v_i\). По R9, с. 6, все \(W\widetilde v_i\in K_{e_i}\setminus\hP_{e_i}\) активны, так что
+\[
+                 \rho(W\widetilde v_i)=\tau_i Z_{e_i},
+                         \qquad \tau_i\in k^\times .
+\]
+Имеем \(WL\subseteq\ffr\), поскольку \(WH\subseteq H\), \(WL_e\subseteq K_e\). Применим \(W\) к скобке подъёмов и возьмём класс в \(A\). По Якоби и (5)
+\[
+ \begin{aligned}
+ 0&=W[\widetilde v_i,\widetilde v_j]+\ffr
+   =\rho(W\widetilde v_i)v_j-\rho(W\widetilde v_j)v_i\\
+  &=\big(\tau_i(j-i)-\tau_j(i-j)\big)w_{i+j}.
+ \end{aligned}
+\]
+\boxnote{При \(i\ne j\) получаем \(\tau_i=-\tau_j\). У трёх равенств матрица
+\[
+       \begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}
+              \quad\text{с определителем }2\ne0 .
+\]
+Значит, \(\tau_0=-\tau_1=\tau_2=-\tau_0\), что невозможно при \(\tau_0\ne0\). Следовательно, тождество Якоби несовместимо с исходными ограничениями. \done}
+
+При \(n=12\) тем самым исключена конфигурация из трёх слоёв R9. Для общего вывода о \(n>3\) достаточно построения подалгебры на с. 1–2, 4–5 R9 и первого абзаца с. 6 R9. В этих рассуждениях число слоёв не фиксировано. По R1 имеем \(n\ge3\), а при \(n=3\) получаем \(K_e=D_e=0\) и \(\dim L=25\) или \(26\).
+\newpage
+\hdr{Проверка знаков и весовых меток}
+Программа проверяет оба выбора меток в R9, с. 5, для каждого знака определителя и формулу прямой из R9, с. 6, при нормировке \(\alpha=1\). Затем она вычисляет коммутаторы матриц на семи базисных операторах (3) для каждого \(i\). Пара \((p,q)\) обозначает вес \(pa+qb\). В конце проверяется система для трёх \(\tau_i\). Для запуска достаточно Python 3 без оптимизации.
+
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+from itertools import product, combinations
+F = range(3)
+D = [t for t in product(F, repeat=2) if t != (0, 0)]
+def add(x, y): return ((x[0]+y[0]) % 3, (x[1]+y[1]) % 3)
+def neg(x): return (-x[0] % 3, -x[1] % 3)
+def det(x, y): return (x[0]*y[1]-x[1]*y[0]) % 3
+pairs = {(e, t) for e in D for t in D if det(e, t)}
+assert len(pairs) == 48
+def sub(x, t, y): return tuple((u-t*v) % 3 for u,v in zip(x,y))
+for a,b in pairs:
+    c = add(a,b)
+    images = [sub(c,i,b) for i,j in product(F, repeat=2)
+              if sub(c,i,b) == sub(neg(c),j,a)]
+    assert images == [sub(a,1,b)]
+for sign in [1, 2]:
+    good = [(a, b) for a, b in pairs if det(a, b) == sign]
+    assert {(neg(b), t) for a,b in good for t in (a,neg(a))} == pairs
+    assert {(add(a,b), t) for a,b in good for t in (a,neg(a))} == pairs
+
+def matrix(f):
+    return [[f(x,y) % 3 for y in D] for x in D]
+def shift(l):
+    return matrix(lambda x,y: y[1] * (x == add(y, (l,0))))
+def block(i, A, B, C):
+    def coeff(p, q):
+        if q == 0: return A[p]
+        if q == 1: return B[p]
+        return C[(p+i) % 3]
+    return matrix(lambda x,y: coeff(*y) * (x == add(y, (i,1))))
+def bracket(U, V):
+    r = range(8)
+    return [[sum(U[i][k]*V[k][j] - V[i][k]*U[k][j]
+                 for k in r) % 3 for j in r] for i in r]
+tests = 0
+for i, m in product(F, range(7)):
+    h = [int(j == m) for j in range(7)]
+    A, B, C = [0]+h[:2], h[2:5], [0]+h[5:]
+    X = block(i, A, B, C)
+    for l in [1, -1]:
+        P = [-B[j]-B[(j+l) % 3] for j in F]
+        assert bracket(shift(l), X) == block((i+l) % 3, A, P, C)
+        tests += 1
+    Y = bracket(shift(-1), bracket(shift(1), X))
+    assert Y == block(i, A, [b+sum(B) for b in B], C)
+sol = [v for v in product(F, repeat=3) if all(
+       (v[i]+v[j]) % 3 == 0 for i,j in combinations(F, 2))]
+assert sol == [(0, 0, 0)]
+print(len(pairs), tests, sol)
+\end{verbatim}
+}
+\boxnote{Вывод \texttt{48 42 [(0, 0, 0)]}. Проверки выполнены над \(\F\). Противоречие на с. 3 справедливо над \(k\) без ограничения коэффициентов простым полем.}
+\end{document}
