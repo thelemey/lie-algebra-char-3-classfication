@@ -1,0 +1,172 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R24}
+\newcommand{\running}{Нормальная форма радикала и размерность пять}
+\newcommand{\OOO}{\OO'}
+\begin{document}
+\start
+\hdr{Нормальная форма и размерность пять}
+Пусть выполнены предпосылки R22. Работаем в базисе R23. Через \(\Omega=\OO\,dx+\OO\,dy\) обозначим пространство форм, \(\OOO=\ker\Int\), \(D=\partial_t,\ Y=t\) на \(k[t]/(t^3)\). Пишем \(W(p\,dx+q\,dy)=pD+qY\).
+
+\boxnote{\term{Утверждение R24.} Для каждого из четырёх сечений общего тора с точностью до сопряжения в \(\operatorname{GL}_3(\OO)\) образ радикала равен
+\[
+            \boxed{\quad R=\{aI+f_xD+f_yY:\ a,f\in\OOO\}.\quad}      \tag{1}
+\]
+Его центр и производная алгебра совпадают и имеют размерность восемь. В частности,
+\[
+              \dim R=15,\qquad \dim H=5,\qquad \dim L=77 .
+\]
+Классификация касается образов при условиях ветви IV. Для разных направлений свободный базис выбирается отдельно.}
+
+\sect{Абелевизация сечения}
+Сначала докажем
+\[
+                         [M,M]=M'=\pi_a^{-1}S .                    \tag{2}
+\]
+Пусть \(\lambda\in M^\ast\) убивает \([M,M]\). Тогда форма \(\lambda([u,v])\) на \(U\times V\) инвариантна относительно \(M\) по Якоби. По R20 модули просты и двойственны, следовательно, пространство таких форм одномерно. Отображение из аннулятора \([M,M]\) в это пространство инъективно по \([U,V]=M\). Оно ненулевое на \(\theta_a\). Отсюда (2), поскольку \(M'\) имеет коразмерность один и содержит \([M,M]\).
+
+\sect{Как закодированы скалярные слагаемые}
+Имеем \(P=R/Z(R)\subseteq\Omega,\ d\OOO\subseteq P\). При данном \(\alpha\in P\) подъём \(W(\alpha)+aI\in R\) определяет линейный функционал \(\lambda_0(\alpha)=\Int(a)\), так как неоднозначность ровно \(\OOO I\). На следующей странице устраним этот функционал.
+\src{Образ \(W(d\OOO)\) семимерен, поскольку одновременное ядро двух производных состоит из констант.}
+\newpage
+\hdr{Одна замена базиса для всех подъёмов}
+Положим \(\mathfrak m=(x,y)\), \(N=x^2y^2\). Утверждаем, что
+\[
+                P\cap (kN\,dx+kN\,dy)=0 .                        \tag{3}
+\]
+Действительно, \(SP=d\OOO\) по R23, с. 4–5. Возьмём \(h\) из R22 с ненулевой линейной частью. Для \(0\ne\alpha=N(c\,dx+e\,dy)\) младшая часть производной Ли \(\mathcal L_{D_h}\alpha\) имеет степень три. Она равна произведению производной \(N\) по ненулевому постоянному вектору на \(c\,dx+e\,dy\). Члены от действия на \(dx,dy\) имеют степень не ниже четырёх. Между тем коэффициенты \(d\OOO\) имеют степень не выше двух. Это доказывает (3).
+
+\sect{Устранение функционала}
+Спаривание \(\Int(ab)\) на \(\OO\) совершенно по дополнительным мономам, и ортогонал к \(\mathfrak m\) равен \(kN\). Поэтому по (3) существуют \(s,t_0\in\mathfrak m\), для которых
+\[
+            \lambda_0(p\,dx+q\,dy)=\Int(ps+qt_0)
+                         \quad(p\,dx+q\,dy\in P).
+\]
+В самом деле, аннулятор образа \(\mathfrak m\oplus\mathfrak m\) в \(P^\ast\) есть левая часть (3). Поменяем пару на \(D'=D+sI,\ Y'=Y+t_0 I\). Её кубы нулевые и \([D',Y']=1\). Как на с. 4 R23, эта пара в подходящем свободном базисе становится стандартной. В новых координатах скалярная часть подъёма равна \(a-ps-qt_0\) и принадлежит \(\OOO\). Значит, теперь
+\[
+                         R=\OOO I\oplus W(P).                     \tag{4}
+\]
+Проекция на \(\Omega\) и действие \(Q\) на неё не изменились.
+
+\sect{Спаривание на формах}
+Для \(\alpha=p\,dx+q\,dy,\ \beta=r\,dx+s\,dy\) положим
+\(\delta(\alpha,\beta)=ps-qr\). Равенство \([W(\alpha),W(\beta)]=\delta(\alpha,\beta)I\) влечёт \(\Int\delta(P,P)=0\). Далее будем применять такую же ортогональность к матричным частям подъёмов элементов \(Q\).
+\newpage
+\hdr{Матричная часть подъёма}
+Деление на два понимается в поле \(k\). Определим
+\[
+ \begin{aligned}
+ \Sigma_f&=\tfrac12 f_{xx}D^2+ f_{xy}(YD+\tfrac12 I)+\tfrac12 f_{yy}Y^2,\\
+ K_f&=D_f+\Sigma_f,\qquad D_f=\{f,-\}.
+ \end{aligned}
+\]
+На плоскости \(W(\Omega)\) коммутатор с \(K_f\) задаёт производную Ли. Действительно, помимо покоординатного \(D_f\), на столбец коэффициентов действует
+\[
+             \begin{pmatrix}-f_{xy}& f_{xx}\\-f_{yy}& f_{xy}\end{pmatrix}
+\]
+по \([D,Y]=1\). Это в точности действие на \(dx,dy\). Имеем
+\[
+    [K_f,W(\beta)]=W(\mathcal L_{D_f}\beta),\qquad
+    [K_f,K_g]=K_{\{f,g\}}.                                       \tag{5}
+\]
+Для второго равенства разность коммутирует с \(D,Y\) по первому и тождеству для производных Ли. Она принадлежит \(\OO\)-линейной оболочке \(D^2,YD+\tfrac12 I,Y^2\), замкнутой по скобке по прямому вычислению. В этой оболочке скалярных матриц, кроме нуля, нет, как видно из действия на \(D,Y\).
+
+\sect{Общий вид и ограничение от \(R\)}
+Любой подъём \(f\bmod k\in Q\) имеет вид
+\[
+                    \widetilde f=K_f+W(\alpha_f)+b_f I.           \tag{6}
+\]
+В самом деле, после вычитания \(K_f\) остаётся матрица над \(\OO\) с коммутаторами с \(D,Y\) в \(\OO I\) по R23. Как на с. 5 R23, это даёт (6). Для \(\beta\in P\) скобка с \(W(\beta)\) принадлежит (4), откуда
+\[
+                           \Int\delta(\alpha_f,P)=0.              \tag{7}
+\]
+В частности, для \(\alpha_f=p\,dx+q\,dy\) и \(u\in\OOO\) имеем
+\[
+               0=\Int(pu_y-qu_x)=\Int\big(u(q_x-p_y)\big).
+\]
+Значит, \(q_x-p_y\) — константа, так как ортогонал к \(\ker\Int\) равен \(k1\). Несколько разных подъёмов одного \(f\) допустимы, и этот вывод относится ко всем ним.
+\newpage
+\hdr{Как исключаются лишние формы}
+Пусть \(\alpha=p\,dx+q\,dy\) с \(c=q_x-p_y\in k\). Используя \(D_f=-f_y\partial_x+f_x\partial_y\), получаем покоординатно
+\[
+          \mathcal L_{D_f}\alpha
+                =d\big(\alpha(D_f)-cf\big)\in d\OO .
+\]
+По (5)–(7) проекция любого коммутатора в \(M\) на часть \(W(\Omega)\) принадлежит \(W(d\OO)\). Здесь и далее разложение (6) однозначно при заданном операторе, так как класс \(f\bmod k\) определяется действием на скалярных умножениях. По (2) и (4) имеем
+\[
+                     d\OOO\subseteq P\subseteq d\OO .
+\]
+Промежуток одномерен по модулю \(d\OOO\).
+
+\sect{Оставшаяся возможность \(P=d\OO\)}
+Теперь в (7) можно подставить \(du\) для любого \(u\in\OO\). Поэтому у всех \(\alpha_f\) в (6) имеем \(q_x-p_y=0\). Для такой формы \(\alpha\) и любой функции \(f\)
+\[
+ \Int\big(\alpha(D_f)\big)=\Int(qf_x-pf_y)
+                    =-\Int\big(f(q_x-p_y)\big)=0 .
+\]
+Следовательно, \(\mathcal L_{D_f}\alpha\in d\OOO\), и уже все коммутаторы проектируются в \(W(d\OOO)\). Это несовместимо с \(W(dN)\subset R\subseteq[M,M]\). Вариант \(P=d\OO\) исключён.
+
+\sect{Размерности}
+Получено (1). Скобки \([W(df),W(dg)]=\{f,g\}I\) порождают всю \(\OOO I\), поскольку \(S\) совершенна и \(\{x,y\}=1\). В частности, радикал двухступенно нильпотентен с \([R,R]=Z(R)\). На долю весов \(a,-a\) в нём приходится по шесть измерений, на нулевой вес — три.
+
+\boxnote{В \(\pi_a H\) ещё два измерения. Таким образом,
+\[
+           \dim H=(8+7)-2\cdot6+2=5,\qquad \dim L=8\cdot9+5=77.
+\]
+Ни одна другая размерность из диапазона R21 в этой ветви невозможна. \done}
+\src{Результат фиксирует образ \(R\) в матрицах над \(\OO\). Построение совместимой скобки и вопрос единственности всей \(L\) требуют отдельных аргументов.}
+\end{document}

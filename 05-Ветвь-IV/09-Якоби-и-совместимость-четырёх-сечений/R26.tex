@@ -1,0 +1,320 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R26}
+\newcommand{\running}{Якоби и совместимость четырёх сечений}
+\begin{document}
+\start
+\hdr{Якоби и совместимость четырёх сечений}
+\boxnote{\term{Утверждение R26.} Таблица R25 удовлетворяет Якоби. Для тора с базисом \(A_0,K_1+K_4\) нулевой вес абелев размерности пять, у остальных восьми весов кратность девять. В одной и той же таблице все четыре сечения имеют восьмимерные факторы по радикалу и \(d=3\).}
+
+\sect{Численные результаты}
+Ниже \(\alpha\) обозначает представителя прямой в \(\F^2\). Величина \(d\) проверяется на каждой из двух троек поперечных весов. Ранги \(r,s,m\) соответствуют обозначениям R20, с. 1.
+\[
+ \begin{array}{c|rrrr|rrr|r}
+ \alpha &\dim M&\dim R&\dim[R,R]&\dim Q&r&s&m&d\\ \hline
+ (0,1)&23&15&8&8&6&7&2&3\\
+ (1,0)&23&15&8&8&6&7&2&3\\
+ (1,1)&23&15&8&8&6&7&2&3\\
+ (1,2)&23&15&8&8&6&7&2&3
+ \end{array}
+\]
+Скобки между разными сечениями заданы глобальной таблицей. Циклическая сумма проверяется для всех \(77^3=456\,533\) упорядоченных троек, включая тройки из трёх различных направлений.
+
+\sect{Как совпадают нулевые веса}
+При \(h=(1+x)y\) во всех четырёх сечениях используется один базис
+\[
+             H=\langle A_0,\ K_h,\ A_h,\ W_h,\ K_{h^2}\rangle.
+\]
+Для \(\alpha=(i,j)\) на этом базисе проверены \(\chi_\alpha=(i,j,0,0,0)\) и \(k\theta_\alpha=k(0,0,i,0,-j)\). Поэтому в \(\HH=\langle A_h,W_h,K_{h^2}\rangle\) все четыре ядра \(\theta_\alpha\) проходят через одну прямую \(kW_h\). При этом они попарно различны.
+
+\sect{Исполнение}
+Четыре блока на с. 2–5 выполняются последовательно в одном процессе Python 3 с NumPy, целыми числами в 64 бита и включёнными проверками. Внешних данных нет. Код извлекается из файла R26.tex командой из PLAN.md. Нумерация с нуля. Массив \(\texttt{A}[i,j,l]\) содержит коэффициент при \(e_l\) в \([e_i,e_j]\). Каждая строка цифр на с. 3 есть \(C^\nu_{ijk}\) из (2) R25 в порядке \(9i+3j+k\). Строки идут в порядке \(V_x,V_y,U_x,U_y\).
+
+Все ранги и равенства проверяются над \(\F\) и сохраняются над \(k\) по минорам. В частности, вычисление ранга 49 на с. 5 доказывает абсолютную неприводимость указанного действия. Пояснения к этому тесту и к определению \(d\) приведены на с. 6.
+\src{Первые две строки протокола — \texttt{Jacobi OK 456533} и \texttt{Form, cubes, grading OK}. Затем должны появиться четыре строки с направлениями и отметкой \texttt{OK}.}
+\newpage
+\hdr{Линейная алгебра и усечение}
+Функция \texttt{ker} возвращает базис ядра в строках. При втором аргументе \texttt{True} она выдаёт индексы ведущих столбцов.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+import numpy as np
+from itertools import product
+def eye(n): return np.eye(n,dtype=np.int64)
+def ker(A,piv=False):
+    a=A%3
+    r=0
+    cols=[]
+    for j in range(a.shape[1]):
+        k=np.flatnonzero(a[r:,j])
+        if not len(k): continue
+        i=r+k[0]
+        a[[r,i]]=a[[i,r]]
+        a[r]=a[r]*a[r,j]%3
+        v=a[:,j].copy()
+        v[r]=0
+        a[:]=(a-v[:,None]*a[r])%3
+        cols.append(j)
+        r+=1
+    if piv: return cols
+    free=np.delete(np.arange(a.shape[1]),cols)
+    b=eye(a.shape[1])[free]
+    b[:,cols]=-a[:r,free].T%3
+    return b
+def rk(a): return len(ker(a,True))
+def rows(a): return a[ker(a.T,True)]
+def inverse(a):
+    n=len(a)
+    F=-ker(np.hstack((a,eye(n))))[:,:n].T%3
+    assert np.array_equal(a@F%3,eye(n))
+    return F
+def E(rule,*args): return np.einsum(rule,*args,optimize=True)%3
+
+labels=list(product(range(3),repeat=2))
+def diff(j):
+    a=0*eye(9)
+    for i,x in enumerate(labels):
+        y=list(x)
+        y[j]-=1
+        if y[j]>=0: a[labels.index(tuple(y)),i]=x[j]
+    return a
+dx,dy=diff(0),diff(1)
+mul=np.zeros((9,9,9),int)
+for i,(l,m) in enumerate(labels):
+    for j,(u,v) in enumerate(labels):
+        key=(l+u,m+v)
+        if key in labels: mul[i,labels.index(key),j]=1
+def M(v): return E('i,ijk->jk',v,mul)
+\end{verbatim}
+}
+\newpage
+\hdr{Таблица алгебры размерности 77}
+Обратный порядок столбцов в формуле смешанной скобки согласован с порядком мономов на с. 1 R25.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+D=np.array([[0,1,0],[0,0,2],[0,0,0]])
+Y=np.array([[0,0,0],[1,0,0],[0,1,0]])
+I=eye(3)
+k=np.kron
+def W(f): return (k(M(dx@f),D)+k(M(dy@f),Y))%3
+def K(f):
+    A=k(M(dx@f)@dy-M(dy@f)@dx,I)
+    A+=k(2*M(dx@dx@f),D@D)+k(M(dx@dy@f),Y@D+2*I)
+    return (A+k(2*M(dy@dy@f),Y@Y))%3
+g=np.array([*[k(m,I) for m in mul[:8]],
+            *map(W,eye(9)[1:8]),*map(K,eye(9)[1:])])
+L=g.reshape(23,-1)
+ids=ker(L,True)
+assert len(ids)==23
+G=E('iab,jbc->ijac',g,g)
+C=(G-G.swapaxes(0,1)).reshape(23,23,-1)%3
+A=np.zeros((77,77,77),int)
+m,u,v=slice(23),slice(23,50),slice(50,77)
+A[m,m,m]=C[:,:,ids]@inverse(L[:,ids])%3
+assert not ((A[m,m,m]@L-C)%3).any()
+A[m,v,v]=g.transpose(0,2,1)
+A[m,u,u]=-g
+A[u,v,m]=g[::-1].transpose(1,2,0)
+for i,j,h in [(m,v,v),(m,u,u),(u,v,m)]:
+    A[j,i,h]=-A[i,j,h].swapaxes(0,1)
+
+def tri(X,T):
+    c=mul.transpose(0,2,1)[:,:,::-1]
+    result=np.zeros((27,27,27),int)
+    for d,code in [(dx,X),(dy,T)]:
+        coeff=np.array(list(map(int,code))).reshape(3,3,3)
+        B=E('ijl,jb->ibl',c,d)-E('ijl,ia->ajl',c,d)
+        result+=E('ijk,abc->iajbkc',B,coeff).reshape(result.shape)
+    return result%3
+A[v,v,u]=tri('000000001000002020001020100',
+             '001010100010100000100000000')
+dual=tri('002010200010100000200000000',
+         '000000001000001010001010100')
+A[u,u,v]=dual.reshape(9,3,9,3,9,3)[::-1,:,::-1,:,::-1,:].reshape(27,27,27)
+A%=3
+\end{verbatim}
+}
+\newpage
+\hdr{Якоби, форма, кубы и тор}
+В цикле фиксирован первый аргумент. Остальные два индекса пробегают весь базис. В конце \texttt{b} есть скобка в весовом базисе.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+assert not ((A+A.swapaxes(0,1))%3).any()
+for i in range(77):
+    J=E('ja,akb->jkb',A[i],A)
+    assert not ((J-J.swapaxes(0,1)+E('jka,ab->jkb',A,A[:,i,:]))%3).any()
+print('Jacobi OK',77**3)
+
+B=0*eye(77)
+B[m,m]=-eye(23)[::-1]
+B[u,v]=B[v,u]=eye(27)
+C=A@B
+assert not ((C-C.transpose(1,2,0))%3).any()
+d=A.transpose(0,2,1)
+D3=np.zeros_like(d)
+D3[[0,18]]=d[[0,18]]
+assert not ((d@d@d-D3)%3).any()
+deg=np.array([i+j for i,j in labels])
+w=np.r_[deg[:8],deg[1:8]-1,deg[1:]-2,
+        np.repeat(3-deg,3),np.repeat(deg-1,3)]
+i,j,l=np.nonzero(A)
+assert np.all(w[i]+w[j]==w[l])
+i,j=np.nonzero(B)
+assert np.all(w[i]+w[j]==2)
+print('Form, cubes, grading OK')
+
+t,z=d[0],(d[15]+d[18])%3
+assert not ((t@z-z@t)%3).any()
+for a in [t,z]: assert not ((a@a@a-a)%3).any()
+bs=[ker(np.vstack((t-i*eye(77),z-j*eye(77)))) for i,j in labels]
+assert list(map(len,bs))==[5]+[9]*8
+e=eye(77)
+bs[0]=np.array([e[0], e[15]+e[18], e[1]+e[4], e[8]+e[11],
+                e[16]+2*e[19]+e[22]])%3
+assert not (t@bs[0].T%3).any() and not (z@bs[0].T%3).any()
+F=np.vstack(bs)
+b=E('ui,vj,ijk,kw->uvw',F,F,A,inverse(F))
+L={a:np.arange(5+(i-1)*9,5+i*9) for i,a in enumerate(labels) if i}
+assert not b[:5,:5].any()
+H=b[:5].transpose(0,2,1)
+for _ in range(4): H=H@H@H%3
+chi={a:H[:,r[0],r[0]] for a,r in L.items()}
+for a,r in L.items():
+    assert list(chi[a])==[*a,0,0,0]
+    assert not ((H[:,r][:,:,r]-chi[a][:,None,None]*eye(9))%3).any()
+\end{verbatim}
+}
+\newpage
+\hdr{Все четыре направления}
+В последнем цикле знаки \(1,2\) различают две поперечные тройки.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def section(x):
+    l,r=L[x],L[tuple(-i%3 for i in x)]
+    y=next(j for j in L if L[j] is not l and L[j] is not r)
+    P=b[np.ix_(l,r,range(5))]
+    R,T=P@chi[x]%3,P@chi[y]%3
+    F,G=ker(R.T),ker(R)
+    assert [rk(R),rk(T),rk(np.hstack((R,T))),rk(F@T@G.T)]==[3,6,7,2]
+    gen=np.hstack([(b[np.ix_(range(5),i,i)]@j).reshape(5,-1)
+                   for i,j in [(l,R),(r,R.T)]])
+    Z=ker(gen.T)
+    e=eye(23)
+    J=np.vstack((Z@e[:5],F@e[5:14],G@e[14:]))
+    assert rk(J)==len(J)==15
+    a=np.r_[np.arange(5),l,r]
+    d=b[np.ix_(a,a,a)]
+    def br(u,v):
+        return E('ai,bj,ijk->abk',u,v,d).reshape(-1,23)
+    assert not (br(J,e)@ker(J).T%3).any()
+    C=rows(br(J,J))
+    assert len(C)==8 and not br(C,J).any()
+    S=rows(np.vstack((J,br(e,e))))
+    assert len(S)==22
+    act=E('ijk,ka->ija',d,ker(J).T)
+    assert rk(act.reshape(23,-1))==8
+    # S/J acts irreducibly on itself.
+    J1=np.vstack((J,S))[ker(np.vstack((J,S)).T,True)]
+    W=J1[15:]
+    assert len(W)==7
+    p=ker(J1,True)
+    f=(br(W,W)[:,p]@inverse(J1[:,p])%3)[:,15:].reshape(7,7,7)
+    a0=rows(f.reshape(7,49))
+    while len(a0)<49:
+        prod=E('ijk,lkm->iljm',f,a0.reshape(-1,7,7))
+        a1=rows(np.vstack((a0,prod.reshape(-1,49))))
+        assert len(a1)>len(a0)
+        a0=a1
+    # Scalar part of the central commutators on each transverse sum.
+    for sign in [1,2]:
+        ii=np.array([i for h,w in L.items() if
+                     (h[0]*x[1]-h[1]*x[0])%3==sign for i in w])
+        A0=E('mi,ijk->mkj',C,b[np.ix_(a,ii,ii)])
+        P0=A0
+        for _ in range(3): P0=P0@P0@P0%3
+        lam=P0[:,0,0]
+        assert not ((P0-lam[:,None,None]*eye(27))%3).any()
+        k=ker(C,True)
+        form=(br(J,J)[:,k]@inverse(C[:,k])@lam)%3
+        assert rk(form.reshape(15,15))==2
+    theta=ker(S)[0,:5]
+    assert rk(np.array([theta,[0,0,x[0],0,-x[1]]]))==1
+    for h,idx in L.items():
+        neg=L[tuple(-i%3 for i in h)]
+        if idx is l or idx is r: continue
+        assert rk(P@chi[h])==6
+        assert rk(b[np.ix_(idx,neg,range(5))]@theta)==9
+    for i,Q,j in [(l,R,1),(r,R.T,-1)]:
+        Z0=(b[np.ix_(range(5),i,i)]-j*chi[x][:,None,None]*eye(9))%3
+        assert (Z0@Z0@Q%3).any()
+    print(x,'OK')
+for x in [(0,1),(1,0),(1,1),(1,2)]: section(x)
+\end{verbatim}
+}
+\newpage
+\hdr{Почему тесты устанавливают параметры}
+\sect{Сечение и радикал}
+В начале функции \texttt{section} матрицы \texttt{R,T} представляют собственную и поперечную формы. Функционалы \(\chi\) вычислены на с. 4 возведением в степень 81. Поскольку \(\F\) фиксировано Фробениусом и операторы нулевого веса коммутируют, значения на базисе дают линейные функционалы над \(k\).
+
+Ненулевые веса кандидата \(J\) на роль радикала получаем как левое и правое ядра собственной формы. В нулевом весе берём ядро действия на двух трёхмерных факторах. В программе это \texttt{Z}. Умножение на матрицы \texttt{R} и \texttt{R.T} обнуляет ровно соответствующие ядра. Проверены \([J,M]\subseteq J\), \(\dim C=8\) для \(C=[J,J]\) и \([C,J]=0\).
+
+В \(Q=M/J\) образ коммутатора имеет размерность семь. Матрицы его присоединённого действия в собственном базисе порождают ассоциативную алгебру размерности 49 по последовательному присоединению произведений. Поэтому этот идеал прост. Ранг восемь массива \texttt{act} означает, что центр \(Q\) нулевой. Любой разрешимый идеал \(Q\) пересекает простой идеал тривиально, значит, имеет размерность не выше одного. При ненулевой размерности он был бы центральным, поскольку вместе с простым идеалом давал бы прямую сумму. Отсюда \(J=R\).
+
+\sect{Трёхмерные факторы}
+На каждой из двух поперечных сумм проверено, что операторы базиса \(C\) имеют скалярные 27-е степени. На любом простом \(J\)-подфакторе они центральны и действуют единственным возможным скаляром \(\lambda\), вычисленным в программе. Форма \(\lambda([u,v])\) на \(J\) имеет ранг два. Значит, за вычетом скалярных операторов образ порождён одной парой \(D,Y\) с \([D,Y]=1\). Их кубы центральны и после вычитания скаляров равны нулю. Из \(0\ne v\in\ker D\) получаем устойчивую независимую тройку \(v,Yv,Y^2v\). Она исчерпывает простой модуль.
+
+\boxnote{На с. 5 также проверены ранг девять спаривания \(\theta_\alpha\) на каждом поперечном весе и ненулевой квадрат нильпотентной отметки на обоих знаках. С учётом ранга два из R25 и верхней границы шага 10 получаем \(d_*=8\). Поперечный ранг не ниже шести на общем торе по открытости, что исключает \(d=1\) по шагу 69. \done}
+\end{document}

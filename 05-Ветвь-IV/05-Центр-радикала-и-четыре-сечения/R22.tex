@@ -1,0 +1,154 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R22}
+\newcommand{\running}{Центр радикала и четыре сечения}
+\newcommand{\OOO}{\OO'}
+\begin{document}
+\start
+\hdr{Центр радикала и четыре сечения}
+\term{Условия R22–R24.} Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два над алгебраически замкнутым полем \(k\) характеристики 3. Рассматриваем ветвь IV, \(d_*=8,\ d=3\). Используем R18–R21 с их предпосылками из шагов 10–11 и 69. Для общего тора \(T\subset L\) пишем \(H=C_L(T),\ \HH=\ker\sigma,\ H=T\oplus\HH\). Все восемь ненулевых весов имеют размерность девять. Для независимых \(a,b\in\G=\F^2\) положим
+\[
+ M=M_a=H+L_a+L_{-a},\quad R=R_a=\rad M,\quad
+ V=\bigoplus_{i\in\F}L_{b+ia},\quad U=\bigoplus_{i\in\F}L_{-b+ia}.
+\]
+Знаки \(U,V\) можно поменять выбором \(b\). По R18–R20 модули двойственны, просты и точны. Введём
+\[
+ \OO=k[x,y]/(x^3,y^3),\quad \Int(f)=[x^2y^2]f,\quad \OOO=\ker\Int,\qquad
+ \{f,g\}=f_xg_y-f_yg_x .
+\]
+Здесь \(\OOO\) — подпространство с пуассоновой скобкой. Пишем \(Q=M/R=\OO/k1,\ S=[Q,Q]=\OOO/k1\simeq\ps(k)\). Проекция обозначается \(\pi_a\). Пусть \(\theta_a=\Int\circ\pi_a\) на \(M\).
+
+\boxnote{\term{Утверждение R22.} В реализации \(V=\OO^3\) из R19 имеем
+\[
+              Z(R)=R\cap\OO I=\OOO I.
+\]
+Для четырёх направлений существуют \(z_a\in Z(R_a)\cap\HH\), центральные в \(H\), причём \(\theta_e(z_a)\ne0\) при \(e\notin\F a\).}
+
+\sect{Дифференцирования и матрицы}
+Отождествляем \(M\) с его образом на \(V\). По R19 каждый подъём \(f\bmod k\in Q\) действует как
+\[
+                 D_f+B_f,\qquad D_f=\{f,-\},\quad B_f\in\operatorname{Mat}_3(\OO).
+\]
+В самом деле, после вычитания покоординатного \(D_f\) оператор коммутирует с умножениями на \(x,y\). На \(R\) первая часть нулевая. Равенство \(\End_R V=\OO I\) даёт первое равенство в утверждении.
+\newpage
+\hdr{Что определяется значением в точке}
+Пусть \(\N=\{B(0):B\in R\}\) — образ на \(V/(x,y)V\). Это неприводимое действие нильпотентной алгебры на трёхмерном пространстве по R19 и R21. Напомним две возможности для него.
+
+\sect{Пара с единичным коммутатором}
+Центр \(\N\) скалярен. В предпоследнем ненулевом члене нижнего центрального ряда берём \(Y\) с \([\N,Y]=kI\) и \(X\) с \([X,Y]=I\). Из следа на каждом жордановом блоке \(Y\) получаем единственную клетку длины три. Вычитая скаляры, добьёмся \(Y^3=X^3=0\). Для \(X\) применяется тот же аргумент. Центральная прямая уже лежит в \(\N\). Выбрав \(0\ne v\in\ker X\), получаем базис \(v,Yv,Y^2v\) по действию \(X\). Итак,
+\[
+ Y=t,\quad X=\partial_t\quad\text{на }k[t]/(t^3),\qquad
+ \N=kI+kX+kY\quad\text{или}\quad \N=kI+kX+kY+kY^2 .
+\]
+Действительно, из любого элемента можно вычесть кратное \(X\) так, чтобы остаток коммутировал с \(Y\), а коммутант одной клетки равен \(k[Y]\).
+
+\sect{Лемма о нулевом значении}
+Если \(B\subset\operatorname{Mat}_3(\OO)\) устойчиво под коммутаторами с \(M\) и все матрицы из \(B\) нулевые в начале координат, то \(B=0\). Иначе возьмём ненулевую матрицу наименьшего порядка \(j>0\). Коммутаторы с подъёмами \(-y,x\) дифференцируют её младшую часть по \(x,y\), поскольку матричная часть не понижает степень. Хотя бы одна производная ненулевая, что противоречит минимальности \(j\). Аналогично, если значения всего \(B\) скалярны, то \(B\subset\OO I\). Достаточно применить тот же аргумент в свободном факторе по \(\OO I\).
+
+\boxnote{В частности, при трёхмерном образе в точке \([R,R]\subseteq Z(R)\). При четырёхмерном имеем \([R,[R,R]]\subseteq Z(R)\). Действительно, такие подпространства устойчивы по Якоби, а их значения скалярны.}
+\newpage
+\hdr{Скалярные функции в центре}
+Положим \(A=Z(R)\subseteq\OO I\). Отождествим скалярные матрицы с функциями. По R19, с. 4, \(1\in A\). Кроме того, \(A\) устойчиво относительно всех \(D_f\). В \(Q\) любой ненулевой идеал содержит \(S\). Иначе он пересекает простой идеал \(S\) тривиально и тем самым централизует его, а \(C_Q(S)=0\) по R18, с. 4. Следовательно,
+\[
+                         A=k,\quad \OOO\quad\text{или}\quad\OO .
+\]
+Если \(A=k\), ядро вычисления \(R\to\N\) есть идеал \(R\), не пересекающий центр. У нильпотентной алгебры такого ненулевого идеала нет по последнему ненулевому повторному коммутатору с \(R\). Тогда \(\dim R\le4\), хотя
+\[
+                      \dim R=\dim H+18-8\ge14 .
+\]
+Итак, \(\OOO\subseteq A\). Обозначим через \(A_e\) центр \(R_e\) в своём сечении.
+
+\sect{Элемент, отмечающий направление}
+Пусть \(h\) — функция из R18, с. 4–6, представляющая образ элемента тора со значением \(1\) на \(a\). Имеем
+\[
+ h(0)=0,\quad h^3=0,\quad h\in\OOO,\quad \Int(h^2)\ne0,\qquad
+ \pi_a H=kh+kh^2,\quad \chi_a|_M=\Int(h\,\pi_a(-))/\Int(h^2).
+\]
+Линейная часть \(h\) ненулевая. Обозначим через \(z_a\) элемент \(A_a\), действующий на \(V\) умножением на \(h\). Поскольку все элементы \(\pi_a H\) коммутируют с \(h\), имеем \([H,z_a]=0\). В частности, \(z_a\in H\). Действие на \(V\) нильпотентно, а \(\chi_a(R_a)=0\). Следовательно, \(z_a\in\HH\).
+
+Для каждого поперечного \(e\) оператор \(\ad z_a\) на \(L_e\) имеет ядро размерности три. Точнее,
+\[
+        \ker(\ad z_a|_{L_e})=\ker_{\rm left} B_e^a,\qquad
+        B_e^a(v,w)=\chi_a([v,w]).                                   \tag{1}
+\]
+По R19, \(T_{\chi_a}\) получается из невырожденного \(T_{\theta_a}\) умножением на \(h/\Int(h^2)\). На двойственном модуле действует минус транспонированный оператор, что даёт вторую сторону (1).
+\newpage
+\hdr{Сравнение двух отметок}
+Пусть \(e\notin\F a\). На \(L_e\) есть два подпространства
+\[
+          K_e=R_e\cap L_e,\qquad Z_e=A_e\cap L_e\subseteq K_e.
+\]
+По R21 и (1)
+\[
+ \dim K_e=6,\qquad
+ \dim(K_e\cap\ker\ad z_a)=\dim D_e=2.
+\]
+С другой стороны, \(Z_e\) имеет размерность три. В модели сечения \(M_e\) это ненулевой вес в \(\OOO\) или \(\OO\). Действительно, подпространство \(\OOO\) по модулю констант даёт \(S\) с кратностями \(1,3,3\), а \(\OO/\OOO\) имеет вес нуль.
+
+\sect{Почему \(\theta_e(z_a)\ne0\)}
+Если \(\theta_e(z_a)=0\), то \(z_a\in R_e\), так как \(\chi_e(z_a)=0\) и обе координаты в \(\pi_e H\) нулевые. Тогда \([z_a,Z_e]=0\), что дало бы трёхмерное подпространство в двумерном пересечении выше. Значит, \(\pi_e z_a\) — ненулевое кратное нильпотентной отметки \(h_e^2\) в \(Q_e\). На \(Z_e\) действие совпадает с действием на соответствующем весе \(S\) по проекции функций по модулю констант. Это одна клетка длины три в общем положении шага 69. В частности,
+\[
+                          (\ad z_a)^2 Z_e\ne0 .                    \tag{2}
+\]
+
+\sect{Исключение девятой функции}
+Если \(A_a=\OO\), возьмём \(w_a\in A_a\), действующий на \(V\) умножением на \(h^2\). Как и \(z_a\), он лежит в \(\HH\). На \(M_a\) квадрат его присоединённого оператора нулевой, поскольку \([w_a,M_a]\subseteq A_a\). На \(V\) квадрат нулевой ввиду \(h^3=0\), на \(U\) — по двойственности. Поэтому \((\ad w_a)^2=0\) на \(L\).
+
+В любом поперечном сечении \(M_e\) отсюда следует \(\theta_e(w_a)=0\), иначе получилась бы клетка длины три на \(Z_e\). Тогда \(w_a\in R_e\) и \([w_a,Z_e]=0\). Но на \(L_e\subset V\) имеем \(\ad w_a=(\ad z_a)^2\), что противоречит (2). Достаточно одного из трёх весов \(V\).
+
+\boxnote{Таким образом, \(A_a=\OOO\) во всех четырёх направлениях. В каждом из весов \(\pm a\) фактор \(R_a/A_a\) имеет размерность \(6-3=3\). \done}
+\end{document}
