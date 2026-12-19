@@ -1,0 +1,274 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 04 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R8}
+\newcommand{\running}{Тождество Якоби и исключение кратности девять}
+\newcommand{\hP}{\widehat P}
+\newcommand{\hF}{\widehat F}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\start
+\hdr{Исключение кратности девять}
+\term{Задача.} По R6 при \(n=9\) для каждой независимой пары \(a,b\) хотя бы одна из скобок \([C_a,L_b]\), \([C_b,L_a]\) даёт ненулевой образ по модулю плоскости \(P_{a+b}\). Проверим, можно ли выполнить это условие для всех пар сразу. Ключевой шаг — сравнить в одном весовом пространстве две скобки и применить к ним тождество Якоби с одним и тем же третьим аргументом.
+
+\boxnote{\term{Утверждение R8.} В ветви III при гипотезах шагов 10–11 и R1–R6 случай \(n=9\) невозможен. При \(n>3\) на торе общего положения имеем
+\[
+             3\mid n,\qquad n\ge12,\qquad \dim D_e=n-5\ge7 .
+\]
+Исключение относится к ветви \(d_*=7\). Для восьмимерных факторов из ветви IV это доказательство неприменимо.}
+
+\sect{Обозначения и размерности}
+Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два над алгебраически замкнутым полем \(k\) характеристики 3. Для тора общего положения \(T\) из R2 пишем \(H=C_L(T)\), \(\HH=\ker(\sigma:H\to T)\). На \(L_e\) элемент \(w\in H\) имеет единственное собственное значение \(\chi_e(w)=e(\sigma(w))\). Ненулевые веса \(e\in\G=\F^2\) имеют общую кратность \(n\). Пусть \(M_e=H+L_e+L_{-e}\), \(R_e=\rad M_e\), \(\max_{T,e\ne0}\dim(M_e/R_e)=7\). По R1–R4 при \(n>3\) имеем \((r,s,m)=(4,5,0)\).
+
+В обозначениях R6 положим
+\[
+ C_e=[R_e,R_e]\cap L_e,\qquad K_e=R_e\cap L_e,\qquad
+ E_e=L_e/D_e,\qquad J_e=K_e/D_e .
+\]
+Здесь \(D_e\) — общее левое ядро форм \(\omega_\xi(v,u)=\chi_\xi([v,u])\) на \(L_e\times L_{-e}\). По R5 \(C_e\subseteq D_e\subset K_e\). В \(E_e\) выделены плоскость \(P_e\) переменных ядер, прямая \(I_e=P_e\cap J_e\) и гиперплоскость \(F_e\), равная общему ортогоналу к \(P_{-e}\) для всех форм пучка. Шляпка обозначает полный прообраз в \(L_e\). Пишем \(U_e=\widehat{P_e+J_e}\). В факторе получаем полный флаг
+\[
+  0\subset I_e\subset P_e\subset P_e+J_e\subset F_e\subset E_e,\qquad
+  \text{размерности }0,1,2,3,4,5 .
+\]
+Размерности в самом \(L_e\) приведены ниже.
+\[
+ \begin{array}{c|rrrrrrr}
+  & C_e&D_e&K_e&\hP_e&U_e&\hF_e&L_e\\ \hline
+ n=9 &3&4&6&6&7&8&9\\
+ n>3 &\dim C_e&n-5&n-3&n-3&n-2&n-1&n
+ \end{array}
+\]
+Оба фактора \(U_e/K_e\) и \(U_e/\hP_e\) одномерны. Гиперплоскости \(K_e\) и \(\hP_e\) в \(U_e\) различны, их пересечение есть прообраз \(I_e\).
+\src{Основные зависимости — R3, с. 1–2, R5, с. 2–4, R6, с. 1–6. На с. 5 отдельно указано, где используется \(n=9\). Проверка на с. 6 не нужна для доказательства.}
+\newpage
+\hdr{Обязательный выход за плоскость}
+Пусть \(a,b\) независимы над \(\F\) и \(c=a+b\). До конца с. 4 предполагаем \(n=9\). По R6, с. 3 и 5, для любой такой пары
+\[
+ [C_a,L_b]\subseteq U_c,\qquad [D_a,K_b]\subseteq\hP_c,\qquad
+ [C_a,\hF_b]\bmod D_c\ \subseteq k u_c(b).                         \tag{1}
+\]
+Линейное вложение \(u_e:k\otimes_{\F}\G\to E_e\) имеет образ \(P_e\). Если \(\xi\notin ke\), то \(k u_e(\xi)\) есть левое ядро \(\omega_\xi\) на \(E_e\times E_{-e}\), а \(k u_e(e)=I_e\). В частности, \(k u_c(b)\cap J_c=0\).
+
+\sect{Условие из R6 и его вывод}
+Положим \(\ep(a,b)=1\), если \([C_a,L_b]\not\subseteq\hP_c\), и \(\ep(a,b)=0\) иначе. Эти числа рассматриваем как целые. Покажем, что
+\[
+                  \ep(a,b)+\ep(b,a)\ge1 .                          \tag{2}
+\]
+Возьмём общий \(w\in\HH\), \(W=\ad w\). По R6, с. 5, \(K_e=WL_e+D_e\) для всех \(e\ne0\). Далее \(W^2L_e\subseteq C_e\), поскольку \(WL_e\subseteq K_e\) и \(\HH,K_e\subseteq R_e\). Для \(u\in L_a,\ v\in L_b\) два применения Якоби дают
+\[
+     2[Wu,Wv]=W^2[u,v]-[W^2u,v]-[u,W^2v] .
+\]
+Справа первое слагаемое лежит в \(C_c\subseteq D_c\), два других — в \([C_a,L_b]\) и \([L_a,C_b]\). Остальные слагаемые в \([K_a,K_b]\) с аргументом из \(D_a\) или \(D_b\) лежат в \(\hP_c\) по (1). Поскольку \(2\ne0\) в \(k\), получаем \([K_a,K_b]\subseteq U_c\). Если оба индикатора нулевые, то \([K_a,K_b]\subseteq\hP_c\).
+
+\sect{Почему последнее включение невозможно}
+По R3 и R6, с. 4, активные элементы \(y\in K_a\) существуют и характеризуются условием \(y\bmod D_a\notin I_a\). Для такого \(y\) оператор \(Y=\ad y\) изоморфно переводит \(L_b\) на \(L_c\). Действительно, при \(q=3^\nu\ge\dim L\) оператор \(Y^q\) есть ненулевой элемент \(\ker a\subset T\), обратимый на поперечных весах.
+
+Для \(e=b,c\) положим \(N_e=\widehat{k u_e(a)}\). Из \(\chi_a([y,L])=0\) по Якоби следует инвариантность \(\omega_a\) относительно \(Y\), откуда \(YN_b=N_c\) по инъективности и равенству размерностей. Так как \(N_b\cap K_b=D_b\), имеем \(YK_b\cap N_c=YD_b\). Поэтому
+\[
+          \dim(YK_b+N_c)=6+5-4=7>\dim\hP_c .
+\]
+Но \(N_c\subset\hP_c\). Значит, \(YK_b\not\subseteq\hP_c\), что доказывает (2).
+\src{Функционал \(\chi_\xi=\xi\circ\sigma\) на \(H\) продолжается нулём на ненулевые веса. Инвариантность означает \(\omega_\xi(Yv,u)+\omega_\xi(v,Yu)=0\).}
+\newpage
+\hdr{Запрещённое сочетание двух выходов}
+Положим \(d=a+c=b-a\). Веса \(a,b,c,d\) представляют четыре различные прямые в \(\G\). При обозначениях с. 2 докажем
+\[
+                \boxed{\ep(a,b)+\ep(-a,-c)\le1 .}                  \tag{3}
+\]
+\sect{Первая скобка}
+Если \(\ep(a,b)=1\), выберем \(x\in C_a,\ u\in L_b\), для которых \(z=[x,u]\in U_c\setminus\hP_c\). Коммутант \([R_a,R_a]\) является идеалом \(M_a\), поэтому \([C_a,L_a]\subseteq C_{-a}\). При любом \(t\in L_a\) имеем
+\[
+ [z,t]=[x,[u,t]]-[u,[x,t]]
+       \in [C_a,L_c]+[L_b,C_{-a}]\subseteq U_d.                  \tag{4}
+\]
+Здесь \(b-a=d\). Обе пары в последнем включении независимы.
+
+\sect{Вторая скобка и сопряжённость}
+Пусть также \(\ep(-a,-c)=1\). Берём \(x'\in C_{-a},\ u'\in L_{-c}\) с \([x',u']\in U_{-d}\setminus\hP_{-d}\). Класс этой скобки в \(F_{-d}/P_{-d}\) ненулевой. Для \(\eta\notin kd\) форма \(\omega_\eta\) на \(F_{-d}/P_{-d}\) и \(F_d/P_d\) невырождена по R6, с. 2. Поэтому для некоторого \(v\in\hF_d\)
+\[
+       0\ne\omega_\eta([x',u'],v)=-\omega_\eta(u',[x',v]).
+\]
+Равенство верно, поскольку \(x'\in D_{-a}\) сохраняет все формы. Таким образом, \(z'=[x',v]\in L_c\) ненулевой по модулю \(D_c\). По (1) его класс лежит на \(k u_c(d)\), то есть \(z'\in\hP_c\setminus K_c\).
+
+В самом деле, входной вес для \(x'\) теперь равен \(d\), а выходной равен \(d-a=c\). Поскольку \(c,d\) независимы, прямая \(k u_c(d)\) отлична от \(I_c\) и пересекает \(J_c\) только по нулю. Это позволяет изменить класс \(z\) по модулю \(K_c\), сохранив его класс по модулю \(\hP_c\).
+
+Имеем \([C_{-a},L_a]\subseteq\HH\) по определению \(D_{-a}\). При \(t\in L_a\) ещё раз применяем Якоби, используя \(d+a=b\),
+\[
+ [z',t]=[x',[v,t]]-[v,[x',t]]
+       \in[C_{-a},L_b]+[L_d,\HH]\subseteq U_d .                   \tag{5}
+\]
+\boxnote{\term{Противоречие.} Так как \(z'\) порождает \(U_c/K_c\), можно взять \(\alpha\in k\) с \(y=z-\alpha z'\in K_c\). При этом \(y\notin\hP_c\), поскольку \(z'\in\hP_c\), а \(z\notin\hP_c\). Значит, \(y\) активен. Тогда \([y,L_a]=L_d\), вопреки (4)–(5), дающим \([y,L_a]\subseteq U_d\subsetneq L_d\). Это доказывает (3).}
+\src{Два знака в (3) существенны. Сумма весов второй пары равна \(-d\). Сопряжённость переводит её в действие на весе \(d\) с выходом в \(c\), где построена первая скобка.}
+\newpage
+\hdr{Все 48 пар одновременно}
+Пусть \(\Omega\) — множество упорядоченных независимых пар в \(\G\). В нём \(8\cdot6=48\) элементов. Рассмотрим две перестановки
+\[
+           S(a,b)=(b,a),\qquad R(a,b)=(-a,-a-b).
+\]
+Буква \(R\) без индекса обозначает здесь перестановку. Обратная к ней задаётся формулой \(R^{-1}(a,b)=(-a,a-b)\).
+
+\sect{Оба неравенства должны быть равенствами}
+Суммируя (2) и (3) по всем \(p\in\Omega\) в обычных целых числах, получаем
+\[
+ 48\le \sum_{p\in\Omega}\big(\ep(p)+\ep(Sp)\big)
+      =2\sum_{p\in\Omega}\ep(p)
+      =\sum_{p\in\Omega}\big(\ep(p)+\ep(Rp)\big)\le48 .
+\]
+Следовательно, ни в одном слагаемом не может быть строгого неравенства. В частности, ровно 24 индикатора должны равняться единице, причём
+\[
+              \ep(Sp)=1-\ep(p),\qquad \ep(Rp)=1-\ep(p).           \tag{6}
+\]
+
+\sect{Два способа сменить оба знака}
+Прямое вычисление в характеристике 3 даёт
+\[
+ R^2(a,b)=(a,b-a),\qquad R^3(a,b)=(-a,-b).
+\]
+Из (6) получаем \(\ep(-a,-b)=1-\ep(a,b)\). С другой стороны, \(R^2\) сохраняет индикатор, как и \(S R^2 S\) и их обратные. Поэтому прибавление одного веса к другому и вычитание сохраняют индикатор. В частности, индикатор постоянен вдоль цепочки
+\[
+ (a,b)\longmapsto(a,b-a)\longmapsto(b,b-a)\longmapsto(b,-a).
+\]
+Повторение переводит \((b,-a)\) в \((-a,-b)\). Все промежуточные пары независимы. Получили \(\ep(-a,-b)=\ep(a,b)\), что невозможно для числа из \(\{0,1\}\). Это завершает исключение \(n=9\). \done
+
+\boxnote{\term{Полнота проверки.} Из 81 пары весов 17 содержат нуль, ещё 16 имеют вид \((a,\pm a)\) при \(a\ne0\). Для них используются \([H,H]\subseteq\HH\), \([\HH,L_a]\subseteq K_a\) и включения внутри сечения в (4)–(5). Остальные 48 составляют \(\Omega\). Противоречие необходимых условий исключает любую полную таблицу скобок.}
+\sect{Проверка чередований}
+У \(R\) восемь циклов длины шесть по формулам для \(R^2,R^3\) и \(R^6=1\). В каждом цикле по (6) остаётся два чередования. Среди \(2^8=256\) вариантов ни один не выполняет (2) всюду. Число нарушений считаем по неупорядоченным парам.
+\[
+ \begin{array}{c|rrrrrrr}
+ \text{нарушений (2)}&3&4&5&6&7&8&9\\ \hline
+ \text{вариантов}&16&48&48&32&48&48&16
+ \end{array}
+\]
+\src{В доказательстве не предполагается постоянство индикаторов на орбитах \(\SL_2(\F)\). Оно не требует выбора коэффициентов скобки в конечном поле.}
+\newpage
+\hdr{Граница применимости и следующий случай}
+\sect{Где понадобилось \(n=9\)}
+При \(n=9\) из R5 и R6 следует \([\HH,C_a]=0\). Это и даёт первое включение (1). В самом деле, при \(x\in C_a\) и общем \(w\in\HH\) действия \(X,W\) на \(E\) коммутируют. По R6 образы \(WX E_b\) и \(XW E_b\) лежат на различных прямых \(I_c\) и \(k u_c(b)\). Значит, \(X E_b\subseteq\ker(W|_{E_c})=P_c+J_c\).
+
+Теперь при произвольном \(n>3\) в ветви III предположим, что
+\[
+         [C_a,L_b]\subseteq U_{a+b}
+                 \quad\text{для всех независимых }a,b .           \tag{7}
+\]
+Второе включение (1) уже дано в R6, с. 3, при любом таком \(n\). Третье следует из (7). Для \(x\in C_a,\ v\in\hF_b,\ t\in L_{-c}\) имеем
+\[
+            \omega_b([x,v],t)=-\omega_b(v,[x,t])=0,
+\]
+так как \([x,t]\in U_{-b}\) по (7), а \(F_b\) ортогонально \(P_{-b}+J_{-b}\) для \(\omega_b\). Следовательно, \([x,v]\bmod D_c\in k u_c(b)\).
+
+На с. 2 достаточно заменить подсчёт размерности на
+\[
+ (n-3)+(n-4)-(n-5)=n-2>n-3=\dim\hP_c .
+\]
+Остальные рассуждения на с. 2–4 сохраняют силу. Значит, (7) невозможно.
+
+\sect{Следствие для нижнего центрального ряда}
+Найдутся независимые \(a,b\), \(x\in C_a,\ v\in L_b\), для которых \(X(v\bmod D_b)\) лежит в \(F_c\) вне \(P_c+J_c\), где \(X\) — действие \(x\) и \(c=a+b\). Использовано \(D_a E_b\subseteq F_c\) из R6. Для общего \(w\in\HH\) и \(W=\ad w\) на \(E\) имеем по R6, с. 3 и 5,
+\[
+  W X\bar v\in I_c\setminus\{0\},\qquad X W\bar v\in k u_c(b),
+          \qquad \bar v=v\bmod D_b .
+\]
+Прямые различны, так что \([w,x]\ne0\) по Якоби. Это элемент \([R_a,[R_a,R_a]]\cap L_a\). Для \(\gamma_1=R_a,\ \gamma_{i+1}=[R_a,\gamma_i]\) выберем наибольшее \(j\ge2\) с \(C_a\subseteq\gamma_j\). Такой номер существует по нильпотентности \(R_a\) и \(x\ne0\). Слой \(\gamma_j/\gamma_{j+1}\) содержит вес \(a\) по максимальности \(j\). Кроме того, \(0\ne[w,x]\in\gamma_{j+1}\cap L_a\). Ряд обрывается, поэтому за слоем \(j\) есть ещё один слой с этим весом.
+
+\boxnote{\term{Следующий кандидат.} По R5, с. 2–3, каждый из этих двух слоёв и слой абелевизации требуют не менее трёх измерений в каждом знаке. Значит, \(n-3\ge9\). При \(n=12\) в найденном сечении размеры равны \(3+3+3\). Следует исследовать ненулевой переход в \(F_c/(P_c+J_c)\), который не мог возникнуть при \(n=9\).}
+\newpage
+\hdr{Воспроизводимая проверка по весам}
+\term{Независимая проверка (2)–(3).} Если \(\ep(p)=1\), то (3) обнуляет \(\ep(Rp)\) и \(\ep(R^{-1}p)\). По (2) индикаторы в \(SRp\) и \(SR^{-1}p\) равны единице. Код ниже для каждой стартовой пары замыкает множество обязательных единиц по этим двум операциям. Этот тест не использует (6). Вторая проверка перебирает чередования со с. 4.
+
+{\footnotesize\linespread{1.00}\selectfont
+\begin{verbatim}
+from collections import Counter
+from itertools import product
+
+weights = list(product(range(3), repeat=2))
+def add(a, b): return ((a[0]+b[0]) % 3, (a[1]+b[1]) % 3)
+def neg(a): return (-a[0] % 3, -a[1] % 3)
+def det(a, b): return (a[0]*b[1] - a[1]*b[0]) % 3
+def R(a, b): return neg(a), neg(add(a, b))
+def inverse(a, b): return neg(a), add(a, neg(b))
+
+pairs = {(a,b) for a,b in product(weights, repeat=2) if det(a,b)}
+assert len(pairs) == 48
+rejected = 0
+for a, b in sorted(pairs):
+    c = add(a, b)
+    d = add(a, c)
+    assert d == add(b, neg(a)) and add(d, a) == b
+    assert add(neg(a), d) == c and det(c, d)
+    assert R(a, b) in pairs and inverse(*R(a,b)) == (a,b)
+    forced, todo = {(a,b)}, [(a,b)]
+    while todo:
+        p = todo.pop()
+        for u, v in (R(*p), inverse(*p)):
+            if (v,u) not in forced:
+                forced.add((v,u))
+                todo.append((v,u))
+    assert forced == pairs
+    rejected += any(R(*p) in forced for p in forced)
+assert rejected == len(pairs)
+print(len(pairs), rejected)
+
+left, cycles = set(pairs), []
+while left:
+    p, cycle = min(left), []
+    while p in left:
+        left.remove(p)
+        cycle.append(p)
+        p = R(*p)
+    assert p == cycle[0] and len(cycle) == 6
+    cycles.append(cycle)
+counts = Counter()
+for bits in product(range(2), repeat=len(cycles)):
+    ones = {p for seq,i in zip(cycles,bits) for p in seq[i::2]}
+    assert len(ones) == 24 and not any(R(*p) in ones for p in ones)
+    counts[sum(a < b and (b,a) not in ones for a,b in pairs - ones)] += 1
+assert sum(counts.values()) == 256 and counts[0] == 0
+print(sorted(counts.items()))
+\end{verbatim}
+}
+\boxnote{\term{Python 3 с включёнными проверками.} Первая строка вывода — \texttt{48 48}. Каждая стартовая единица вынуждает все 48 и нарушает (3). Все нули нарушают (2). Вторая строка воспроизводит таблицу со с. 4.}
+\end{document}
