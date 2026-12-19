@@ -1,0 +1,119 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R57}
+\newcommand{\running}{Подалгебра коразмерности восемь}
+\begin{document}
+\start
+\hdr{Восстановление плоскости из скобок}
+Сохраним обозначения R52 и R56 для случая \(d=1\). В частности, \(F_a\) есть прообраз \(W_a\subset E_a\), а \(J_\p=\p^\perp\subset S\). Имеем \(\sigma(H_a)=T\), поскольку \(\chi_a(H_a)\ne0\), а \(\ell>0\) даёт скобку в \(\ker\chi_a\) с ненулевой \(\chi_b\). Поэтому \(\theta_a|_{\HH}\ne0\). Иначе \(\theta_a\) проходил бы через \(\sigma\), хотя он убивает \(H_a\) и ненулевой на \(H\).
+
+\sect{Два слоя в ядре}
+Проекция \(J_\p\to S_\pm\) имеет образом плоскость. Она получается из \(\varphi(K_{\pm a})\) спариванием с \(S_\mp\) по R56. По \(H\)-инвариантности \(B_a^b\) эта плоскость устойчива, то есть равна \(W_{\pm a}\). Двойственность даёт \(\p\cap S_\pm=P_{\pm a}\). Прямая \(J_\p\cap h^\perp\) проектируется на обе нижние прямые. В самом деле, по \(h\notin\p\) найдётся \(j\in J_\p\) с ненулевой \(h\)-компонентой. Для \(0\ne x\in P_{\pm a}\) имеем \([x,j]\in J_\p\cap h^\perp\) по ортогональности с противоположной плоскостью, а компонента того же знака ненулевая и пропорциональна \(x\).
+
+Спаривание \(B_a^b\) отождествляет \(K_a/D_a\) с двойственным к \(S_-/P_{-a}\). Поэтому подъём \(\widetilde h\in H_a\) действует на \(K_a/D_a\) единицей. По \(\lambda(D_a)=0\) это даёт \((\varphi(y),h)=\lambda(y)\) на \(K_a\). Действие \(\HH\) на \(K_a/D_a\) имеет образом нижнюю прямую двумерной клетки, поскольку \(\theta_a|_{\HH}\ne0\). При проекции \(\varphi\) на \(S_+\) эта прямая соответствует \(P_a\) по инвариантности спаривания. По описанию \(J_\p\cap h^\perp\) она совпадает с \(\ker\lambda\) на этом факторе.
+
+На \(K_{-a}\) меняется только знак действия \(\widetilde h\). Для \(H\cap R\) используем \(\lambda=\chi_b\) и \(\sigma([H,H])=0\). В итоге
+\[
+       \lambda([\HH,R])=0,\qquad
+       [\HH,K_a]+D_a=K_a\cap\ker\lambda .
+\]
+\newpage
+\hdr{Формула для \(F_a\) и соседние веса}
+Возьмём \(0\ne x\in P_{-a}\), подъём \(\widetilde x\in L_{-a}\) и \(y\in K_a\) с \(\lambda(y)\ne0\). Тогда \(w=[\widetilde x,y]\in H\cap R\) и \(\chi_b(w)=0\) по \(x\in\p\). Имеем также \(\chi_a(w)=0\), значит, \(w\in\HH\). По R56
+\[
+      \varphi(w)=[x,\varphi(y)]\ne0
+\]
+ввиду ненулевой \(h\)-компоненты \(\varphi(y)\). Проекция на \(S_-\) инъективна, откуда \(\lambda([w,L_a])\ne0\). Это даёт недостающую прямую в \(K_a/D_a\). Поскольку образ \([\HH,L_a]\) в \(E_a\) равен \(W_a\), доказано
+\[
+                     F_a=D_a+[\HH,L_a]. \tag{4}
+\]
+Ещё для любого \(w\in H\cap R\) имеем \((\varphi(w),h)=0\) по треугольности \(H\). Проекции \(\varphi(w)\) лежат в нижних прямых, поэтому \(\lambda([w,F_{\pm a}])=0\).
+
+\sect{Действие на поперечных весах}
+Пусть \(U_0=\{u\in U:\chi_a([u,V])=0\}\). Это подмодуль для \(R+\HH\), так как \(\chi_a\) инвариантна относительно него по R50 и \(\chi_a(R)=0\). В \(C=U/U_0\ne0\) рассмотрим
+\[
+      JC+\HH C,\qquad JC=\sum_{y\in R}(y-\lambda(y)I)C.
+\]
+Формула для \(JC\) следует раскрытием произведений порождающих \(\A\) после вычитания скаляров. Пространство \(JC\) устойчиво под \(\HH\) по с. 1. Фактор \(C/JC\) ненулевой по нильпотентности \(J\), а \(\HH\) действует на нём строго треугольно по Энгелю. Поэтому прообраз \(B\) указанной суммы в \(U\) собственный и \(R\)-устойчивый по скалярности действия по модулю \(JC\).
+
+По (4) и \(D_e\subseteq U_0\) имеем \(F_e\subseteq B\) при \(e=b+ia\). Активный \(x\in K_a\) обратимо переставляет три слагаемых \(U\). Следовательно, \(B\) не содержит ни одного целого слагаемого и \(B\cap L_e=F_e\). Из \(R\)-устойчивости и определения \(JC\) получаем
+\[
+ [K_a,F_b]\subseteq F_{a+b},\qquad
+ [K_a\cap\ker\lambda,L_b]\subseteq F_{a+b}. \tag{5}
+\]
+Активный \(x\) переводит соседние факторпрямые изоморфно.
+\newpage
+\hdr{Независимость функционалов}
+Докажем, что при независимых \(a,b\) ограничения \(\theta_a,\theta_b\) на \(\HH\) независимы в общем положении. Дополняем выбор R52 максимумом ранга этой пары. Ядро \(\theta_a\) на \(\HH\) определяется нулевым действием на \(E_a\), поэтому проверка проводится на картах миноров. Смена знака не меняет ядра. Значит, при зависимости для одной пары ограничения пропорциональны для всех пар.
+
+Пусть это так. Тогда для \(e=b+ia\) функционал \(\theta_a\) на \(H_e\) является линейной комбинацией \(\chi_e,\chi_a\). Действительно, из \(\theta_a\) можно вычесть кратное \(\theta_e\), получив функционал, проходящий через \(\sigma\), а \(\theta_e(H_e)=0\). Если коэффициент при \(\chi_a\) ненулевой, ранг блока \(\theta_a([L_e,L_{-e}])\) лежит между четырьмя и пятью по двум блокам ранга \(\ell=2\), условию \(m=0\) и общему ядру \(D_e\). Иначе ранг равен трём или нулю.
+
+Оператор \(T_{\theta_a}:V\to U^*\) сплетает действия всего \(M\), так как \(\theta_a([M,M])=0\). Его три блока имеют одинаковый ранг по активному сдвигу. Общий ранг ненулевой по \([U,V]=M\) и кратен девяти по R54 на образе в двойственном модуле. Поэтому ранг каждого блока равен трём. Тогда левое ядро \(\bigoplus_i K_{b+ia}\) должно быть \(M\)-устойчивым. Это невозможно, поскольку активный \(y\in K_b\) даёт \([L_a,y]=L_{a+b}\). Независимость доказана.
+
+\sect{Замкнутость}
+Выберем \(w\in\HH\cap R_b\) с \(\theta_a(w)\ne0\), используя \(\HH\cap R_b=\ker(\theta_b|_{\HH})\). Имеем
+\[
+ F_a=K_a+[w,L_a],\qquad [w,F_b]\subseteq K_b\cap\ker\lambda_b,
+\]
+где \(\lambda_b\) относится к направлению \(b\) и поперечному весу \(a\). Первое включение (5) даёт \([K_a,F_b]\subseteq F_{a+b}\). По Якоби
+\[
+ [[w,L_a],F_b]\subseteq [w,L_{a+b}]+[L_a,K_b\cap\ker\lambda_b]
+                    \subseteq F_{a+b}
+\]
+по второму включению (5). Для параллельных весов хватает R52. Итак, \(\FF=H+\sum F_a\) есть \(T\)-устойчивая подалгебра коразмерности восемь. \done
+\src{Шаг 69, с. 18–20. Номера (4), (5) соответствуют архивной рукописи.}
+\end{document}

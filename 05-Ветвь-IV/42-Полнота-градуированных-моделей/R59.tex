@@ -1,0 +1,116 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R59}
+\newcommand{\running}{От сечений к полному списку градуированных моделей}
+\newcommand{\g}{\mathfrak g}
+\begin{document}
+\start
+\hdr{Какие слои обязательны}
+Пусть \(d=1\). Для \(\g=\gr L\) из R58 уже получены отрицательная часть \(A=\bigoplus_{a\ne0}ke_a\), транзитивность и условия (6), (7). Докажем, что при \(\alpha=1\) обязательно \(\g\simeq G_{52}\), а при \(\alpha=0\) обязательно \(\g\simeq G_{79}\) или \(G_{80}\). Размерность \(L\) заранее не фиксируется.
+
+\sect{Где используются конечные расчёты}
+Обозначим через \(B\) соответственно \(G_{52}\) или \(G_{80}\) из R32, R37. В степенях \(-1,0\) имеем отождествление с \(B\) по R58. Последовательно вкладываем степени \(j\ge1\) через инъективные свёртки \(F_u(e)=[u,e]\) в отображения \(A\to B_{j-1}\). Они удовлетворяют
+\[
+ [F_u(e),e']=[F_u(e'),e]
+\]
+по Якоби. При \(j=2\) в весе нуль требуем (7), а в весе \(s\ne0\) применяем (7) к свёртке \([z,F_u(e)]-F_u([z,e])\) для каждого \(z\in B_0\) веса \(-s\). Это свёртка \([z,u]\). Результаты систем R36 и R43 по весам таковы. Пара чисел означает границу в весе нуль и в каждом ненулевом весе.
+\[
+ \begin{array}{c|ccccc}
+       &j=0&j=1&j=2&j=3&j=4\\ \hline
+ \alpha=1 &(2,2)&(2,2)&(0,1)&(0,0)&(0,0)\\
+ \alpha=0 &(2,2)&(3,3)&(2,2)&(1,1)&(0,0)
+ \end{array}
+\]
+В каждой позиции пространство решений уже исчерпано свёртками из \(B_j\). При первом нулевом слое все следующие исчезают по транзитивности. Порядок вычисления, исходные матрицы и воспроизводимые программы даны в R32, с. 4, R36, R37, с. 2, и R43.
+
+Вложение сплетает действие нулевой степени по формуле для \([z,u]\). Оно сохраняет все остальные скобки по индукции по сумме степеней через \([[u,v],e]=[u,[v,e]]-[v,[u,e]]\) и инъективность свёрток. Это часть доказательств R32 и R37 до применения гипотезы о размерности. Далее рассматриваем \(\g\subseteq B\).
+\newpage
+\hdr{Ненулевой вес и квадратичные формы}
+При \(\alpha=1\) суммарная верхняя граница в ненулевом весе равна \(1+2+2+1=6\). По R56 имеем \(n\ge6\). Фильтрация \(T\)-устойчива, поэтому \(n=6\) и все ненулевые веса заполнены во всех степенях. В весе нуль \((\g_0)_0\) двумерен. Кроме того, отображение \(\HH\to(\g_1)_0\) имеет ядро в \(\ker\theta_a\cap\ker\theta_b\) для любой независимой пары по R58. По R57 это даёт не менее двух измерений, то есть весь оставшийся вес нуль. Значит, \(\g=G_{52}\).
+
+\sect{При \(\alpha=0\) первая степень заполнена}
+Работаем в \(B=G_{80}\) с базисом \(U^s p^i q^j\) по модулю констант из R37. Здесь \(q\) — переменная, \(p^3=q^3=0\), степень равна \(i+j-1\). Для форм \(P,Q\) от \(p,q\) положим \(\partial_s=s_1\partial_p+s_2\partial_q\). Тогда
+\[
+ [U^sP,U^tQ]=U^{s+t}\big((\partial_t P)Q-P\,\partial_sQ\big).
+\]
+В \(D=(\g_1)_0\) есть ненулевая квадратичная форма \(P\) по R58. Все \(U^s f\) с линейной формой \(f\) лежат в \(\g_0\). Выберем \(s\in\G\) с \(P(s)\ne0\), что возможно проверкой \((1,0),(0,1),(1,1)\). Для ненулевой \(f\) с \(f(s)=0\) имеем
+\[
+       [U^{-s} f,[U^s f,P]]
+       =-f^2\partial_s^2 P=-2P(s)f^2 .
+\]
+Значит, \(f^2\in D\). Для каждого направления \(t\), отличного от \(s\), имеем \(f(t)\ne0\). Повторяя вычисление с \(f^2\), получаем квадраты форм, обнуляющих \(t\). Тем самым в \(D\) есть квадраты по всем четырём направлениям. Уже \(p^2,q^2,(p+q)^2\) порождают все квадратичные формы.
+
+При любом \(s\ne0\) производные \(\partial_sP\) квадратичных форм заполняют линейные формы. Поэтому скобки \([U^s f,P]=-U^s f\partial_sP\) заполняют вес \(s\) первой степени. Получено \(\g_1=B_1\) без перебора матриц композиции.
+\newpage
+\hdr{Старшая прямая и итог ветви IV}
+При \(\alpha=0\) и \(s\ne0\) скобки \([P,U^sQ]=U^s(\partial_sP)Q\) двух квадратичных форм заполняют обе прямые \(U^s p^2q,U^s pq^2\) степени два. В весе нуль
+\[
+      [U^sP,U^{-s}Q]=-\partial_s(PQ).
+\]
+Достаточно взять \(P=p^2,Q=q^2\) и оба координатных направления \(s\), чтобы получить \(p^2q,pq^2\). Итак, \(\g_2=B_2\).
+
+Далее скобки \([P,U^s Q]\) при квадратичной \(P\) и кубической \(Q\) дают все \(U^s p^2q^2\) для \(s\ne0\), поскольку можно выбрать \(\partial_s P=p,\ Q=pq^2\). Остаётся только прямая \(k p^2q^2\) нулевого веса в степени три. Её удаление сохраняет замкнутость. Для появления монома веса нуль нужны противоположные веса, а \(-\partial_s(PQ)\) не содержит старшего монома. Значит, возможны ровно две градуированные подалгебры между полученными границами, \(G_{79}\) и \(G_{80}\). Последняя на этом этапе является кандидатом.
+
+\sect{Что следует вместе с ранее полученными результатами}
+\begin{itemize}
+\item При \(d=3\) входные условия R18 получены в R50–R55. Результаты R18–R31 дают \(n=9,\ \dim H=5\) и один класс размерности \(77\).
+\item При \(d=1,\ \alpha=1\) условия R32 получены в R57–R59. По R33–R36 из двух фильтрованных классов ранг два имеет только \(S(3;\mathbf 1)^{(1)}\) размерности \(52\).
+\item При \(d=1,\ \alpha=0\) применимы R37–R49. Для \(G_{79}\) остаётся \(H(4;\mathbf 1)^{(2)}\) размерности \(79\). У \(G_{80}\) деформации с сохраняющимся идеалом не просты, а простые имеют ранг четыре.
+\end{itemize}
+\boxnote{Таким образом, при локальных предпосылках шага 10 в ветви IV абсолютного торального ранга два остаются три класса размерностей \(52,77,79\). Переход к парам и градуированным моделям шага 69 теперь выведен. Проверка самих локальных предпосылок и переход к иным торальным рангам в этот вывод не входят.}
+\src{Шаг 69, с. 25–28. Верхние границы получены в R36 и R43. Необходимость заполнения слоёв доказана здесь через кратности, независимость функционалов и скобки мономов.}
+\end{document}

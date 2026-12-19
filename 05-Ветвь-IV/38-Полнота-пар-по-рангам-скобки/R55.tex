@@ -1,0 +1,154 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R55}
+\newcommand{\running}{Оценки скобки и полнота пар}
+\begin{document}
+\start
+\hdr{Нижняя оценка для смешанной скобки}
+Сохраним обозначения R52–R54. Для \(f\in Q^*\) положим
+\[
+ T_f:V\longrightarrow U^*,\qquad (T_fv)(u)=f(\pi[u,v]).
+\]
+Отображение \(f\mapsto T_f\) инъективно по \([U,V]=M\) и эквивариантно относительно \(M\) по Якоби. Пишем \(xf\) для коприсоединённого действия. Тогда
+\[
+ T_{xf}=x_{U^*}T_f-T_f x_V .
+\]
+В частности, \(T_f\) сплетает действия \(R\), так как \(R\) действует нулём на \(Q\).
+
+На \(U^*\) используем транспонированные \(\A,J\) с обращением умножения, обозначая их теми же буквами. Действие \(x_i\) равно минус транспонированному, и \([-x_i^{\mathsf T},y_j^{\mathsf T}]=[x_i,y_j]^{\mathsf T}\), так что отношения R54 сохраняются. Положим
+\[
+ \EE=\sum_{f\in Q^*}\im T_f,\qquad
+ t_f=\dim\big((\im T_f+J\EE)/J\EE\big).
+\]
+Пространство \(\EE\ne0\) есть \(M\)-подмодуль, а \(\im T_f\) устойчив относительно \(\A\). Поэтому \(d\mid t_f\) по действию матричной алгебры.
+
+\sect{Независимые векторы в градуированном модуле}
+В \(\gr_J\EE\) возьмём \(t_f\) независимых начальных классов \(v_l\) из образа в степени нуль. Применим все упорядоченные произведения
+\[
+ Q_1^{i_1}\cdots Q_c^{i_c}v_l,\qquad 0\le i_j\le2 .
+\]
+В каждой суммарной степени они независимы. Из соотношения произведение \(P_1^{i_1}\cdots P_c^{i_c}\) выделяет члены с заданным набором показателей с множителем \(\prod_j i_j!\ne0\), поскольку \(P_j v_l=0\) и \([P_i,Q_j]=\delta_{ij}I\). Для другого набора той же суммы хотя бы один показатель недостаточен. Все полученные классы имеют представителей в \(\im T_f\), а независимость по степеням даёт независимость подъёмов. Следовательно,
+\[
+                     \rank T_f\ge3^c t_f . \tag{1}
+\]
+\newpage
+\hdr{Первая производная функционала}
+Подпространство \(\DD=\{f\in Q^*:t_f=0\}\) собственное, так как \(J\EE\ne\EE\) по нильпотентности \(J\). Оно \(\p\)-устойчиво, поскольку \(\widetilde\p\) сохраняет \(J\EE\). Вне \(\DD\) оценка (1) даёт \(\rank T_f\ge d\,3^c\).
+
+Функционал \(\chi_a\) спускается на \(Q\), поскольку обращается в нуль на \(R\). Для \(A=T_{\chi_a}\) разложение по трём противоположным парам весов даёт
+\[
+     \rank A=\sum_{i\in\F}\rank B_{b+ia}^{a}=3r. \tag{2}
+\]
+Здесь существенно, что один и тот же \(r\) действует для всех независимых пар. При \(x\in L_{\pm a}\) имеем \(x^2\chi_a=0\). По весам единственный возможный вклад в \(\chi_a([x,[x,z]])\) даёт \(z\) того же веса, что \(x\). На факторе это форма объёма с двумя одинаковыми аргументами по R52.
+
+\sect{Линейная оценка}
+Обозначим действия \(x\) на \(V,U^*\) через \(X,Y\). Тогда
+\[
+       B=T_{x\chi_a}=YA-AX,\qquad YB=BX .
+\]
+Положим \(W_0=B\ker A\), \(p=\rank A,\ w=\dim W_0\). Имеем \(W_0\subseteq\im A\), а при \(Av=0\)
+\[
+      2YBv=YBv+BXv=Y^2Av-AX^2v=-AX^2v .
+\]
+Поэтому \(YW_0\subseteq\im A\). Дополнение к \(\ker A\) даёт не более \(p\) измерений в образе \(B\). С другой стороны, \(\im B\subseteq\im A+Y\im A\), причём отображение \(Y\) из \(\im A\) по модулю \(\im A\) имеет ядро размерности хотя бы \(w\). Отсюда
+\[
+     \rank B\le\min\{p+w,2p-w\}\le\tfrac32p=\tfrac92 r . \tag{3}
+\]
+Дроби в оценках относятся к целым размерностям. Доказательство использует только равенства для \(A,B,X,Y\). Поэтому оно годится также для функционала на \(M\), который сам не спускается на \(Q\), если его вторая производная равна нулю.
+\newpage
+\hdr{Почему хватает производных первого порядка}
+Предположим, что \(\chi_a\) и все \(x\chi_a\), \(x\in L_{\pm a}\), принадлежат \(\DD\). Вместе они порождают семимерный аннулятор \(kN\) в \(Q^*\). Действительно, \(\chi_a(h)=1,\ \chi_a(N)=0\), а первые производные заполняют обе трёхмерные компоненты по совершенству противоположных скобок в \(S\). Так как \(\DD\) собственное, оно совпадает с этим аннулятором.
+
+По инвариантности \(\DD\) имеем \([\p,N]\subseteq kN\cap S=0\). В \(S\) централизатор \(N\) имеет размерность три, по одной прямой в \(S_\pm\) и \(kh\) в весе нуль. Следовательно, \(c\ge4\).
+
+Выберем \(y\in L_a\) с \([\pi y,N]\ne0\), а затем \(x\in L_{-a}\), спаривающийся с этим вектором ненулевым образом. Тогда \((yx\chi_a)(N)\ne0\), то есть \(yx\chi_a\notin\DD\). По эквивариантности, (1), (3) и R54 получаем
+\[
+   81d\le d\,3^c\le\rank T_{yx\chi_a}
+         \le2\rank T_{x\chi_a}\le9r\le9(6+2q_d).
+\]
+Это невозможно, поскольку \(q_d=\lfloor\log_3d\rfloor\le d-1\) и \(81d>9(4+2d)\) при \(d\ge1\).
+
+\sect{Три кандидата}
+Значит, вне \(\DD\) лежит сама \(\chi_a\) либо одна из первых производных. Из (1)–(3) следует
+\[
+    d\,3^c\le\tfrac92r\le27+9q_d,\qquad d\le 3+q_d
+\]
+по \(c\ge2\). При \(d>1\) имеем \(3\mid d\) по R54. Уже \(d=6\) нарушает вторую оценку, а \(d-\lfloor\log_3 d\rfloor\) не убывает. Поэтому \(d=1\) или \(3\).
+
+\boxnote{При \(d=3\) получаем \(3^{c+1}\le36\), следовательно, \(c=2\). При \(d=1\) имеем \(3^c\le27\), то есть \(c=2\) или \(3\). Для исключения последней возможности нужно сменить функционал, сохраняя исходные \(M,U,V\).}
+\newpage
+\hdr{Исключение пары \((1,3)\)}
+При \(d=1,\ c=3\) имеем \(6\le r\le3+\ell\le6\) по с. 3 и R54. Значит, \(r=s=6,\ \ell=3,\ m=0\). Так как \(\rank T_{\chi_a}=18<27\), имеем \(\chi_a\in\DD\).
+
+Возьмём \(\chi_b\) на \(M\), продолжая его нулём с \(H\). Для \(y\in K_{\pm a}\) функционал \(y\chi_b\) обращается в нуль на \(R\). Действительно, вклад возможен только на \(K_{\mp a}\), где он нулевой по \(m=0\). Значит, производная определена на \(Q\), хотя сам \(\chi_b\) может не спускаться. Производные обоих знаков заполняют \(S_\mp^*\) по рангу \(\ell=3\). Если бы все они принадлежали \(\DD\), то вместе с \(\chi_a\) дали бы исключённый на с. 3 случай. Выбираем \(y\) с \(y\chi_b\notin\DD\).
+
+Положим \(A'v(u)=\chi_b([u,v])\) без факторизации скобки. Тогда
+\[
+      \rank A'=\rank B_b^b+\rank B_{b+a}^{b}+\rank B_{b-a}^{b}
+              =3+2r=15 .
+\]
+Имеем \(y^2\chi_b=0\), поскольку при совпадении веса аргумента с весом \(y\) первая скобка попадает в \(K_{\mp a}\) по идеальности \(R\), а вторая обнуляется по \(m=0\). При остальных весах результат нулевой по градуировке. По Якоби линейная оценка с. 2 применима к \(A'\) и \(T_{y\chi_b}\). Отсюда
+\[
+        27\le\rank T_{y\chi_b}\le\tfrac32\cdot15<27 .
+\]
+
+\sect{Единый выбор для всех направлений}
+При \(d=3\) имеем \(6\le r\le8,\ 9\mid n\). При \(d=1\) имеем \(3\mid n\) по R54, а \(\ell\le c=2\) по характеру на с. 3 R54. Следовательно, \(r\le3+\ell\le5\).
+
+\boxnote{Возможны только \((d,c)=(1,2),(3,2)\). Диапазоны \(r\) не пересекаются. Поэтому одна пара действует одновременно во всех четырёх сечениях и на обеих поперечных суммах. Ни открытость \(d\), ни инвариантность \(J\) при произвольной замене тора не использованы.}
+\src{Шаг 69, с. 12–14. В R56 уточняется ранг при \(d=1\) и проверяется достижимость обеих пар.}
+\end{document}

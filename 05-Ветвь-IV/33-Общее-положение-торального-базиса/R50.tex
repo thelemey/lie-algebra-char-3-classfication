@@ -1,0 +1,148 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R50}
+\newcommand{\running}{Общее положение торального базиса}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\GL}{\operatorname{GL}}
+\begin{document}
+\start
+\hdr{От одного сечения к четырём}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два. В минимальной \(3\)-оболочке \(P\subseteq\operatorname{Der}L\) отождествляем \(x\in L\) с \(\ad_L x\). Степени берутся в \(\End L\). Ограничиваемость \(L\) не предполагается.
+
+Для тора \(T\) размерности два выберем упорядоченный базис \(t_1,t_2\) с \(t_i^3=t_i\). Обозначим \(\G=\F^2,\ H=C_L(T)=L_0\), а через \(L_a\) — пространство веса \(a\in\G\). Под направлением понимаем пару \(a,-a\) при \(a\ne0\). Положим
+\[
+ M_a=C_L(\ker a)=H+L_a+L_{-a},\quad R_a=\rad M_a,\quad
+ Q_a=M_a/R_a,\quad \delta_a=\dim Q_a,\; H_a=[L_a,L_{-a}].
+\]
+Здесь радикал разрешимый. Рассматриваем ветвь IV, то есть \(d_*=\max_{T,a}\delta_a=8\).
+
+\sect{Граница исходных предпосылок}
+Используем локальные результаты шага 10, с. 1–5 и приложение A, для каждого двумерного тора.
+\begin{itemize}
+\item \(H\) действует на \(L\) треугольно.
+\item Возможные факторы \(Q_a\) равны \(0,\mathfrak{sl}_2,\ps\) и пуассоновой алгебре двух усечённых переменных по модулю констант.
+\item При \(Q_a\ne0\) радикал нильпотентен и \(T\)-устойчив. На факторе весовое разложение индуцировано торальным элементом \(h\) простого идеала \(S=[Q_a,Q_a]\), как в матричной модели шага 10.
+\end{itemize}
+Треугольность и локальную классификацию здесь заново не доказываем. Нормируем \(h\) так, чтобы образ \(L_a\) имел вес \(1\).
+
+\boxnote{\term{Задача R50–R56.} Вывести из этих данных одновременный выбор тора, единство поперечных рангов и точный список пар \((d,c)\) шага 69. Результаты шага 11 о сдвигах и кратностях в ветви IV будут получены по ходу доказательства.}
+\newpage
+\hdr{Как распознать размерность фактора}
+Пусть \(q=3^\nu\ge\dim L,\ \nu\ge1\). Для \(w\in H\) и \(x\in L_a,\ a\ne0\),
+\[
+         w^q=\sigma(w)^q\in T,\qquad x^q\in\ker a\subset T .
+\]
+Операторы слева и \(x^q\) полупросты по жордановой форме. Они централизуют \(T\), поскольку уже \(x^3\) имеет вес нуль. Присоединение к \(T\) коммутирующего полупростого элемента и всех его кубов не увеличивает размерность по максимальности тора. Наконец, \(x^q(x)=0\). Корень \(\sigma(w)\) единственен по биективности Фробениуса в \(k\).
+
+На \(L_b\) диагональ действия \(w\) постоянна и равна \(\chi_b(w)=b(\sigma(w))\). Присутствующие веса порождают \(T^*\) по точности действия. Отсюда по треугольности \(\sigma\) линейно и \(\sigma([H,H])=0\). Продолжаем \(\chi_b\) нулём вне \(H\). Пишем \(\HH=\ker(\sigma|_H)\).
+
+\sect{Два измеримых ранга}
+Положим
+\[
+ B_a^b(x,y)=\chi_b([x,y])\quad(x\in L_a,\ y\in L_{-a}),\quad
+ K_a=\ker_{\rm left}B_a^a,\quad E_a=L_a/K_a.
+\]
+Формы \(H\)-инвариантны по Якоби. Пусть \(\rho_a=\rank B_a^a,\ \epsilon_a=\dim\im(H\to\End E_a)\). Тогда
+\[
+ \begin{array}{c|rrrr}
+ \delta_a&0&3&7&8\\ \hline
+ \rho_a&0&1&3&3\\
+ \epsilon_a&0&1&1&2
+ \end{array}
+\]
+В разрешимом сечении \(\chi_a(H_a)=0\). Иначе некоторый \(w\in H_a\) действовал бы обратимо на обоих \(L_{\pm a}\), и они входили бы во все члены производного ряда вместе с \(H_a\). При ненулевом факторе образ \(H_a\) есть \(kh\), а противоположные веса спарены совершенно со значениями в \(kh\). Коэффициент при \(h\) есть \(\chi_a\) по спектру. Значит, \(K_{\pm a}=R_a\cap L_{\pm a}\) и \(E_{\pm a}=S_\pm\). В размерности восемь к скалярному действию \(h\) прибавляется ненулевой нильпотентный оператор. Это даёт таблицу.
+\newpage
+\hdr{Одно семейство, представляющее все торы}
+В векторном пространстве \(P\) возьмём открытое множество
+\[
+       \Omega=\{D:\dim\langle D^q,D^{3q}\rangle=2\}.
+\]
+Оба оператора диагонализируемы и коммутируют. Их оболочка относительно кубов есть тор, значит, уже \(T_D=kD^q+kD^{3q}\) — тор ранга два. В каждом двумерном торе есть торальный базис. В общей диагонализации можно взять две независимые диагональные координаты и их двойственный базис, фиксируемый кубом. Тогда \(D=t_1+\lambda t_2\) при \(\lambda\notin\F\) даёт \(T_D=T\). Итак, \(\Omega\) непусто и неприводимо.
+
+\sect{Присоединение базиса}
+Рассмотрим пространство \(\mathcal X\) троек \((D,t_1,t_2)\), где \(D\in\Omega\) и пара есть торальный базис \(T_D\). На карте ненулевого минора базиса \(D^q,D^{3q}\) куб имеет вид \(v\mapsto C v^{[3]}\) с регулярной обратимой матрицей \(C\). Скобки \([3]\) означают покоординатный куб. Для матрицы столбцов \(Z\) базиса получаем
+\[
+              Z^{[3]}=C^{-1}Z,\qquad \delta=\det Z\ne0 .
+\]
+Каждый куб координаты выражается линейно через координаты. Поэтому мономы с показателями не выше двух порождают конечный модуль над кольцом карты. Равенство \((\det C)\delta^3=\delta\) показывает, что условие \(\delta\ne0\) задаётся также замкнутым уравнением \((\det C)\delta^2=1\). Проекция конечна.
+
+Матрица производных четырёх уравнений по четырём элементам \(Z\) состоит из двух блоков \(-C^{-1}\). По критерию Якоби пространство гладко, так как база открыта в линейном пространстве, а условие независимости открыто. В частности, различные неприводимые компоненты не пересекаются. Конечная проекция замкнута, и образы компонент покрывают неприводимую \(\Omega\). Выберем компоненту \(\Y\), отображающуюся на всю \(\Omega\).
+
+\boxnote{В \(\Y\) каждый тор представлен хотя бы одним упорядоченным базисом. При фиксированном базисе параметр \(D\) пробегает \(\Omega\cap C_P(T)\). Действительно, коммутирование с \(T\) даёт \(T_D=T\) по максимальности. Этот слой неприводим и лежит в одной компоненте.}
+\newpage
+\hdr{Открытые условия и смена меток}
+Проекторы в фиксированном пространстве \(L\) имеют вид
+\[
+              \Pi_b=\prod_{i=1}^2\bigl(1-(t_i-b_i I)^2\bigr).
+\]
+Их ранги постоянны на \(\Y\), поскольку ранги \(\Pi_b\) и \(I-\Pi_b\) не уменьшаются в окрестности точки и имеют постоянную сумму. В частности, \(\dim H\) постоянно.
+
+\sect{Как выбрать одну точку}
+В фиксированном базисе \(v_i\) пространства \(L\) подставим \(x_i=\Pi_av_i,\ y_i=\Pi_{-a}v_i,\ w_i=\Pi_0v_i\). У матриц
+\[
+         (B_a^a(x_i,y_j))_{i,j},\qquad
+         (B_a^a([w_l,x_i],y_j))_{l,(i,j)}
+\]
+ранги \(\rho_a,\epsilon_a\) соответственно по совершенству спаривания на факторах. В торальном базисе \(\chi_b(w)^q=b(w^q)\). Поэтому после возведения записей в степень \(q\) они регулярны на картах миноров. Минор возводится в ту же степень. По таблице с. 2 условие \(\delta_a\ge j\) открыто.
+
+Направление активно, если \(x^q\ne0\) для некоторого \(x\in L_a\) или \(L_{-a}\). Это открытое условие по подстановке \(x=\Pi_{\pm a}v\) и объединению по \(v\). Берём пересечение непустых открытых множеств покоординатных максимумов \(\delta_a\) и активности. Оно непусто по неприводимости. На нём хотя бы одна \(\delta_a=8\) по охвату всех торов. Неактивное здесь направление неактивно во всей \(\Y\).
+
+\sect{Лемма о пути базисов}
+Любое неприводимое алгебраическое семейство базисов через выбранный базис остаётся в той же компоненте при добавлении \(D=t_1+\lambda t_2\) с фиксированным \(\lambda\notin\F\), по с. 3. Если семейство заканчивается переменой базиса того же тора матрицей \(g\in\GL_2(\F)\), то \(\Y g=\Y\), поскольку компоненты пересеклись. Значит, \(g\) сохраняет все покоординатные максимумы с соответствующей перестановкой меток. Вспомогательный переход к координатам, приспособленным к пути, в конце отменяем постоянной обратной заменой.
+
+\src{Архивная основа — шаг 11, с. 2–5. Выделение компонент через матрицу производных позволяет применять лемму также к последующим открытым условиям.}
+\end{document}

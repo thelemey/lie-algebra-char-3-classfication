@@ -1,0 +1,152 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R54}
+\newcommand{\running}{Простой подфактор радикала и стабилизатор}
+\begin{document}
+\start
+\hdr{Что измеряют \(d\) и \(c\)}
+Фиксируем произвольные независимые \(a,b\) на торе R52–R53. Напомним обозначения
+\[
+ M=M_a,\quad R=\rad M,\quad S=[M/R,M/R]\simeq\ps,\quad
+ M'=\pi^{-1}S,\qquad U=\bigoplus_{i\in\F}L_{b+ia}.
+\]
+Здесь \(M'\) означает именно прообраз \(S\). Имеем \(\dim U=3n,\ s=3+\ell,\ \ell>0\). Модуль с противоположными весами \(V\) получается заменой \(b\mapsto-b\).
+
+\sect{Единственный тип простого подфактора}
+Пусть \(W\) — простой \(R\)-подфактор \(U\) и \(d=\dim W\). Для каждого однородного \(y\in R\) оператор \(y^q\) скалярен на всём \(U\). При весе нуль используем \(\chi_a(H\cap R)=0\), при ненулевом весе используем \(y^q\in\ker a\). Поэтому для двух простых подфакторов \(W_1,W_2\) оператор \(f\mapsto y f-f y\) на \(\Hom_k(W_1,W_2)\) имеет нулевую \(q\)-ю степень.
+
+Градуировка на самих \(W_i\) не требуется. В доказательстве леммы Энгеля R51, с. 3, для выбора однородного элемента нормализатора нужен только градуированный модуль \(\mathfrak g/B\). На произвольном модуле последнее ядро берём без требования однородности, проводя ту же индукцию. Здесь \(R\) нильпотентен, так что присоединённое условие выполнено. Получаем ненулевое сплетение, значит, все простые подфакторы изоморфны.
+
+\sect{Стабилизатор}
+Пусть \(\A\) — ассоциативная алгебра с единицей, порождённая \(R\) в \(\End U\). Тогда
+\[
+ J=\Jac\A=\operatorname{Ann}_{\A} W,\qquad
+ \A/J\simeq\End W=\operatorname{Mat}_d(k).
+\]
+В самом деле, аннулятор понижает композиционный ряд и нильпотентен, а образ полон по теореме Бёрнсайда над алгебраически замкнутым полем. Алгебра \(M'\) нормализует \(\A\). Определим
+\[
+ \widetilde\p=\{x\in M':[x,J]\subseteq J\},\qquad
+ \p=\widetilde\p/R\subseteq S,\qquad c=\codim_S\p .
+\]
+Это подалгебра по Якоби, содержащая до факторизации \(R\) по двусторонности \(J\). Инвариантность \(J\) под всеми дифференцированиями не предполагается.
+\newpage
+\hdr{Верхняя оценка ранга}
+Пусть \(\N\) — образ \(R\) в \(\End W\), \(q_d=\lfloor\log_3 d\rfloor\). Его центр состоит из скаляров по Шуру. Если \(d>1\), алгебра \(\N\) неабелева. По последнему ненулевому члену нижнего центрального ряда существуют \(Y\) во втором центре и \(X\in\N\) с \([X,Y]=I\) после нормировки. По следу \(3\mid d\). Более того, в жордановом базисе \(Y\) на каждом диагональном блоке получаем коммутатор с соответствующим блоком \(X\), равный единичной матрице. Поэтому длина каждой клетки кратна трём.
+
+\sect{Выбор вектора}
+Существует \(v\ne0\) с
+\[
+                 \dim(kv+\N v)\le1+q_d .
+\]
+При \(d=1\) это очевидно. Иначе централизатор \(Y\) в \(\N\) имеет коразмерность один по \([\N,Y]=kI\). Он сохраняет собственное пространство \(Y\) размерности не более \(d/3\) по оценке клеток. Берём в нём простой подмодуль централизатора и применяем индукцию к его нильпотентному образу. Добавление направления \(Xv\) увеличивает оценку не более чем на один.
+
+Выберем \(\eta\in W^*\) так, что \(\eta(v)=1\) и \(\eta(wv)=\chi_b(w)\) для \(w\in H\cap R\). Условия согласованы, так как при \(wv=tv\) обязательно \(t=\chi_b(w)\) по спектру на \(U\). Для \(x\in K_a,\ y\in K_{-a}\) положим \(\bar x=xv-\eta(xv)v\) и аналогично \(\bar y\). Тогда
+\[
+ B_a^b(x,y)=\eta([x,y]v)=\eta(x\bar y)-\eta(y\bar x).
+\]
+Векторы с чертой принадлежат пространству \((kv+\N v)\cap\ker\eta\) размерности не более \(q_d\). Добавляя по три строки и столбца к ограниченной форме, получаем
+\[
+           m\le 2q_d,\qquad r\le6+2q_d,\qquad r\le s .
+\]
+Последнее неравенство следует из \(D_a\subseteq\ker_{\rm left}B_a^b\). При \(d=1\) имеем \(m=0\). В разбиении строк и столбцов по \(K_a,K_{-a}\) блок на их произведении нулевой, а два соседних блока ранга \(\ell\). Их невырожденные миноры дают после перестановки блочно-треугольный минор порядка \(2\ell\). Итак,
+\[
+                 2\ell\le r\le 3+\ell,\qquad 1\le\ell\le3\quad(d=1).
+\]
+\newpage
+\hdr{Стабилизатор имеет коразмерность хотя бы два}
+При \(d=1\) действие \(R\) есть характер \(\lambda\), равный \(\chi_b\) на \(H\cap R\). Идеал \(J\) порождён элементами \(y-\lambda(y)I\) при \(y\in R\), так как фактор по ним одномерен. Поэтому
+\[
+ x\in\widetilde\p \ \Longleftrightarrow\ \lambda([x,R])=0
+ \qquad(x\in M').
+\]
+На \(L_{-a}\times K_a\) это спаривание с точностью до знака имеет ранг \(\ell\). Следовательно, \(c\ge\ell>0\) по R53.
+
+\sect{Если бы при \(d>1\) было \(c=0\)}
+Тогда \(M'\) действует дифференцированиями на \(\A/J\), сохраняет образ \(\N\) и ядро \(R\to\N\). Подъём \(h\) из \(H_a\) имеет в присоединённом действии на \(R\) обобщённые собственные пространства \(H\cap R,K_a,K_{-a}\) со значениями \(0,1,-1\). Следовательно, градуировка спускается на \(\N\).
+
+Центр \(Z=kI\) и второй центр \(Z_2=\{y\in\N:[y,\N]\subseteq Z\}\) устойчивы под дифференцированиями. Центр имеет вес нуль, так как дифференцирования \(\A/J\) убивают \(I\). Фактор \(Z_2/Z\) ненулевой по с. 2, а \(R\) действует на нём нулём. Получили ненулевой \(S\)-модуль.
+
+В нём нет нулевого веса. Действительно, представитель такого веса в \((Z_2)_0\) коммутирует с \(\N_{\pm1}\) по весам. С \(\N_0\) его коммутатор скалярен и одновременно нильпотентен по подъёму в \([H\cap R,H\cap R]\). Значит, представитель централен. При наличии только весов \(\pm1\) произведение любых двух действий из \(S_+\) равно нулю, поскольку второе повышение неизбежно встречает нулевое пространство веса нуль. То же верно для \(S_-\). Из \([S_\pm,S_\pm]=S_\mp\) следует тривиальность действия всего \(S\), вопреки спектру \(h\).
+
+\sect{Исключение коразмерности один}
+Подалгебра размерности шесть в \(S\) пересекает каждое \(S_\pm\) по меньшей мере по плоскости. Эти плоскости не могут быть ортогональны, поэтому подалгебра содержит \(h\). Расщепляя по \(h\), получаем полное \(S_+\) или \(S_-\), а через внешний квадрат и второе. Противоречие. Итак, \(c\ge2\).
+\newpage
+\hdr{Матричная лемма и делимость}
+Выберем \(x_1,\dots,x_c\) по базису дополнения к \(\widetilde\p\) в \(M'\). Отображение
+\[
+      J\longrightarrow(\A/J)^c,\qquad
+      y\longmapsto([x_i,y]\bmod J)_{i=1}^c
+\]
+сюръективно. Его образ — бимодуль над \(\A/J\) по правилу Лейбница, поскольку лишние слагаемые содержат множитель из \(J\). Регулярный бимодуль матричной алгебры прост, а его эндоморфизмы скалярны. Для собственного образа существовала бы ненулевая скалярная комбинация координат, исчезающая на образе. Действительно, в прямой сумме простых бимодулей у собственного подмодуля есть ненулевое дополнение, из которого можно проектировать на простое слагаемое. Получили бы ненулевую комбинацию \(x_i\) в \(\widetilde\p\).
+
+Берём \(y_j\in J\) с координатами \(\delta_{ij}I\). На любом \(M'\)-подфакторе \(C\) модуля \(U\) введём фильтрацию \(J^t C\) при \(t\ge0\), продолжая её значением \(C\) при \(t<0\). Она конечна по нильпотентности \(J\). Операторы \(x_i,y_j\) индуцируют на \(\gr C\) операторы \(P_i,Q_j\) степеней \(-1,+1\). Действительно, \([M',J^t]\subseteq J^{t-1}\) при \(t\ge1\). Ведущие части удовлетворяют
+\[
+ [P_i,Q_j]=\delta_{ij}I,\qquad [P_i,P_j]=0,\qquad [P_i,\A/J]=0 .
+\]
+Во втором равенстве \([x_i,x_j]\in M'\) понижает степень максимум на один, в третьем \([x_i,\A]\subseteq\A\) сохраняет фильтрацию. Коммутирование разных \(Q_j\) не нужно.
+
+\sect{Подсчёт кратностей}
+Длины клеток \(P_1\) кратны трём по следу в равенстве \([P_1,Q_1]=I\). Для каждой длины \(l\) пространство
+\[
+       \ker P_1^l\big/\big(\ker P_1^{l-1}+P_1\ker P_1^{l+1}\big)
+\]
+имеет размерность, равную числу клеток этой длины, что видно на отдельной клетке. Оно устойчиво под остальными парами и \(\A/J\), поскольку они коммутируют с \(P_1\). Индукция по числу пар даёт кратность \(d\,3^{c-1}\) для каждого такого числа, начиная с делимости размерности модуля над \(\operatorname{Mat}_d(k)\) на \(d\). Суммируя с весами \(l\), получаем
+\[
+                d\,3^c\mid\dim C,\qquad d\,3^c\mid3n .
+\]
+\src{Шаг 69, с. 9–12. В R55 эти же операторы используются на двойственном модуле для оценки ранга скобки.}
+\end{document}

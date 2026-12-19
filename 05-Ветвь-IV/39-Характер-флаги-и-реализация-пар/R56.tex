@@ -1,0 +1,133 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R56}
+\newcommand{\running}{Характер радикала и достижимость пар}
+\begin{document}
+\start
+\hdr{При \(d=1\) активны оба ядра}
+Пусть \(d=1\). Результат R55 даёт \(c=2,\ m=0,\ 1\le\ell\le2\). Для каждого сечения и поперечной суммы \(U\) имеется единственный характер простых подфакторов \(\lambda:R\to k\). На \(H\cap R\) он совпадает с \(\chi_b\), а на \(K_{\pm a}\)
+\[
+                 \lambda(x)^q I=x^q|_U.
+\]
+Поэтому его ненулевые значения на этих весах равносильны активности.
+
+\sect{Сдвиг с фиксированным поперечным модулем}
+Дополнительно максимизируем по R52 наличие активных векторов в каждом \(K_e\). Предположим \(\lambda(K_a)=0\). Возьмём торальный базис \(u,z\), двойственный к \(a,b\), и выберем \(k_0\in K_a,\ x\in L_{-a}\) с \(\chi_b([x,k_0])\ne0\) по \(\ell>0\). После масштабирования \(x^q=\beta z\) при \(\beta=0\) или \(1\). Для \(t=-u\) положим
+\[
+ t_s=t-\sum_{j=0}^{\nu-1} w^{3^j}x^{3^j}+\beta s^q z,\qquad
+ w=\begin{cases}s,&\beta=0,\\s^3-s,&\beta=1.\end{cases}
+\]
+По R51 путь \((-t_s,z)\) остаётся в компоненте R50. Пространства \(M,U\) определяются через \(z\), а \(R\) — через \(M\), так что \(\lambda\) не меняется. На \(M\) оператор \(t_s\) сохраняет \(R\) по исходной градуировке и идеальности радикала. Поэтому
+\[
+ k_s=(I-(t_s+I)^2)k_0\in R\cap L_a(s),\qquad
+ k_s'|_{s=0}=w'(0)[x,k_0].
+\]
+Здесь \(tk_0=-k_0,\ t[x,k_0]=0\). Следовательно, \(\lambda(k_s)\) имеет ненулевую производную в нуле. На непустом открытом множестве параметров вектор активен, а все прежние открытые условия сохраняются в окрестности нуля. Противоречие максимальности. Смена знака даёт \(\lambda(K_{-a})\ne0\) тем же способом.
+
+В частности, \(h\notin\p\). Иначе подъём \(\widetilde h\in H_a\) удовлетворял бы \(\lambda([\widetilde h,K_a])=0\) по R54, хотя \(\ad\widetilde h\) обратим на \(K_a\).
+\newpage
+\hdr{Две проекции аннулятора}
+Покажем, что у пятимерной \(\p\subset S\) пересечения с \(S_\pm\) одномерны. Обе размерности не меньше единицы. Пересечения ортогональны по \(h\notin\p\), поэтому сумма размерностей не больше трёх.
+
+Если \(A=\p\cap S_-\) есть плоскость, то \(\p\cap S_+=[A,A]\) есть прямая. Для \(\gamma h+u+v\in\p,\ u\in S_+,\ v\in S_-\) рассмотрим скобку с \(A\). Если \(v\notin A\), то плоскость \([v,A]\subset S_+\) не пересекает \([A,A]\) ненулевым образом по изоморфизму внешнего квадрата. Но её образ по модулю \(\p\) лежит в образе \(kh\), поскольку \([u,A]\subseteq kh\). Невозможно. Тогда \(\p\subseteq kh+S_++A\). Проекция на \(S_+\) имеет ядро \(A\) и сюръективна. Для \(0\ne v_0\in A\) выберем \(u\) с \([u,v_0]\ne0\). Вычитая компоненту в \(A\), получаем \(\gamma h+u\in\p\), и скобка с \(v_0\) даёт \(h\in\p\). Противоречие. Второй знак симметричен.
+
+\sect{Отображение из радикала}
+Относительно формы \((x,y)=\tr(xy)\) в \(S\) положим \(J_\p=\p^\perp\). Проекции \(\p\) на каждое \(S_\pm\) полны, так как их ядра имеют размерность не более двух. Поэтому \(J_\p\cap S_\pm=0\). Если \(j\in J_\p\cap(kh+S_-)\), для \(0\ne x\in\p\cap S_+\) имеем \([x,j]\in J_\p\) по инвариантности и \([x,j_-]=0\) по ортогональности. Значит, \([x,j]\in J_\p\cap S_+=0\), что обнуляет и компоненту \(kh\). Симметрично для второго знака. Обе проекции \(J_\p\to S_\pm\) инъективны.
+
+Определим \((\varphi(y),t)=\lambda([\widetilde t,y])\) для \(y\in R,\ t\in S\). Выбор подъёма не важен по \(\lambda([R,R])=0\). Образ равен \(J_\p\) по определению стабилизатора как левого ядра. При \(x\in\p\) имеем
+\[
+       \varphi([\widetilde x,y])=[x,\varphi(y)]
+\]
+по Якоби, инвариантности следа и \(\lambda([\widetilde x,R])=0\). Проекция \(\varphi(K_a)\) на \(S_+\) имеет ранг \(\ell\) по спариванию с \(S_-\). По инъективности \(\ker(\varphi|_{K_a})=D_a\). Отсюда \(\lambda(D_a)=0\) по \([\widetilde h,D_a]=D_a\), и аналогично для другого знака.
+\newpage
+\hdr{Почему \(\ell=1\) невозможно}
+На \((R/[R,R])^*\) действует \(S=M'/R\). Разложим \(\lambda=\lambda_0+\lambda_++\lambda_-\) по носителям \(H\cap R,K_{-a},K_a\) соответственно. Это допустимо, поскольку \([R,R]\) градуировано. Имеем \(h\lambda_0=0\) по \(\sigma([H,H])=0\).
+
+Предположим \(\ell=1\). Тогда \(S_\pm\lambda_0=k\lambda_\pm\). В самом деле, эти образы имеют ранг один по \(B_a^b\) и обращаются в нуль на \(D_{\mp a}\), как и ненулевые \(\lambda_\pm\). Ядра отображений \(S_\pm\to S_\pm\lambda_0\) равны \(W_{\pm a}\) по \(H\)-инвариантности спариваний и единственности устойчивой плоскости одной клетки.
+
+Запишем \(\lambda=\lambda_0+u\lambda_0+v\lambda_0\), где \(u\in S_+\setminus W_a,\ v\in S_-\setminus W_{-a}\). При \(x\in W_a\)
+\[
+        x\lambda=[x,u]\lambda_0,
+\]
+поскольку \(x\lambda_0=0,\ [x,v]\in kh\). Плоскость \([W_a,u]\) содержит вектор вне \(W_{-a}\). Действительно, для \(0\ne x'\in P_a\) и \(x\in W_a\setminus P_a\) спаривание \(([x,u],x')\) ненулевое по форме объёма R52. Значит, \(W_a\lambda=k\lambda_-\) и аналогично \(W_{-a}\lambda=k\lambda_+\).
+
+Теперь \(S\lambda=k\lambda_++k\lambda_-\) по \(c=2\). Для однородного \(x\in S\) три слагаемых \(x\lambda_i\) имеют разные носители, поэтому лежат в этой плоскости по отдельности. Получили нетривиальный трёхмерный модуль с базисом \(\lambda_0,\lambda_+,\lambda_-\). По простоте и совершенности \(S\) он дал бы вложение \(S\to\slthree\). Образ не пересекает центр ненулевым образом и по размерности дал бы прямую сумму с центром. Это противоречит совершенности \(\slthree\), видной по скобкам матричных единиц.
+
+\boxnote{Итак, \(\ell=2,\ s=5,\ m=0,\ 4\le r\le5\). Кроме того, \(3\mid n,\ n\ge5\), поэтому \(n\ge6\). Проекции \(\varphi(K_{\pm a})\to S_\pm\) имеют ранг два. В частности, \(\varphi(K_{\pm a})=J_\p\).}
+\newpage
+\hdr{Обе пары достигаются}
+Соберём результат для простой алгебры абсолютного торального ранга два с \(d_*=8\) при локальных предпосылках R50. Для одного тора общего положения во всех сечениях и обеих поперечных суммах одновременно верна одна из двух строк
+\[
+ \begin{array}{c|c|c|c|c}
+       d & c & r & m & \text{делимость}\\ \hline
+       1&2&4\le r\le5&0&3\mid n\\
+       3&2&6\le r\le8&0\le m\le2&9\mid n
+ \end{array}
+\]
+Это границы при переходе к шагу 69. Таблица не утверждает достижимость каждого целого ранга внутри интервалов.
+
+\sect{Первая строка}
+У конкретной алгебры \(G_{52}=S(3;\mathbf 1)^{(1)}\) простота доказана из таблицы полей в R32, с. 2–3. Из R35 берём независимые вычисления абсолютного торального ранга два, восьмимерного фактора и кратностей стандартного тора \(\dim H=4,\ n=6\). По R51 кратности сохраняются на общем торе. Вторая строка невозможна, поскольку \(9\nmid6\). Тем самым \((1,2)\) реализована.
+
+\sect{Вторая строка}
+Для таблицы размерности \(77\) используем прямые проверки R25–R26. Алгебра проста и имеет абсолютный торальный ранг два. На указанном там торе \(\dim H=5,\ n=9,\ \dim Q_a=8,\ r=6\). Верхняя граница шага 10 даёт \(d_*=8\). Ранг хотя бы шесть задаётся открытым условием на отмеченных торах посредством миноров \(B_a^b\) уже в R50. Поэтому он достигается и на общем открытом множестве для некоторой метки, а по R52 для всех. Первая строка исключена. Получили реализацию \((3,2)\).
+
+Обе проверки используют существование конкретных алгебр, без предположения о полноте классификации деформаций или единственности примера. В частности, в R26 достаточно проверки \(r=6\) в таблице сечений.
+
+\boxnote{Для \(d=3\) получены исходные условия R18–R24. Для \(d=1\) в R57–R59 установим связь с условиями на символы, принятыми в R32, R37 и R44.}
+\src{Шаг 69, с. 15–17. Для проверки примеров см. также программу R26 и описание сечений в R35.}
+\end{document}

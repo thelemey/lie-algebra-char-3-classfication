@@ -1,0 +1,152 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R58}
+\newcommand{\running}{Нулевая степень и тройная свёртка}
+\newcommand{\g}{\mathfrak g}
+\begin{document}
+\start
+\hdr{Фильтрация и восемь прямых}
+При \(d=1\) используем подалгебру \(\FF\) из R57. Положим \(L_{(-1)}=L,\ L_{(0)}=\FF\) и далее
+\[
+ L_{(j+1)}=\{z\in L_{(j)}:[z,L]\subseteq L_{(j)}\},\qquad
+ \g_j=L_{(j)}/L_{(j+1)} .
+\]
+При индексах ниже \(-1\) полагаем \(L_{(j)}=L\). Члены \(T\)-устойчивы. Свойство \([L_{(i)},L_{(j)}]\subseteq L_{(i+j)}\) при \(i,j\ge0\) доказывается индукцией по сумме. Начало даёт замкнутость \(\FF\), затем включение с индексом на единицу меньше и раскрытие скобки с \(L\) по Якоби дают требуемый шаг. Установившийся член нулевой, так как он собственный идеал. По определению \(\g=\gr L\) транзитивна, то есть элементы неотрицательной степени определяются своими скобками с
+\[
+        A=\g_{-1}=\bigoplus_{b\ne0}ke_b,\qquad e_0=0 .
+\]
+Здесь \(e_b\) — выбранный базис \(L_b/F_b\). В частности, \(\g_0\subseteq\End A\). Нулевой вес в ней состоит из всех диагоналей, линейных по \(b\), по \(\sigma(H)=T\). Имеем \(\HH\subseteq L_{(1)}\).
+
+\sect{Два оператора каждого ненулевого веса}
+Образ \(K_a\) в \(\g_0\) есть прямая \(kZ_a\). На своей паре он нулевой по идеальности \(R_a\). На любом поперечном весе ядро равно множеству неактивных векторов \(K_a\) по (5) R57. Это одно и то же подпространство коразмерности один по R56. Имеем \([Z_a,Z_{-a}]=0\), поскольку \([K_a,K_{-a}]\subseteq\HH\) по \(m=0\).
+
+Прообраз \(P_a\) в \(F_a\) даёт ту же прямую, поскольку \([\HH,F_a]\) действует нулём на \(A\) и отображается на \(P_a\) в \(E_a\). Средний класс действует ненулевым образом с \(e_a\) на \(e_{-a}\) по внешнему квадрату R52. Итак, в каждом ненулевом весе размерность два и \(\dim\g_0=18\).
+\newpage
+\hdr{Нормировка трёхциклов}
+Зафиксируем базис \(a,b\) группы весов. Для \(l=\pm1,\ i\in\F\) введём
+\[
+ u_l=e_{la},\qquad v_i=e_{b+ia},\qquad w_i=e_{-b+ia}.
+\]
+Выберем \(T_l\in kZ_{la}\) и масштабы этих векторов так, чтобы
+\[
+ T_lu_{\pm1}=0,\qquad T_lv_i=v_{i+l},\qquad T_lw_i=-w_{i+l}.
+\]
+В самом деле, куб \(T_1\) на каждом трёхцикле скалярен. Скаляры ненулевые и противоположны по \(q\)-й степени активного подъёма. После нормировки их к \(1,-1\) достаточно последовательно выбрать векторы в циклах. Коммутирование заставляет \(T_{-1}\) действовать постоянными коэффициентами вдоль каждого из этих циклов. После той же нормировки кубов они равны \(1,-1\).
+
+\sect{Три блока}
+Оператор \(X\) веса \(e=b+ia\) зададим коэффициентами
+\[
+ u_l\mapsto A_l v_{i+l},\qquad v_j\mapsto B_j w_{i+j},
+ \qquad w_{l-i}\mapsto C_l u_l,\qquad w_{-i}\mapsto0 .
+\]
+Для \(-b+ia\) меняем \(v,w\) местами. Утверждаем, что \(A,C\) определяют оператор. Если \(A=C=0\), диагональ \([X,Z_{-e}]\) убивает \(u_l,w_{-i}\), следовательно, нулевая по линейности по весам. На \(v_j,\ j\ne i\), получаем \(B_j=0\) по обратимости перехода \(Z_{-e}\) из \(kw_{i+j}\). В \([T_1,X]\) снова остаётся только средний блок с коэффициентами \(-B_j-B_{j+1}\). Они должны иметь носитель в \(i+1\), а возможны только \(i,i-1\). Значит, \(B_i=0\).
+
+Оператор \(\ad T_l\) заменяет \(i\) на \(i+l\), сохраняет \(A,C\) и меняет \(B_j\) на \(-B_j-B_{j+l}\). Поэтому \(\ad T_{-1}\ad T_1\) тождествен по уже доказанной инъективности. На блоке \(B\) это даёт
+\[
+      2B_j+B_{j+1}+B_{j-1}=B_j,\quad
+      \sum_{j\in\F}B_j=0,\quad B_j=L+M(j-i).
+\]
+В этих координатах перенос сохраняет все параметры \(A,C,L,M\). Для второй тройки используем \(-\ad T_l\).
+\newpage
+\hdr{Два возможных действия}
+Для \(Z_e\) имеем \(L=0\), так как он убивает \(e_e\), и \(M\ne0\) по активности. Средний класс имеет \(L\ne0\), поэтому ядро \(L\) в этом весе одномерно. Нормируем \(M=1\). Перенос сохраняет нормировку и саму прямую. Для второй тройки параметры обозначим со штрихом.
+
+\sect{Первая образующая}
+Для нормированных \(Z_b,Z_{-b}\) получаем
+\[
+            A_l C_l=\mathrm{const}\ne0,\qquad
+            A_l C'_l=C_l A'_l=1 .
+\]
+Первое равенство следует из куба \(Z_b\) на \(u_l\), равного \(l A_l C_l\), поскольку \(q\)-я степень пропорциональна \(l\) с общим коэффициентом. Два других следуют из коммутирования на \(v_l,w_l\). Замена \(u_l,v_i,w_i\) на \(p_lu_l,q_0v_i,r_0w_i\) с повторной нормировкой \(M=1\) умножает \(A_l C_l\) на \((r_0/q_0)^3\). Приведём произведение к единице, а выбором \(p_l\) добьёмся \(A_l=C_l=l\). Тогда \(A'_l=C'_l=l\).
+
+\sect{Вторая образующая}
+Выберем \(X_b,X_{-b}\) с \(B_j=B'_j=1\), используя \(L\ne0\) и вычитая кратные \(Z_b,Z_{-b}\). Далее \(A_l,C_l,A'_l,C'_l\) относятся к этим \(X\). На \(u_l,v_l,w_l\) коммутатор \([X_b,Z_{-b}]\) имеет диагональ
+\[
+         l(C_l-A_l),\qquad l(A_l-1),\qquad l(1-C_l).
+\]
+Она линейна по весу и исчезает на \(v_0,w_0\). Три значения поэтому равны и пропорциональны \(l\) с одним коэффициентом для обоих знаков. Получаем \(A_l=A,\ C_l=C\) и \(A+C=2\). Так же \(A'+C'=2\).
+
+Далее \([X_b,X_{-b}]\) на \(v_0,w_0\) имеет диагональ \(-1,1\), а на \(v_l,w_l\) даёт \(C'A-1,1-A'C\). Сравнение при \(l=1,-1\) обнуляет коэффициент при \(l\), откуда \(C'A=A'C=0\). Остаются ровно две возможности
+\[
+        (A,C)=(A',C')=(0,2)\quad\text{или}\quad(2,0).
+\]
+Перенос с с. 2 распространяет их на остальные четыре веса вне \(\F a\).
+\newpage
+\hdr{Формулы (6) и (7) шага 69}
+Для \(s\in\G,\ \xi\in(k^2)^*\) положим
+\[
+           D_{s,\xi}e_t=\xi(t+\alpha s)e_{s+t}
+           \quad(t\ne0),\qquad e_0=0 . \tag{6}
+\]
+Для первого варианта с с. 3 берём \(\alpha=0\), для второго \(\alpha=1\). В весе \(b\) это именно два полученных оператора при \((\xi(a),\xi(b))=(1,0)\) и \((0,(1+\alpha)^{-1})\). Во второй тройке заменяем \(b\) на \(-b\). При переносе из \(b\) в \(b+ia\) заменяем форму на форму с теми же значениями на \(a,b+ia\), что прежде на \(a,b\). Это даёт \(B_j=L+M(j-i)\) и сохраняет \(A_l,C_l\).
+
+На полной сетке всех девяти весов с формальным базисным вектором при нуле прямое умножение даёт
+\[
+ [D_{s,\xi},D_{t,\eta}]=D_{s+t,\ \xi(t)\eta-\eta(s)\xi}.
+\]
+При \(\alpha=0\) берём фактор по инвариантной нулевой прямой, при \(\alpha=1\) берём подпространство ненулевых весов. Формула сохраняется. При \(s=b,\ t=\pm a-b,\ \xi(a)=0,\ \xi(b)=1\) формы \(-\eta-\eta(b)\xi\) пробегают всё двойственное пространство, поскольку их координаты равны \(-\eta(a),-2\eta(b)\). Поэтому обе компоненты на оси \(a\) также получены. С учётом размерностей (6) описывает всю \(\g_0\).
+
+\sect{Ограничение в степени два}
+Для \(w\in H\cap L_{(2)}\) имеем \(\sigma(w)=0\), а \([w,L_a]\subseteq L_{(1)}\). Поэтому \(\theta_a(w)=0\). Иначе действие на верхний класс даёт ненулевой средний класс, который действует на \(e_a\) ненулевым образом. Следовательно, \([w,L_a]\subseteq K_a\). Вторая скобка с \(L_a\) лежит в \(K_{-a}\), а третья с \(L_{-a}\) в \(K_a\subseteq\FF\) по идеальности радикала.
+
+\boxnote{Для любого \(u\in\g_2\) веса нуль существует такой подъём \(w\) по \(T\)-устойчивости. Получаем
+\[
+                    [[[u,e_a],e_a],e_{-a}]=0\quad(a\ne0). \tag{7}
+\]
+Кроме того, \((\g_1)_0\ne0\), поскольку \(\HH\subseteq L_{(1)}\) и на \(\HH\) найдётся элемент с \(\theta_a(w)\ne0\) по R57.}
+\src{Шаг 69, с. 7, 21–24. Условия (6), (7) получены без предписания размерности \(L\).}
+\end{document}

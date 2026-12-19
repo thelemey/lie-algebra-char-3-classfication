@@ -1,0 +1,152 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R52}
+\newcommand{\running}{Регулярный флаг и две орбиты пар}
+\newcommand{\Y}{\mathcal Y}
+\begin{document}
+\start
+\hdr{Одна клетка во всех четырёх сечениях}
+По R50–R51 на неприводимой компоненте \(\Y\) отмеченных торов для каждой метки \(a\ne0\) открыто и непусто условие \(\delta_a=8\). Пишем \(M=M_a,\ R=R_a,\ \pi:M\to Q=M/R\). В этом случае
+\[
+ Q=S\rtimes kN,\qquad S=[Q,Q]\simeq\ps,\qquad
+ S=kh+S_++S_-,\qquad S_\pm=\pi L_{\pm a}.
+\]
+Используем локальную модель шага 10. Элемент \(h\) действует на \(S_\pm\) как \(\pm I\), \(\pi H_a=kh\), а \(N\) выбирается в \(\pi H\) с нильпотентным действием и \([h,N]=0\). Уточним, почему можно получить у этого действия ранг два сразу для всех направлений.
+
+\sect{Регулярный пример с сохранением сечения}
+Возьмём любой восьмимерный фактор. В пуассоновой модели
+\[
+ Q=\big(k[x,y]/(x^3,y^3)\big)/k1,\quad
+ \{f,g\}=f_xg_y-f_yg_x,\quad X=1+x,\quad h=Xy,\quad N=X^2y^2
+\]
+последний фактор берётся как алгебра Ли. Имеем \(X^3=1\) и \(\{h,X^iy^j\}=(j-i)X^iy^j\). Элемент \(h\) принадлежит \(S\) по \(\{X,Xy^2\}=2h\), а \(N\) вне \(S\), поскольку скобки не имеют члена \(x^2y^2\) по формуле дивергенции. На весе \(+1\)
+\[
+ X^2\ \longmapsto\ -4y\ \longmapsto\ -8Xy^2\ \longmapsto\ 0 .
+\]
+Это одна клетка размера три. На противоположном весе получается сопряжённая с обратным знаком по спариванию скобкой в \(kh\).
+
+Для подъёма \(w\in M\) элемента \(h\) оператор \(w^q\) полупрост, коммутирует с торальным \(z\), порождающим \(\ker a\), и действует на \(Q\) как \(\ad h\). Поэтому вместе с \(z\) он порождает двумерный тор. Можно взять торальный базис, содержащий \(z\), и выбрать знак второго элемента по действию на \(Q\). Действительно, \(w^{3q}-w^q\) лежит в \(kz\) по действию на \(Q\), и замена \(w^q\) на \(w^q+\lambda z\) устраняет эту разность по уравнению для \(\lambda^3-\lambda\). Сечение \(C_L(z)=M\) и его радикал сохранены.
+\newpage
+\hdr{Почему открытые условия совместны}
+Факт наличия одной клетки для метки \(a\) проверяем при \(\rho_a=3\) ненулевым квадратом
+\[
+             \bigl(\ad w-\chi_a(w)I\bigr)^2\big|_{E_a},
+             \qquad w\in H,\qquad E_a=L_a/K_a.
+\]
+Достаточно существования одного \(w\). Условие открыто, поскольку оператор нильпотентен по R50, а ненулевой квадрат проверяется спариванием с \(L_{-a}\) и подстановкой \(w=\Pi_0v\). При \(\delta_a=7\) квадрат всегда нулевой. Таким образом, пример с с. 1 даёт непустое открытое множество на всей \(\Y\) для некоторой метки, без начального требования на другие сечения. По R51 и транзитивности \(\SL_2(\F)\) все восемь условий непусты. Их пересечение с открытым множеством R51 непусто.
+
+\sect{Последовательный выбор}
+На полученном множестве запишем
+\[
+ \pi w=\chi_a(w)h+\theta_a(w)N\quad(w\in H),\qquad
+ M'=\pi^{-1}S=\ker\theta_a,\qquad H\cap M'=H_a+(H\cap R),
+\]
+продолжая \(\theta_a\) нулём на \(L_{\pm a}\). В частности, \([M,M]\subseteq M'\). Пусть \(N_a\) есть действие \(N\) на \(E_a\). Замена нормировки \(N\) умножает \(N_a\) на ненулевой скаляр. Флаг
+\[
+           0\subset P_a=N_a^2 E_a\subset W_a=N_a E_a\subset E_a
+\]
+поэтому внутренне определён. Нижним, средним и верхним называем последовательные одномерные факторы этого флага. Прообраз \(W_a\) обозначим \(F_a\subset L_a\).
+
+Матрицы образов и ядер постоянного ранга строятся решением по обратимому минору. На картах допустимы также записи, чьи \(q\)-е степени регулярны, поскольку суммы, произведения и деление на ненулевой минор сохраняют это свойство. Для флага локально выбираем \(w=\Pi_0 v\) с ненулевым квадратом. Значит, ранги следующих отображений снова принимают максимум на непустом открытом множестве. Каждый раз берём пересечение по всем меткам, сохраняя инвариантность относительно \(\SL_2(\F)\). Конечное число таких уточнений допустимо по неприводимости.
+\newpage
+\hdr{Ранги на независимых парах}
+Для независимых \(a,b\) используем \(B_a^b(x,y)=\chi_b([x,y])\) из R50. Положим
+\[
+ \begin{aligned}
+ D_a&=K_a\cap\ker_{\rm left}B_a^b
+     =\{x\in L_a:[x,L_{-a}]\subseteq\HH\},\\
+ s&=\codim_{L_a}D_a,\qquad \ell=s-3=\codim_{K_a}D_a,\\
+ r&=\rank B_a^b,\qquad m=\rank B_a^b|_{K_a\times K_{-a}} .
+ \end{aligned}
+\]
+Равенство для \(D_a\) следует из того, что \(a,b\) образуют базис двойственного пространства. Число \(s\) есть ранг совместного отображения в две копии \(L_{-a}^*\). Ранг ограничения \(B_a^b\) на \(K_a\times L_{-a}\) равен \(\ell\).
+
+\sect{Что именно переносится}
+Для меток \(a\ne0\) транзитивность даёт один максимум \(s\). Для упорядоченных независимых пар имеются ровно две орбиты, задаваемые \(\det(a,b)=1,-1\). В самом деле, матрица перехода между парами равного определителя имеет определитель один. Замена \(b\mapsto-b\) меняет знак определителя и умножает форму на \(-1\), сохраняя её ядра и ранги. Значит, на общем открытом множестве \(r,m,\ell\) одни и те же для всех пар. Правое ограничение на \(L_a\times K_{-a}\) также имеет ранг \(\ell\) по перестановке аргументов с заменой \(a\mapsto-a\).
+
+Это доказательство использует стабилизацию компоненты, а не постоянство ранга вдоль пути. В частности, для общей точки не нужны автоморфизмы \(L\), переставляющие её веса.
+
+\sect{Скобки на собственном направлении}
+Спаривание \(B_a^a\) совершенно на \(E_a\times E_{-a}\). По сопряжённости \(N\) оно связывает флаги в обратном порядке. В матричной модели \(S\) форма \(\tr(uv)\) спускается по центру и пропорциональна этому спариванию на противоположных весах. Скобка \(\Lambda^2 E_a\to E_{-a}\) — изоморфизм по матричным единицам. Её спаривание с третьим вектором есть форма объёма по инвариантности следа. Поэтому в факторе сечения
+\[
+ [W_a,W_a]=P_{-a},\qquad [P_a,E_a]=W_{-a}.
+\]
+Скобка нижнего с верхним даёт ненулевой средний класс, среднего с верхним — ненулевой верхний.
+\newpage
+\hdr{Уточнения при минимальном ранге}
+При \(s=3\) получаем \(K_a=D_a\) для всех \(a\). Для \(t\in\G\) положим \(\omega_t(x,y)=\chi_t([x,y])\), где \(\chi_t\) обращается в нуль на всех ненулевых весах. Общий радикал этих форм равен
+\[
+     Q_0=H+\bigoplus_{a\ne0}K_a.
+\]
+Это подалгебра. Действительно, для \(x\in Q_0\) по Якоби
+\[
+ \omega_t([x,v],w)+\omega_t(v,[x,w])=\chi_t([x,[v,w]])=0.
+\]
+Положив \(v\in Q_0\), получаем замкнутость. Значит, \(Q_0\) действует на \(E=L/Q_0=\bigoplus E_a\) и сохраняет все формы.
+
+\sect{Конечный список дополнительных условий}
+На слое \(s=3\) применяем процедуру с. 2 к следующим данным.
+\begin{itemize}
+\item Существование активного вектора в \(K_a\) проверяем на картах базиса ядра подстановкой произвольных постоянных коэффициентов. По транзитивности этот признак общий для всех восьми весов.
+\item Для независимых \(a,c\) рассматриваем действия \(K_a\otimes E_c\to E_{a+c}\) и их композиции с проекцией по \(P_{a+c}\). Ранги постоянны на каждой из двух орбит отдельно. Менять знак \(c\) здесь без дополнительного аргумента нельзя.
+\item Пусть \(\N=\HH+\sum_{a\ne0} K_a\). Предварительно максимизируем ранг \(\sigma\), чтобы \(\HH\) имело постоянную размерность. Для \(0\le j\le24\) берём ранги весовых проекций образа отображения \(\N^{\otimes j}\otimes E\to E\) последовательного действия. По транзитивности при каждом \(j\) они одинаковы для всех ненулевых весов.
+\end{itemize}
+Все эти условия допускают открытый выбор по уже доказанному. Числа \(24=\dim E\) достаточно, когда последовательность образов обрывается, так как до нуля каждое включение строго.
+
+\boxnote{Таким образом, при исследовании \(s=3\) можно фиксировать один тор для всех сравнений. В R53 две орбиты действий будут связаны с помощью сопряжённости и Якоби.}
+\src{Шаг 69, с. 2–6. Переход от максимума для отдельной метки к общему максимуму основан на R50–R51.}
+\end{document}
