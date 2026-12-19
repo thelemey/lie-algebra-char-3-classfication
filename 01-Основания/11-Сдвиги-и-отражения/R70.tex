@@ -1,0 +1,171 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R70}
+\newcommand{\running}{Сдвиги и отражения в пространстве торальных базисов}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\di}{\mathcal D}
+\begin{document}
+\start
+\hdr{Сдвиг по активному весу}
+Сохраняем условия и обозначения R69. Выбираем отмеченный тор в \(\Y^\circ\). Пусть \(x\in L_a,\ x^q\ne0\), где \(q=3^\nu\). Возьмём торальный базис \(u,z\) с \(a(u)=1,\ \ker a=kz\). Масштабируем \(x\) так, чтобы \(x^q=z\). Для \(s\in k\) положим
+\[
+ t=s^3-s,\qquad
+ u_s=u-\sum_{j=0}^{\nu-1} t^{3^j}x^{3^j}+s^q z .
+\]
+Из \([u,x]=x\) и тождества
+\[
+ (A+B)^3=A^3+B^3+[A,[A,B]]+[B,[B,A]]
+ \tag{1}
+\]
+получаем \((u-tx)^3=u-tx-t^3x^3\). Старшие степени \(x\) в сумме коммутируют с \(u,x,z\). Следовательно,
+\[
+ u_s^3-u_s=-t^q z+(s^{3q}-s^q)z=0.
+\]
+Независимость с \(z\) следует из \([u_s,x]=x\). Концы семейства при \(s=0,1\) дают \((u,z)\) и \((u+z,z)\). На метках это сдвиг \((i,j)\mapsto(i+j,j)\), сохраняющий по R69 компоненту \(\Y\) после возврата к исходным координатам.
+
+\sect{Если активны два направления}
+В координатах двух различных прямых \(\ker a,\ker b\) соответствующие матрицы — верхний и нижний элементарные сдвиги. Их степени дают все коэффициенты из \(\F\). Они порождают \(\SL_2(\F)\) исключением по строкам. Для полноты, если \(U=I+E_{12},\ V=I+E_{21}\), то \(UV^{-1}U\) меняет строки с одним знаком, а его квадрат есть \(-I\). Этого вместе с прибавлением строк достаточно над \(\F\).
+
+Любой ненулевой вес можно дополнить до базиса с определителем один. Поэтому действие транзитивно на восьми весах и на четырёх направлениях. Постоянные \(n_a\) из R69 совпадают для всех \(a\ne0\). Максимумы \(m_{[a]}\) равны \(d_*\), а все восемь весов активны на \(\Y^\circ\).
+
+\boxnote{Остаются случаи, когда на общем торе активно ровно одно направление либо активных направлений нет. Для них понадобится отражение.}
+\newpage
+\hdr{Неактивное направление}
+Пусть \([a]\) неактивно на \(\Y^\circ\), следовательно, на всей \(\Y\) в этих координатах. Работаем в любой точке \(\Y\). Положим \(M=M_a\).
+
+\sect{Модуль, на котором удобно брать степени}
+Рассмотрим на \(L\) действие алгебры \(T+M\) и возьмём прямую сумму \(V\) простых факторов её композиционного ряда. Пусть \(J\) — ядро действия \(M\) на \(V\). Оно градуировано по \(T\). Пишем \(\bar M=M/J\), отождествляя её с образом в \(\End V\). Блочная треугольность даёт для \(w\in M\) и любого многочлена \(f\)
+\[
+ f(w)\text{ нильпотентен на }L
+ \quad\Longleftrightarrow\quad
+ f(\bar w)\text{ нильпотентен на }V . \tag{2}
+\]
+В частности, \(J\subseteq R_a\) по Энгелю и \(\sigma(J\cap H)=0\).
+
+В \(\bar M\) всякий градуированный идеал, действующий нильпотентными операторами на \(V\), нулевой. На каждом простом слое его общее ядро ненулевое по Энгелю и устойчиво под \(M,T\) по идеальности и градуировке. Оно совпадает со всем слоем, откуда утверждение по точности.
+
+\sect{Смещённый проектор}
+Для \(x\in L_a,\ y\in L_{-a}\) возьмём \(u,z\) как на с. 1. При \(s\in k\) положим
+\[
+ u_s=u-\sum_{j=0}^{\nu-1}s^{3^j}x^{3^j},\qquad
+ y_s=(I-(u_s+I)^2)y .
+\]
+Теперь \(x^q=0\). Вычисление с. 1 даёт \(u_s^3=u_s\). Базис \(u_s,z\) независим по \([u_s,x]=x\) при \(x\ne0\), а при \(x=0\) постоянен. Вектор \(y_s\in M\) при ненулевом значении имеет в этом базисе вес \((-1,0)\). После обратной постоянной замены метка равна \(-a\), так что по R69 \(y_s^q=0\) на \(L\) для каждого \(s\).
+
+Из \((u+I)y=0,\ (u+I)[x,y]=[x,y]\) получаем
+\[
+             y_s=y+s[x,y]+O(s^2). \tag{3}
+\]
+На \(M\) проектор выражен через исходный весовой оператор и степени \(\ad_M x\). Поэтому он спускается на \(\bar M\) и сохраняет каждый градуированный идеал в ней.
+\newpage
+\hdr{Когда коммутатор исчезает}
+Пусть \(C\) — абелев градуированный идеал \(\bar M\), \(\bar y\in C_{-a}\). Коэффициенты \(\bar y_s\) лежат в \(C\) и коммутируют. По действию на слоях и равенству \(y_s^q=0\) имеем \(\bar y_s^q=0\). В этом полиномиальном тождестве над бесконечным полем коэффициент при \(s^q\) равен \([\bar x,\bar y]^q\) по (3) и Фробениусу. Он нулевой.
+
+Знак \(a\) можно поменять. Остальные однородные скобки в \([\bar M,C]\) нильпотентны либо по неактивности, либо по треугольности для образа \([H,H]\). Они коммутируют. Следовательно, весь градуированный идеал \([\bar M,C]\) действует нильпотентно и нулевой по с. 2. Таким образом, \(C\) централен. Центр сосредоточен в нулевом весе, поскольку каждая центральная прямая ненулевого веса действовала бы нильпотентно.
+
+Если \(W=[\bar x,\bar y]\) централен, проектор даёт уже точное равенство \(\bar y_s=\bar y+sW\). В самом деле, \(\ad\bar x\) убивает \(W\). Отсюда \(W^q=0\) на \(V\), и центральная прямая \(kW\) нулевая.
+
+\sect{Нильпотентные идеалы и два типа сечения}
+Каждый нильпотентный градуированный идеал \(I\) в \(\bar M\) централен. Иначе последний ненулевой член его нижнего центрального ряда абелев, значит, централен и имеет только вес нуль. Если этот член равен \([I,\gamma_j(I)]\), то он порождён центральными скобками противоположных весов и скобками из образа \([H,H]\). Первые уже нулевые. Вторые порождают центральные прямые с нильпотентным действием и тоже нулевые. Случай абелева \(I\) разобран выше.
+
+При \(\delta_a=0\) идеал \(H_a+L_a+L_{-a}\) в \(M\) нильпотентен. Все однородные элементы действуют на \(M\) нильпотентно по \(\chi_a(H_a)=0\) и неактивности, применима градуированная лемма Энгеля R60, с. 4. Его образ централен, значит, \(\overline{H_a}=0\) и \(\sigma(H_a)=0\).
+
+При \(\delta_a>0\) образ \(R_a\) централен по R60. Если \(B_a(x,y)=0\), то \([x,y]\in R_a\) по R66. Поэтому \([\bar x,\bar y]=0\). В двойственных базисах по модулю ядер внедиагональные скобки исчезают, а пары \(x_i+x_j,y_i-y_j\) уравнивают диагональные. Получаем
+\[
+                    [\bar x,\bar y]=B_a(x,y) W \tag{4}
+\]
+с одним фиксированным \(W\).
+\newpage
+\hdr{От тройки к отражению}
+Пусть \(\delta_a>0\). Выберем \(B_a(x,y)=1,\ w=[x,y]\) и обозначим операторы на \(V\) через \(X=\bar x,\ Y=\bar y,\ W=\bar w\). По R66 и с. 3
+\[
+                [W,X]=X,\qquad [W,Y]=-Y,\qquad [X,Y]=W.
+\]
+Действительно, отклонения от первых двух равенств лежат в образе радикала и имеют ненулевой вес. По этим формулам \((\ad X)^3\) убивает тройку, а проектор с. 2 даёт \(\bar y_s=Y+sW+s^2 X\) на \(V\).
+
+Для \(E=dW+lX+mY\) получаем
+\[
+ E^3=(d^2-lm)E+d^3(W^3-W)+l^3X^3+m^3Y^3. \tag{5}
+\]
+По (1) смешанные члены вычисляются одними скобками. Их можно вычислить в точной модели тройки, где \(E\) соответствует матрице
+\(\left(\begin{smallmatrix}-d&l\\-m&d\end{smallmatrix}\right)\) с квадратом \((d^2-lm)I\). Последние три слагаемых в (5) коммутируют с тройкой по её соотношениям.
+
+При \(d=l=m=1\) оператор \(E\) нильпотентен как \(\bar y_1\). Операторы \(X,Y\) также нильпотентны. По (5) разность \(W^3-W\) нильпотентна как сумма коммутирующих нильпотентных операторов. По (2) получаем \((w^3-w)^q=0\) на \(L\). Следовательно,
+\[
+ t_a=w^q=\sigma(w),\qquad t_a^3=t_a,\qquad
+ a(t_a)=1,\qquad \sigma(H_a)=kt_a. \tag{6}
+\]
+Здесь использованы единственность корня на \(T\), формула (4) и \(\sigma(J\cap H)=0\).
+
+\sect{Путь с концами противоположных знаков}
+Положим \(d=1+s^3,\ l=s(s-1),\ m=l^2\). Тогда \(d^2-lm=1\). По (5), (2) у оператора \(dw+lx+my\) разность куба и самого оператора нильпотентна на \(L\). Поэтому \(t(s)=(dw+lx+my)^q\) торален и коммутирует с \(z\). На тройке в \(\bar M\) его действие есть \((\ad E)^q=\ad E\ne0\) по матрице выше. Оператор \(z\) убивает \(M\). Значит, \(t(s),z\) независимы.
+
+Концы при \(0,1\) дают \((t_a,z),(-t_a,z)\). По R69 отражение \(s_a\) сохраняет \(\Y\). На направлениях оно фиксирует \([a]\) и \(p([a])\), где \(\ker p([a])=kt_a\), и меняет местами оставшиеся два.
+\src{Архивный шаг 11, с. 5–8, и R51, с. 1–4. В редукции на с. 2 использован ряд модулей для суммы \(T+M_a\).}
+\end{document}

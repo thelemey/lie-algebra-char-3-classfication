@@ -1,0 +1,150 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R72}
+\newcommand{\running}{Равенство кратностей и одновременный максимум}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\di}{\mathcal D}
+\begin{document}
+\start
+\hdr{Почему пары не могут различаться}
+Завершим доказательство теоремы R69. По R70–R71 остаётся случай отсутствия активных весов на всех торах. Тогда при каждом торе
+\[
+           \dim L_a=\dim L_{-a}=\rho_a\in\{1,3\},\qquad a\ne0 .
+\]
+В обозначениях R71 четыре направления разбиты инволюцией \(p\) на две пары. Отражение \(s_a\) фиксирует \([a],p([a])\) и переставляет другую пару. Поскольку по R69 оно сохраняет кратности, внутри каждой пары кратности одинаковы. Остаётся исключить тип \(3,3,1,1\) на четырёх направлениях.
+
+\sect{Короткая лемма о \(\ps\)}
+В \(\ps\) по модулю скаляров положим
+\[
+ h_0=\diag(1,-1,0),\qquad e_1=E_{12},\quad e_2=E_{23},\quad
+ f_i=e_i^{\mathsf T}.
+\]
+Пусть в нетривиальном простом модуле \(W\) оператор \(h_0\) диагонален со спектром в \(\F\), а \(e_1,e_2,E_{13}\) нильпотентны. Тогда хотя бы одно из пространств собственных значений \(1,-1\) имеет размерность не меньше двух.
+
+Действительно, \(\ker E_{13}\ne0\) устойчиво под \(e_i\), и на нём они коммутируют. Их общее ядро здесь ненулевое и устойчиво под \(h_0\). Выберем в нём ненулевой вектор \(v\) веса \(t\). Прямой подсчёт даёт
+\[
+ [e_i,f_j]=\delta_{ij}h_0,\qquad [h_0,f_i]=f_i,\qquad
+ e_i f_i^2 v=(2t+1)f_iv .
+\]
+Равенство для \(i=j=2\) использует \(E_{22}-E_{33}=h_0-I\) в характеристике три.
+
+При \(t=0\) один из \(f_i v\) ненулевой, иначе \(kv\) тривиальный подмодуль, поскольку \(e_i,f_i\) порождают алгебру. Этот \(f_i v\) убит обоими \(e_j\), а значит, также \(E_{13}\), и имеет вес \(1\). Заменив \(v\), считаем \(t\ne0\).
+
+Теперь \(f_1v,f_2v\) независимы по действию \(e_i\). При \(t=1\) это два вектора веса \(-1\). При \(t=-1\) векторы \(f_1^2v,f_2^2v\) веса \(1\) независимы, так как \(2t+1\ne0\) и \(e_i f_j^2v=0\) при \(i\ne j\). \done
+\src{Ветвь IV требует дополнительной оценки размерности простого модуля в R51, с. 7–8. При \(d_*\le7\) достаточно этой леммы о двух весах.}
+\newpage
+\hdr{Три поперечных пространства}
+Допустим, что \(\rho_a=3\), а в другой паре кратность единица. Возьмём \(b\) из направления \(p([a])\). В частности, \(b(t_a)=0\), где \(t_a\) определён в R70. Положим
+\[
+        G_a=H_a+L_a+L_{-a},\qquad
+        U=L_{b-a}\oplus L_b\oplus L_{b+a}.
+\]
+Подалгебра \(G_a\) сохраняет \(U\) по весам. Два крайних пространства одномерны, поскольку \([b-a],[b+a]\) — два направления другой пары.
+
+\sect{Переход к простому модулю}
+Образ \(G_a\) в \(Q_a\) равен \(\ps\) по R66 и \(\rho_a=3\). Ядро лежит в \(H_a\), поскольку \(R_a\cap L_{\pm a}=0\) по R71. На \(H_a\) отображение в фактор задаётся формулой \(w\mapsto\chi_a(w)h_0\) в нормировке R61. Так как \(\sigma(H_a)=kt_a,\ a(t_a)=1\), ядро лежит в \(\ker\sigma\). Оно действует нильпотентными операторами на \(L\). По Энгелю и идеальности оно убивает каждый простой \(G_a\)-подфактор \(U\).
+
+Возьмём \(w=[x,y]\) с \(B_a(x,y)=1\) как в R70. Подъём \(w\) элемента \(h_0\) имеет на \(L_{b+ia}\) единственное собственное значение
+\[
+                     (b+ia)(\sigma(w))=(b+ia)(t_a)=i .
+\]
+В композиционном ряду \(U\) алгебраические кратности этих значений складываются по блочной треугольности. Так как есть ненулевые значения, некоторый простой подфактор \(W\) нетривиален. Каждое из значений \(1,-1\) имеет на нём алгебраическую кратность не выше единицы.
+
+\sect{Проверка условий леммы}
+На \(W\) оператор \(h_0^3-h_0\) коммутирует с действием \(\ps\), поскольку \((\ad h_0)^3=\ad h_0\) на самой алгебре. По лемме Шура это скаляр, по спектру он нулевой. Многочлен \(X^3-X\) имеет простые корни, значит, \(h_0\) диагонален. Матрицы \(e_1,e_2,E_{13}\) имеют ненулевой вес и допускают подъёмы в \(L_{\pm a}\). Их действия нильпотентны ввиду отсутствия активных весов.
+
+Лемма с. 1 даёт противоречие. Итак, обе пары имеют одинаковую кратность. Не требовалось ни полупростоты модуля \(U\), ни единственности его нетривиального простого подфактора.
+\newpage
+\hdr{Максимум и произвольный тор}
+\sect{При отсутствии сдвигов}
+По R69, R71 и с. 2 все \(n_a\) для \(a\ne0\) равны одному \(n\in\{1,3\}\). В каждом торе \(\rho_a=n\), так что по таблице R69 все факторы трёхмерны при \(n=1\) и семимерны при \(n=3\).
+
+Можно также найти \(H\). На каждом \(L_a\) действие \(H\) скалярно, поскольку проекция на соответствующее пространство \(Q_a\) инъективна, а нулевой вес фактора равен \(kh_0\). По Якоби на \(H_a=[L_a,L_{-a}]\) действие нулевое ввиду противоположности характеров. По (1) R71 это верно на всём \(H\). Поэтому \(w=\sigma(w)\) как операторы на \(L\) при \(w\in H\). Две различные ненулевые прямые \(\sigma(H_a)\) порождают \(T\), откуда \(H=T\) при отождествлении \(L=\ad L\). Для каждого тора получены необходимые альтернативы
+\[
+\begin{array}{c|c|c|c}
+ d_* &n& h&\dim L\\ \hline
+ 3&1&2&10\\
+ 7&3&2&26
+\end{array}
+\]
+Обратное утверждение об отсутствии активных весов из одних размерностей не следует.
+
+\sect{Объединение случаев}
+Если хотя бы на одном торе активен некоторый вес, то на общем торе активны не менее двух направлений по R69 и R71. По R70 все восемь кратностей на \(\Y\) совпадают, а четыре покоординатных максимума равны \(d_*\). Если активных весов нет нигде, то тот же вывод получен выше. Поскольку каждый тор имеет базис в \(\Y\), а замена базиса переставляет ненулевые метки, получаем для каждого тора
+\[
+ \boxed{\quad\dim C_L(T)=h,\qquad \dim L_a=n\ (a\ne0),\qquad
+                  \dim L=h+8n.\quad}
+\]
+Число \(n\) положительно по точности действия \(T\). По R69
+\[
+       \boxed{\quad \max_T s(T)=\sum_{[a]\in\di}m_{[a]}=4d_* .\quad}
+\]
+Если \(s(T)=4d_*\), то каждое \(\delta_a=d_*\), поскольку сумма четырёх неотрицательных дефицитов \(d_*-\delta_a\) нулевая. По R66 факторы при таком торе попарно изоморфны. Это завершает доказательство. \done
+\src{Архивный шаг 11, с. 11–13. Доказательство для ветвей I–III опирается на R60–R66, R69–R71. Классификация самих алгебр этих ветвей в выводе не использовалась.}
+\end{document}

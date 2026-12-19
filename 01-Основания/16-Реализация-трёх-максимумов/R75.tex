@@ -1,0 +1,178 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R75}
+\newcommand{\running}{Реализация максимумов и особые торы}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\di}{\mathcal D}
+\begin{document}
+\start
+\hdr{Какие суммы встречаются}
+В R72 доказаны максимумы \(0,12,28\) для трёх ветвей. Здесь покажем достижимость всех трёх и дадим примеры особых торов. Размерности факторов в строках упорядочены по возрастанию.
+\[
+ \begin{array}{c|c|c|c|c|c}
+ L& h& n &\text{базис тора}&(\delta_a)^\uparrow&s(T)\\\hline
+ \mathcal B_8&0&1&Z_1,Z_2&(0,0,0,0)&0\\
+ L_{10}&2&1&u,v&(0,0,3,3)&6\\
+ W&2&2&x\partial_x,y\partial_y&(0,3,3,3)&9\\
+ W&2&2&(1+x)\partial_x,y\partial_y&(3,3,3,3)&12\\
+ K'&2&3&xy,t&(3,3,3,3)&12\\
+ K'&2&3&xy,\tau&(3,7,7,7)&24\\
+ K'&2&3&m+\lambda\tau,\tau&(7,7,7,7)&28
+ \end{array}
+\]
+Внутренние дифференцирования обозначаем задающими их элементами. Буквы \(\tau,m,\lambda\) определены на с. 3–4. В R76 приведены конечные проверки. Сначала для каждого примера устанавливаем простоту и абсолютный ранг, затем находим \(d_*\).
+
+\sect{Восьмимерная алгебра}
+При \(a,b\in\G\setminus\{0\}\) положим
+\[
+ \mathcal B_8=\bigoplus_{a\ne0}ke_a,\qquad
+ [e_a,e_b]=\det(a,b)e_{a+b},\qquad e_0=0 .
+\]
+Якоби следует из \(\sum_{\rm cyc}\det(a,b)\det(a+b,c)=0\) по билинейности и кососимметрии. Положим \(Z_i e_b=b_i e_b\). Тогда
+\[
+        (\ad e_a)^3e_b=\det(a,b)e_b,\qquad
+        (\ad e_a)^3=-a_2 Z_1+a_1 Z_2.
+\]
+Действительно, при каждом сдвиге на \(a\) определитель сохраняется. Значит, \(Z_1,Z_2\) дают тор в \(P\), разделяющий все базисные прямые. Ненулевой идеал устойчив под кубами и содержит некоторый \(e_b\). Скобки с \(e_{c-b}\) дают все \(e_c\) при \(c\notin\F b\), а через них и \(e_{-b}\). Алгебра проста. Указанный тор имеет \(H=0\).
+
+Для этого примера и \(L_{10}\) на с. 2 абсолютный ранг проверяется независимо от теоремы о кратностях.
+\newpage
+\hdr{Две малые алгебры}
+Добавим к восьми векторам \(e_a\) коммутирующие \(u,v\) с действиями \(Z_1,Z_2\), продолженными нулём на \(ku+kv\). В \(L_{10}\) зададим
+\[
+ \begin{aligned}
+ {}[e_a,e_{-a}]&=-a_1u+a_2v,\\
+ {}[e_a,e_b]&=\det(a,b)c(a,b)e_{a+b}\quad(\det(a,b)\ne0),\\
+ c(a,b)&=\begin{cases}
+ 1 & a_2=b_2,\\
+ -a_1 & a_1=b_1,\\
+ 0 & \text{иначе}.
+ \end{cases}
+ \end{aligned}
+\]
+В R76 проверяется Якоби на всех \(\binom{10}{3}=120\) тройках. Ненулевой идеал по весам и противоположным скобкам содержит ненулевой вектор тора. Он содержит все \(e_a\), не аннулирующие этот вектор. Среди их весов есть два независимых, а линейное преобразование \(a\mapsto(-a_1,a_2)\) обратимо. По противоположным скобкам идеал содержит весь тор, откуда и всю алгебру. Ранги \(B_a\) равны единице при \(-a_1^2+a_2^2\ne0\) и нулю иначе.
+
+\sect{Подсчёт по торальным элементам}
+В обеих моделях \(P\) линейно порождается \(\ad e_a,Z_1,Z_2\). Для второй это следует из проверки кубов R76, для первой из с. 1. К суммам применяем (1) R70. На этом порождающем наборе проверены \(\tr X=\tr(XY)=0\) для всех пар, значит, эти тождества верны на \(P\).
+
+Пусть \(S\) — тор максимальной размерности \(r\ge2\). Для \(0\ne t\in S,\ t^3=t\) обозначим кратности \(1,-1\) через \(m_+,m_-\). Они положительны, иначе единственное ненулевое собственное пространство было бы абелевым идеалом. По следам \(t,t^2\) оба числа делятся на три. Их сумма не выше восьми, поскольку в \(L_{10}\) тор \(S\) внутренний и лежит в нулевом весе. Значит, \(m_+=m_-=3\).
+
+Каждый ненулевой вес принимает значение \(1\) на \(3^{r-1}\) торальных элементах. Подсчёт с кратностями даёт в целых числах
+\[
+       3^{r-1}\big(\dim L-\dim C_L(S)\big)=3(3^r-1).
+\]
+Следовательно, \(r=2\). По постоянству \(h\) из R69, с. 2–3, в первой модели \(H=0\) для всех торов. Во второй \(h=2\), поэтому \(H=T\) для каждого тора, так как \(P=\ad L\). Для обоснования \(d_*\) см. с. 3.
+\newpage
+\hdr{Поля и контактная модель}
+Постоянство \(h\) и набора кратностей с точностью до перестановки из R69, с. 2–3, доказано до ограничения таблицы рангов и справедливо при любом \(d_*\). Если на предъявленном торе все ненулевые кратности равны \(1\) или все равны \(2\), то на каждом торе \(\rho_a\le2\). По R66 имеем \(d_*\le3\). Получаем \(d_*=0\) в \(\mathcal B_8\) по \(H=0\) и \(d_*=3\) в \(L_{10}\) по с. 2.
+
+\sect{Ветвь II}
+Берём \(W=\Der(k[x,y]/(x^3,y^3))\). Простота и \(\TR(W)=2\) доказаны в R67, с. 1–2. Положим \(X=x+e,\ e\in\{0,1\}\). В мономиальном базисе полей \(X^iy^j\partial_x,\ X^iy^j\partial_y\) относительно \(X\partial_x,y\partial_y\) веса равны \((i-1,j),(i,j-1)\) соответственно, так что \(h=n=2\). По правилу Лейбница с \(X^3=e\) получаем ранги \(B_a\) в порядке \((1,0),(0,1),(1,1),(1,-1)\)
+\[
+ \begin{array}{c|cccc}
+ e=0&1&1&0&1\\
+ e=1&1&1&1&1
+ \end{array}
+\]
+Прямая проверка дана в R76. Итак, \(d_*=3\). Суммы 9 и 12 реализованы в одной алгебре.
+
+\sect{Ветвь III}
+В кольце \(k[x,y,t]/(x^3,y^3,t^3)\) берём гиперплоскость \(K'\) без старшего монома. При \(E=x\partial_x+y\partial_y\) её скобка равна
+\[
+ [f,g]=((2-E)f)g_t-f_t((2-E)g)+f_xg_y-f_yg_x .
+\]
+Простота и \(\TR(K')=2\) доказаны в R67, с. 3–4. Для \(X=t+e,\ e=0,1\), веса мономов \(x^iy^jX^l\) при \(xy,X\) равны \((j-i,i+j+2l-2)\). Поэтому \(h=2,\ n=3\). В R76 получены ранги \(1,1,1,1\) и \(3,1,3,3\) в том же порядке.
+
+Для исходных мономов \(f\) куб \((\ad f)^3\) равен \(\ad f\) при \(f\in\{t,xy\}\) и нулю в остальных случаях по R76. По (1) R70 \(P=\ad K'\), поэтому \(H=T\) на каждом торе по \(h=2\). Действие \(H\) скалярно на каждом весе. Восьмимерный фактор исключён по R66, значит, \(d_*=7\).
+\newpage
+\hdr{Четыре семимерных фактора}
+Покажем явный максимизирующий тор в \(K'\). Пусть
+\[
+ \tau=1+t,\qquad m=xy+(x+y)\tau^2,\qquad
+ Z=\ad\tau,\quad M=\ad m,\quad D=M+\lambda Z,
+\]
+где \(\lambda^3-\lambda+1=0\). Многочлен не имеет корней в \(\F\) и неприводим над ним. Все вычисления проходят над \(\mathbb F_{27}\subset k\).
+
+По весам с. 3 имеем \([M,Z]=0\), а по скобке \(M^3-M=Z\). Для последнего равенства положим \(A=\ad(xy),\ X=\ad(x\tau^2),\ Y=\ad(y\tau^2)\). Тогда \([A,X]=-X,\ [A,Y]=Y,\ [X,Y]=Z\). Кубы \(X,Y\) нулевые. Действительно, для \(X\) разность целых показателей \(j-i\) у мономов смещается на \(-1\), а для \(Y\) на \(1\). В полной контактной алгебре R67 куб контактного поля снова контактен. В ней нет элементов степеней \(\pm3\) по этой целой градуировке. Более явно, поле \(D_f\) из R67 однородно степени \(j-i\) при \(\deg x=-1,\deg y=1,\deg t=0\), а \(f\mapsto D_f\) инъективно. По (1) R70 получаем \(M^3=M-2Z=M+Z\).
+
+Значит, \(D^3=D\), и \(D,Z\) независимы по нулевому центру. В направлении \((1,0)\) имеем \(M_{(1,0)}=C_L(Z)\) с фактором \(\ps\) по R67, с. 4. Для \((0,1)\) положим \(P_0=I-D^2\) и применим его к тройкам
+\[
+                  (1,y\tau,y^2\tau^2),\qquad(\tau^2,y,y^2\tau).
+\]
+Их веса по \(Z\) равны \(1,-1\) соответственно. У скобки проекций в \(H\) характер \(\chi_{(0,1)}\) равен коэффициенту при \(\tau\) минус \(\lambda\) раз коэффициент при \(xy\). Матрица спаривания равна
+\[
+ \begin{pmatrix}
+ -\lambda^2+\lambda+1&-\lambda^2+\lambda+1&-\lambda^2+\lambda+1\\
+ -\lambda^2-\lambda&1-\lambda^2&-\lambda-1\\
+ -\lambda^2-\lambda+1&\lambda-1&1
+ \end{pmatrix}.
+\]
+Определитель равен \(\lambda^2+\lambda+1\ne0\) по неприводимости кубического многочлена. Ранг три даёт \(\delta_{(0,1)}=7\). Фробениус коэффициентов сохраняет таблицу скобки и переводит \((D,Z)\) в \((D-Z,Z)\). Поэтому он циклически переставляет три направления с ненулевой второй координатой и сохраняет ранги. Все четыре фактора семимерны.
+\src{Архивный шаг 11, с. 14–17. Полный перечень наборов для произвольных торов здесь не утверждается.}
+\end{document}

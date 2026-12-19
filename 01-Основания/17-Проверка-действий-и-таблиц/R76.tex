@@ -1,0 +1,296 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R76}
+\newcommand{\running}{Конечные проверки к шагу 11}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\di}{\mathcal D}
+\begin{document}
+\start
+\hdr{Сдвиги и отражения}
+Все блоки R76 выполняются подряд в одном процессе Python с SymPy. Команда дана в PLAN.md. Для каждой независимой пары проверяем транзитивность группы двух сдвигов на ненулевых весах и вычисляем орбиту самой пары. Далее перебираем \(3^4\) отображений четырёх направлений без неподвижных точек. Оставляем коммутирующие со всеми отражениями из R71, с. 2.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+from itertools import product, combinations
+from math import comb
+import sympy as s
+from sympy.polys.matrices import DomainMatrix
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+F=range(3)
+V=list(product(F, repeat=2))
+roots=V[1:]
+lines=[(1,0),(0,1),(1,1),(1,2)]
+
+def det(a,b):
+    return (a[0]*b[1]-a[1]*b[0])%3
+
+def mul(a,b,k=1):
+    return tuple((i+k*j)%3 for i,j in zip(a,b))
+
+def neg(a):
+    return mul((0,0),a,-1)
+
+def transformations():
+    def shear(a,b):
+        return mul(b,a,det(a,b))
+    def orbit(gens,x):
+        S={x}
+        todo=[x]
+        while todo:
+            b=todo.pop()
+            for a in gens:
+                y=tuple(shear(a,z) for z in b)
+                if y not in S:
+                    S.add(y)
+                    todo.append(y)
+        return S
+    pairs={(a,b) for a,b in product(roots,repeat=2) if det(a,b)}
+    for g in pairs:
+        assert len(orbit(g,(g[0],)))==8
+        assert orbit(g,g)=={v for v in pairs if det(*v)==det(*g)}
+    result=[]
+    for p in product(range(4),repeat=4):
+        if any(p[i]==i for i in range(4)): continue
+        def reflects(i):
+            j,k=[d for d in range(4) if d not in (i,p[i])]
+            t=[0,1,2,3]
+            t[j],t[k]=k,j
+            return all(t[p[d]]==p[t[d]] for d in range(4))
+        if all(map(reflects,range(4))): result.append(p)
+    assert len(result)==3 and all(p[p[i]]==i for p in result for i in range(4))
+    print("Pairs",len(pairs),"involutions",len(result))
+\end{verbatim}
+}
+\src{Результат — 48 упорядоченных независимых пар и три разбиения на две пары. Структурный вывод над \(k\) дан в R69–R72.}
+\newpage
+\hdr{Якоби и четыре ранга}
+В списке \texttt{C} матрица с номером \(i\) задаёт \(\ad e_i\) по столбцам. После проверки кососимметрии достаточно неупорядоченных троек различных индексов. Векторы из списка \texttt{H} должны образовывать базис нулевого веса и действовать диагонально с координатами весов. В случае пустого списка \(H=0\).
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def rank(A):
+    return DomainMatrix.from_Matrix(A).convert_to(s.GF(3)).rank()
+
+def table(labels,bracket):
+    pos={x:i for i,x in enumerate(labels)}
+    n=len(labels)
+    C=[s.zeros(n) for _ in labels]
+    for i,j in product(range(n),repeat=2):
+        for x,t in bracket(labels[i],labels[j]):
+            if t%3:
+                C[i][pos[x],j]+=t
+    C=[M%3 for M in C]
+    for i,j in product(range(n),repeat=2):
+        assert (C[i][:,j]+C[j][:,i])%3==s.zeros(n,1)
+    for i,j,k in combinations(range(n),3):
+        v=C[i]*C[j][:,k]+C[j]*C[k][:,i]+C[k]*C[i][:,j]
+        assert v%3==s.zeros(n,1)
+    return C,pos,comb(n,3)
+
+def check(C,weights,H):
+    m=len(C)
+    sets={a:[i for i,w in enumerate(weights) if w==a] for a in V}
+    assert sorted(H)==sets[0,0]
+    assert len({len(sets[a]) for a in roots})==1
+    for j in range(len(H)):
+        assert C[H[j]]==s.diag(*[int(w[j]) for w in weights])
+    out=[]
+    for a in lines:
+        I,J=sets[a],sets[neg(a)]
+        def val(i,j):
+            x=C[i][:,j]
+            assert all(x[t]==0 for t in range(m) if t not in H)
+            return sum(a[k]*x[t] for k,t in enumerate(H))
+        B=s.Matrix([[val(i,j) for j in J] for i in I])
+        out.append({0:0,1:3,3:7}[rank(B)])
+    return out
+\end{verbatim}
+}
+\src{В этих таблицах образ \(H\) на каждом весе скалярный. Условие \(\epsilon_a=2\) из R66 невозможно. Поэтому ранги \(0,1,3\) однозначно задают размерности \(0,3,7\).}
+\newpage
+\hdr{Размерности восемь и десять}
+Параметр \texttt{extra} равен \(0\) для \(\mathcal B_8\) и \(1\) для \(L_{10}\). Для мономиальных образующих проверяем кубы, а для всего порождающего множества минимальной оболочки — нулевые следы и попарные следовые произведения. При \texttt{extra=1} дополнительно проверяется совпадение \(\ad u,\ad v\) с диагональными матрицами по весам через \texttt{check}.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def small(extra):
+    def bracket(a,b):
+        if a in ('u','v'):
+            if b in roots: yield b,b[int(a=='v')]
+        elif b in ('u','v'):
+            yield a,-a[int(b=='v')]
+        elif b==neg(a):
+            if extra:
+                yield 'u',-a[0]
+                yield 'v',a[1]
+        elif det(a,b):
+            c=1
+            if extra and a[1]!=b[1]:
+                c=-a[0] if a[0]==b[0] else 0
+            yield mul(a,b),c*det(a,b)
+    labels=roots+['u','v']*extra
+    C,pos,count=table(labels,bracket)
+    weights=roots+[(0,0)]*(2*extra)
+    Z=[s.diag(*[w[j] for w in weights]) for j in range(2)]
+    torus=[(i*Z[0]+j*Z[1])%3 for i,j in V]
+    for i,a in enumerate(roots):
+        cube=C[i]**3%3
+        assert cube in torus
+        if not extra:
+            assert cube==(-a[1]*Z[0]+a[0]*Z[1])%3
+    for X,Y in product(C+Z,repeat=2):
+        assert s.trace(X)%3==s.trace(X*Y)%3==0
+    d=check(C,weights,[8,9]*extra)
+    assert sorted(d)==([0,0,3,3] if extra else [0]*4)
+    print(len(labels),count,d)
+\end{verbatim}
+}
+\src{Проверено 56 и 120 троек соответственно. В порядке \((1,0),(0,1),(1,1),(1,2)\) получаются \((0,0,0,0)\) и \((3,3,0,0)\). Подсчёт для произвольного тора ранга \(r\) дан в R75, с. 2.}
+\newpage
+\hdr{Поля и контактная скобка}
+Параметр \(e\in\{0,1\}\) означает \(X^3=e\) при \(X=x+e\) в модели полей и \(X=t+e\) в контактной модели. Такое задание базиса сохраняет производную. В контактной модели переход треуголен и сохраняет гиперплоскость без старшего монома.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def witt(e):
+    def bracket(X,Y):
+        a,i=X
+        b,j=Y
+        for p,l,t in ((i,j,b[i]),(j,i,-a[j])):
+            u=a[0]+b[0]-int(p==0)
+            v=a[1]+b[1]-int(p==1)
+            if u>=3: u,t=u-3,e*t
+            if u in F and v in F: yield ((u,v),l),t
+    labels=list(product(V,range(2)))
+    C,pos,count=table(labels,bracket)
+    weights=[((u-(1-i))%3,(v-i)%3) for (u,v),i in labels]
+    H=[pos[(1,0),0],pos[(0,1),1]]
+    d=check(C,weights,H)
+    assert sorted(d)==([3]*4 if e else [0,3,3,3])
+    print("W",e,count,d)
+
+def contact(e):
+    def bracket(a,b):
+        i,j,l=a
+        u,v,w=b
+        for r,t,h,c in (
+            (i+u,j+v,l+w-1,(2-i-j)*w-l*(2-u-v)),
+            (i+u-1,j+v-1,l+w,i*v-j*u)):
+            if h>=3: h,c=h-3,e*c
+            if r in F and t in F and h in F: yield (r,t,h),c
+    labels=list(product(F,repeat=3))[:-1]
+    C,pos,count=table(labels,bracket)
+    weights=[((j-i)%3,(i+j+2*l-2)%3) for i,j,l in labels]
+    H=[pos[1,1,0],pos[0,0,1]]
+    d=check(C,weights,H)
+    assert sorted(d)==([3,7,7,7] if e else [3]*4)
+    print("K",e,count,d)
+    if not e:
+        for i,A in enumerate(C):
+            assert (A**3-int(i in H)*A)%3==s.zeros(26)
+        return
+\end{verbatim}
+}
+\src{Для каждого значения \(e\) проверено 816 и 2600 троек. При \(e=0\) дополнительно проверяются все 26 кубов. Для \(e=1\) функция продолжается на следующей странице.}
+\newpage
+\hdr{Вычисление над полем из 27 элементов}
+Продолжаем функцию \texttt{contact}. Переменная \texttt{r} обозначает \(\lambda\) из R75, с. 4. Функция \texttt{red} берёт остаток по неприводимому многочлену над \(\F\). Матрица \texttt{B} задаёт коэффициент при \(\tau\) минус \(\lambda\) раз коэффициент при \(xy\) в скобке любых двух векторов. После применения проектора к аргументам это нужное значение \(\chi_{(0,1)}\).
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+    xy,t=H
+    Z=C[t]
+    M=C[xy]+C[pos[1,0,2]]+C[pos[0,1,2]]
+    assert (M*Z-Z*M)%3==s.zeros(26)
+    assert (M**3-M-Z)%3==s.zeros(26)
+    r=s.Symbol("r")
+    f=s.Poly(r**3-r+1,r,modulus=3)
+    assert f.is_irreducible
+    def red(x):
+        return s.Poly(x,r,modulus=3).rem(f).as_expr()
+    D=M+r*Z
+    assert (D**3-D).applyfunc(red)==s.zeros(26)
+    P=s.eye(26)-D**2
+    U=[pos[0,i,i] for i in F]
+    W=[pos[0,i,(i+2)%3] for i in F]
+    assert all(weights[i][1]==1 for i in U)
+    assert all(weights[i][1]==2 for i in W)
+    B=s.Matrix(26,26,lambda i,j:C[i][t,j]-r*C[i][xy,j])
+    A=(P[:,U].T*B*P[:,W]).applyfunc(red)
+    assert A==s.Matrix([[-r**2+r+1]*3,[-r**2-r,1-r**2,-r-1],
+                        [-r**2-r+1,r-1,1]])
+    assert red(A.det())==r**2+r+1
+    print("F27",red(A.det()))
+
+transformations()
+for e in (0,1):
+    small(e)
+    witt(e)
+    contact(e)
+\end{verbatim}
+}
+\src{Остаток определителя равен \(\lambda^2+\lambda+1\), значит, минор ненулевой и после расширения до \(k\). В R75 через Фробениус определены остальные поперечные направления.}
+\end{document}

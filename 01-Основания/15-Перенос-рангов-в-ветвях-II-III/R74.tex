@@ -1,0 +1,143 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R74}
+\newcommand{\running}{Общий тор и перенос рангов в ветвях II–III}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\di}{\mathcal D}
+\begin{document}
+\start
+\hdr{Какие торы нужны дальше}
+Пусть выполнены условия R69. По R72 для всех торов \(\dim H=h,\ \dim L_a=n\) при \(a\ne0\). На торе, максимизирующем \(s(T)\), получаем по R60 и R66
+\[
+\begin{array}{c|c|c|c|c}
+ \text{ветвь}& d_* & s(T)&Q_a\text{ при каждом }[a]&\rho_a\\ \hline
+ \mathrm I&0&0&0&0\\
+ \mathrm {II}&3&12&\so&1\\
+ \mathrm {III}&7&28&\ps&3
+\end{array}
+\]
+Для ветви I переход к гипотезе шага 6 доказан в R73. Ниже берём одну из двух последних строк и обозначаем через \(r_0\) её последний столбец. В частности, \(n\ge r_0\).
+
+\sect{Нулевой вес и радикал}
+Введём обозначения R1 для \(a\ne0,\ e\in\G\)
+\[
+ \begin{aligned}
+ A_a^e(x,y)&=\chi_e([x,y])\quad(x\in L_a,\ y\in L_{-a}),\\
+ K_a&=\ker_{\rm left} A_a^a,\qquad
+ D_a=\bigcap_{e\in\G}\ker_{\rm left} A_a^e .
+ \end{aligned}
+\]
+По R60, R61 и R66 для каждого направления радикал нильпотентен и
+\[
+ \begin{aligned}
+ R_a&=(H\cap\ker\chi_a)\oplus K_a\oplus K_{-a},\\
+ \dim K_a&=n-r_0,\qquad D_a\subseteq K_a,\qquad
+ \pi_a(w)=\chi_a(w)h_0\quad(w\in H),
+ \end{aligned}
+\]
+где \(\pi_a:M_a\to Q_a\), а \(h_0\) нормирован условием веса \(1\) на \(\pi_a L_a\). Действительно, нулевой вес фактора равен \(kh_0\), а на противоположных весах скобка даёт совершенное спаривание со значениями в \(kh_0\). В ветви II имеем \([L_a,L_a]\subseteq K_{-a}\) по одномерности \(\pi_a L_a\). В ветви III внешние квадраты весовых пространств фактора отображаются изоморфно на противоположные по таблице R65.
+
+\boxnote{Если \(n>r_0\), случай без сдвигов исключён по R72. Значит, можно одновременно иметь указанные четыре фактора и активный вектор в каждом из восьми \(L_a\) по R70. При \(n=r_0\) активность для такого вывода о факторах не нужна.}
+\newpage
+\hdr{Две орбиты независимых пар}
+Пусть \(n>r_0\). Компонента \(\Y\) из R69 сохраняется группой \(\SL_2(\F)\) по R70. На непустом открытом множестве \(\Y^\circ\) уточним выбор тора, сначала одновременно максимизируя по всем независимым парам
+\[
+       r(a,b)=\rank A_a^b,\qquad s_a=\codim_{L_a}D_a .
+\]
+Число \(s_a\) есть ранг составного отображения \(L_a\to L_{-a}^*\oplus L_{-a}^*\) с компонентами \(A_a^a,A_a^b\), так как \(a,b\) порождают пространство весовых форм. Индекс у \(s_a\) отличает эту коразмерность от суммы \(s(T)\).
+
+\sect{Открытые уточнения}
+Проекторы и возведение записей в степень \(q\) дают открытость по R69. На картах фиксированного ранга ядра и факторы вычисляются исключением по ненулевому минору. Если исходные записи имеют регулярные \(q\)-е степени, то и у новых записей \(q\)-е степени регулярны на тех же картах. Так можно последовательно фиксировать максимальные ранги
+\[
+ \rank (A_a^b|_{K_a\times K_{-a}}),\qquad
+ \rank\big(D_a\otimes L_b\longrightarrow L_{a+b}/D_{a+b}\big)
+\]
+и аналогично со знаменателем \(K_{a+b}\). Стрелки задаются скобкой. Для минимума \(\dim(K_a\cap Z(R_a))\) достаточно максимизировать ранг \(K_a\to\Hom(R_a,R_a)\). Наличие активного вектора в \(K_a\) открыто по подстановке линейной комбинации локального базиса в \(x^q\) и проверке ненулевого коэффициента над бесконечным полем.
+
+На каждом этапе пересекаем все непустые открытые условия однотипного набора по всем меткам. Полученное множество непусто по неприводимости и устойчиво под группой, поскольку она переставляет условия. Результаты постоянны на орбитах меток.
+
+Ненулевые веса составляют одну орбиту. У \(8\cdot6=48\) упорядоченных независимых пар две орбиты по определителю \(1,-1\). Действительно, две матрицы строк с одинаковым определителем отличаются справа матрицей определителя один. Для \(r(a,b)\) и ранга ограничения на \(K_a\times K_{-a}\) орбиты склеиваются по \(A_a^{-b}=-A_a^b\). Для произвольной смешанной скобки тождества рангов двух орбит из этого не следует.
+\newpage
+\hdr{Входные условия R1–R3}
+\sect{Семимерный фактор при \(d_*=7\)}
+На выбранном торе в R1 можно для любой независимой пары взять торальный базис \(u,z\), двойственный к \(a,b\). Его пространства при значениях \(z\), равных \(0,1,-1\), суть \(M_a\) и два модуля размерности \(3n\)
+\[
+        U=\bigoplus_i L_{b+ia},\qquad V=\bigoplus_i L_{-b+ia}
+                    \quad (i\in\F).
+\]
+Имеем \([U,V]=M_a\) по выделению степени нуль в идеале \(N+[N,N]\) из R71, где \(N=U+V\). При замене \(u\) путём R1, с. 5, с сохранением \(z\) эти три пространства и радикал \(R_a\) неизменны. Условие четырёх семимерных факторов открыто по R69, с. 3, и выполняется в исходной точке. Значит, оно сохраняется на непустом открытом множестве параметров. На нём величина \(t=\tau^3-\tau\) принимает бесконечно много значений, как требуется в R1.
+
+\sect{Большие и минимальные кратности}
+При \(n>3\) условия R2, с. 1–2, обеспечены с. 1–2 настоящего доказательства. Если \(s_a=3\), то \(K_a=D_a\). Образы повторных действий в R2 на \(E=\bigoplus_{a\ne0} L_a/D_a\) также вычисляются по минорам матриц скобок. Для каждого \(j\le24=\dim E\) выпишем столбцами образы базисных векторов под всеми произведениями длины \(j\) из базисных операторов. Выделение выходного веса даёт нужный ранг.
+
+Выбор по активности в \(K_a\) для R3 даёт альтернативу «во всех восьми» либо «ни в одном» на общем множестве. Сам факт ненулевой активности в этом ядре при \(s_a>3\) требует дополнительного аргумента R3, с. 1, с проектором и характером. Активность в \(L_a\) сама по себе для этого недостаточна.
+
+При \(n=3\) все \(K_a=D_a=0\) на максимизирующем торе. Действие \(H\) на \(L_a\) скалярно. По (1) R71 оно нулевое на \(H\), поэтому \(\ker\sigma=0\) по нулевому центру \(L\). Так как образ \(H\) в факторе ненулевой, \(1\le h\le2\). Получены условия размерностей 25 и 26 в R11 и R14.
+\src{Ветвь II использует с. 1–2 при \(n>1\) в архивном шаге 12, с. 2–3. Для ветви III сняты предпосылки шага 11 в R1–R3. Их собственные оценки и классификационные выводы в доказательстве R69–R72 не использовались.}
+\end{document}

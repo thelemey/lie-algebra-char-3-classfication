@@ -1,0 +1,137 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R71}
+\newcommand{\running}{Четыре прямые и идеал ядер}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\di}{\mathcal D}
+\begin{document}
+\start
+\hdr{Почему одного сдвига мало}
+Работаем в условиях R69–R70. Для любого тора и направления \([a]\) верны равенства
+\[
+ H=\sum_{[b]\ne[a]} H_b,\qquad
+ L_a=\sum_{\substack{c+d=a\\c,d\notin\F a}}[L_c,L_d]. \tag{1}
+\]
+Действительно, \(N=\bigoplus_{c\notin\F a}L_c\ne0\) по точности действия \(T\). Сумма \(N+[N,N]\) есть идеал. Её сохраняет \(M_a\) по градуировке и Якоби, а \([N,[N,N]]\subseteq[N,M_a]+[N,N]\). Выделяем нужные веса в равенстве \(N+[N,N]=L\).
+
+\sect{Чем порождается тор}
+Положим \(C=C_P(T)\), а через \(F\) обозначим подалгебру в \(P\), порождённую \(H\) относительно скобок и кубов. Тогда
+\[
+                  T=(T\cap F)+\sum_{[b]\in\act(T)}\ker b. \tag{2}
+\]
+Для однородного базиса \(v_i\) алгебры \(L\) линейная оболочка \(v_i^{3^j}\), \(j\ge0\), совпадает с \(P\). Все коммутаторы этих степеней лежат в \(L\) по \([P,L]\subseteq L\) и \([D^3,B]=(\ad D)^3B\). Замкнутость линейной оболочки относительно кубов следует из (1) R70.
+
+По \([C,C]\subseteq H,\ [C,H]\subseteq H\) имеем ограниченный идеал \(F\) в \(C\) с абелевым фактором. В \(C/F\) остаются лишь степени \(v_i^{3^j}\) при \(j\ge1\) для ненулевых весов. Для торального \(t^3=t\) возведём разложение его класса в степень \(q\) в этом абелевом факторе. Слева останется класс \(t\), справа — сумма классов элементов из \(\ker b\) активных направлений по R69. Эти прямые замкнуты относительно кубов. Разность лежит в \(T\cap F\), что даёт (2) по торальному базису.
+
+Если \(\sigma(H)\) содержится в одной торальной прямой \(\ell\), то \(T\cap F\subseteq\ell\). В самом деле, в каждом весе выберем базис, треугольный для \(H\). Диагонали операторов из \(H\) совпадают с диагоналями их образов при \(\sigma\). Скобки дают нулевую диагональ, кубы сохраняют диагонали из \(\ell\), а на \(T\) диагональ определяет оператор.
+\newpage
+\hdr{Разбиение на две пары}
+На общем торе \(T_0\) предположим \(\act(T_0)=\{[b]\}\). Для \([a]\ne[b]\) при \(\delta_a=0\) имеем \(\sigma(H_a)=0\) по R70. При \(\delta_a>0\) отражение \(s_a\) сохраняет единственное активное направление. Его вторая неподвижная точка \(p([a])\) поэтому равна \([b]\). В обоих случаях \(\sigma(H_a)\subseteq\ker b\). По (1) это верно для \(\sigma(H)\), и (2) дало бы \(T_0\subseteq\ker b\). Противоречие.
+
+\sect{Если сдвигов нет}
+Теперь \(\act(T_0)=\varnothing\). По R69 это означает отсутствие активных весов на всех торах. По (2) \(T\subseteq F\), так что \(\sigma(H)\) не лежит ни на одной торальной прямой. При каждом торе по R70 каждый \(\sigma(H_a)\) есть нуль либо торальная прямая, причём ненулевой случай равносилен \(\delta_a>0\).
+
+По (1) даже после удаления любого направления остаются две различные ненулевые прямые. На общем торе хотя бы три \(\delta_a\) положительны. Если их ровно три, отражения в этих трёх направлениях сохраняют единственное направление с \(m_{[b]}=0\). Тогда все ненулевые прямые равны \(\ker b\), что невозможно. Следовательно, на общем торе все четыре \(\delta_a>0\).
+
+\sect{Постоянные прямые во всём семействе}
+Для каждой метки \(b\ne0\) существует фиксированная в координатах тора торальная прямая \(\ell_{[b]}\), содержащая \(\sigma(H_b)\) на всей \(\Y\). Действительно, для данной прямой это включение равносильно системе
+\[
+      [\Pi_b v_i,\Pi_{-b} v_j]^q\in\ell_{[b]}\qquad\text{для всех }i,j .
+\]
+Здесь \(v_i\) — базис \(L\). Условия замкнуты по R69, поскольку \(q\)-я степень сохраняет торальные прямые в обе стороны. Четыре замкнутых множества покрывают \(\Y\), значит, одно из них совпадает со всей \(\Y\). Прямая единственна ввиду ненулевого образа на общем торе.
+
+Запишем \(\ell_{[b]}=\ker p([b])\). При замене базиса отражением \(s_a\) из R70 метка и метка ядра меняются одной перестановкой. По единственности и устойчивости \(\Y\) имеем \(p s_a=s_a p\). Две неподвижные точки отражения суть \([a],p([a])\), а у \(p\) нет неподвижных точек по \(a(t_a)=1\). Значит, \(p^2([a])=[a]\). Все четыре прямые попарно различны.
+\newpage
+\hdr{Устранение ядер на любом торе}
+Докажем общую лемму для одного тора. Предположим, что \(\sigma(H)\ne0\) и что \(\sigma(H_b)\subseteq\ell_{[b]}\) для четырёх попарно различных прямых. Здесь допускается \(\sigma(H_b)=0\). Положим
+\[
+ D_b=\{x\in L_b:\sigma([x,L_{-b}])=0\}\quad(b\ne0),\qquad
+ D_0=\sum_{b\ne0}[D_b,L_{-b}]\subseteq\ker\sigma.
+\]
+Все эти пространства устойчивы под \(H\) по Якоби и \(\sigma([H,H])=0\). Для независимых \(b,c\), \(x\in D_b,\ y\in L_c,\ u\in L_{-b-c}\) имеем
+\[
+ \sigma([[x,y],u])=-\sigma([y,[x,u]]).
+\]
+Пропущенное слагаемое \(\sigma([x,[y,u]])\) нулевое по выбору \(x\). Стороны лежат на различных прямых для \(b+c,c\). Поэтому
+\[
+                   [D_b,L_c]\subseteq D_{b+c}\qquad(c\notin\F b). \tag{3}
+\]
+
+Разложим \(L_b\) по (1) в скобки весов \(c,d\) с \(c+d=b\). Пары \(b+c,d\) и \(b+d,c\) независимы, так как \(2\ne0\). Два применения (3) и Якоби дают \([D_b,L_b]\subseteq D_{-b}\). Для \(c\notin\F b\) также
+\[
+ [[D_b,L_{-b}],L_c]\subseteq[D_b,L_{c-b}]+[L_{-b},D_{b+c}]
+ \subseteq D_c .
+\]
+При \(c=\pm b\) разложим \(L_c\) по (1). Оба аргумента каждой скобки имеют веса вне \(\F b\), так что к ним применимо последнее включение, а к результату — (3). Получили \([D_0,L_c]\subseteq D_c\) при любом \(c\ne0\).
+
+Следовательно, \(\bigoplus_{b\in\G} D_b\) — идеал. Он собственный, так как \(D_0\subseteq\ker\sigma\ne H\), и нулевой по простоте.
+
+\boxnote{В случае без сдвигов лемма применима к каждому тору по с. 2. Поскольку \(b\) не обращается в нуль на \(\ell_{[b]}\), имеем \(D_b=\ker_{\rm left}B_b\). Все восемь пространств ненулевые по R69 и положительности четырёх максимумов. На каждом торе \(\dim L_b=\dim L_{-b}=\rho_b\in\{1,3\}\).}
+\src{Архивный шаг 11, с. 5, 9–11, 13. Вывод об идеале на этой странице будет также использован в ветви I при другом выборе четырёх прямых.}
+\end{document}

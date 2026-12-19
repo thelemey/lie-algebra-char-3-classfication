@@ -1,0 +1,153 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R73}
+\newcommand{\running}{Ветвь I. Спаривания противоположных весов}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\di}{\mathcal D}
+\begin{document}
+\start
+\hdr{Четыре разрешимых сечения}
+Пусть \(L,T,H\) как в R69. Положим \(F_T=\langle\ad_L H\rangle_3\) в \(P\), то есть возьмём подалгебру, порождённую \(\ad_L H\) со всеми кубами. Для \term{одного фиксированного тора} докажем
+\[
+  \boxed{\quad s(T)=0\quad\Longleftrightarrow\quad
+     \sigma_T(H)=0\quad\Longleftrightarrow\quad T\cap F_T=0.\quad} \tag{1}
+\]
+В частности, \(d_*=0\) равносильно нулевому максимуму \(\dim(T\cap F_T)\) по всем торам. Это связывает ветвь I шага 11 с нулевой ветвью архивного шага 6. В доказательстве не требуется активности на самом выбранном торе.
+
+\sect{Четыре заданные прямые}
+Пусть \(s(T)=0\). Тогда каждый \(Q_a=0\). Пишем \(\sigma=\sigma_T\). По R60 имеем \(\chi_a(H_a)=0\), то есть
+\[
+               \sigma(H_a)\subseteq\ker a \quad(a\ne0).
+\]
+В этом случае прямая для направления \([a]\) задана самим \(a\). Эти четыре прямые попарно различны.
+
+Допустим \(\sigma(H)\ne0\). Применим лемму R71, с. 3, с \(\ell_{[a]}=\ker a\). Для каждого \(a\ne0\) она даёт
+\[
+             \{x\in L_a:\sigma([x,L_{-a}])=0\}=0. \tag{2}
+\]
+Здесь использованы только (1) R71, Якоби, треугольность и простота. В частности, равенство (2) относится к ядру векторнозначной скобки после применения \(\sigma\), хотя обычная скалярная форма \(B_a\) тождественно нулевая.
+
+\sect{Выбор знаков}
+Зафиксируем торальный базис и определим \(t_a\in T\) равенствами \(b(t_a)=\det(a,b)\) для всех \(b\in\G\). В координатах \(t_a=(-a_2,a_1)^{\mathsf T}\), так что \(a\mapsto t_a\) линейно и \(\ker a=kt_a\) при \(a\ne0\). Это отдельное обозначение для данного доказательства. Здесь \(a(t_a)=0\).
+\newpage
+\hdr{Два применения тождества Якоби}
+На \(\bigoplus_{a\ne0} L_a\) введём билинейную форму \(\beta\). Положим \(\beta(L_a,L_b)=0\) при \(a+b\ne0\), а в противоположных весах определим её равенством
+\[
+             \sigma([x,y])=\beta(x,y)t_a\qquad
+                   (x\in L_a,\ y\in L_{-a}). \tag{3}
+\]
+Форма симметрична, так как при перестановке аргументов меняют знак и скобка, и \(t_a\). Она совершенна на каждой паре противоположных весов по (2) для обоих знаков.
+
+\sect{Циклическая симметрия на независимых весах}
+Пусть \(u,v,r\) имеют веса \(c,d,e\), где \(c,d\) независимы и \(c+d+e=0\). Применим \(\sigma\) к Якоби для этой тройки. По (3) и \(t_{c+d}=-t_e\)
+\[
+ \beta([u,v],r)t_e+\beta([v,r],u)t_c+\beta([r,u],v)t_d=0.
+\]
+Единственная с точностью до множителя зависимость есть \(t_c+t_d+t_e=0\). Поэтому
+\[
+             \beta([u,v],r)=\beta([v,r],u)=\beta([r,u],v). \tag{4}
+\]
+Формула (4) не предполагает продолжения \(\beta\) до инвариантной формы на \(L\).
+
+\sect{Перестановка двух противоположных пар}
+Возьмём независимые веса \(a,b\) и векторы \(x,y,z,w\) весов \(a,-a,b,-b\) соответственно. Из Якоби и (4) получаем
+\[
+ \begin{aligned}
+ \beta([[x,y],z],w)
+    &=\beta([x,[y,z]],w)-\beta([y,[x,z]],w)\\
+    &=\beta([y,z],[w,x])-\beta([x,z],[w,y]).
+ \end{aligned}
+\]
+В первой тройке метки \(a,b-a,-b\), во второй \(-a,a+b,-b\), так что применение (4) допустимо. Перестановка пар \((x,y)\leftrightarrow(z,w)\) сохраняет правую часть. В первом слагаемом меняются местами аргументы \(\beta\), во втором обе скобки меняют знак. Следовательно,
+\[
+                 \beta([[x,y],z],w)=\beta([[z,w],x],y). \tag{5}
+\]
+\newpage
+\hdr{Противоположные определители}
+Два независимых присутствующих веса \(a,b\) существуют по точности действия \(T\). По треугольности R64 выберем в \(L_a,L_b\) общие собственные векторы \(x,z\ne0\) для \(H\). По совершенству спариваний существуют \(y\in L_{-a}\), \(w\in L_{-b}\) с
+\[
+                       \beta(x,y)=\beta(z,w)=1.
+\]
+Общих собственных векторов для \(y,w\) не требуется. Поскольку \([x,y],[z,w]\in H\), по (3) получаем
+\[
+ \begin{aligned}
+ \beta([[x,y],z],w)&=\chi_b([x,y])\beta(z,w)=b(t_a)=\det(a,b),\\
+ \beta([[z,w],x],y)&=\chi_a([z,w])\beta(x,y)=a(t_b)=\det(b,a).
+ \end{aligned}
+\]
+По (5) имеем \(2\det(a,b)=0\), что невозможно в характеристике три. Следовательно, \(\sigma_T(H)=0\).
+
+\sect{Остальные импликации}
+При \(\sigma_T(H)=0\) все \(B_a=0\), откуда \(s(T)=0\) по R66. Кроме того, \(H\) действует строго треугольно и это свойство сохраняется при скобках и кубах. Значит, \(F_T\) не содержит ненулевого полупростого оператора. Обратно, из \(T\cap F_T=0\) следует \(w^q=0\) для всех \(w\in H\) по R60 и тем самым \(\sigma_T(H)=0\). Формула (1) доказана.
+
+Более того, при этих условиях все сечения \(M_a\) нильпотентны. Для однородного \(x\in L_{\pm a}\) степень \(x^q\in\ker a\) действует нулём на \(M_a\). Для \(w\in H\) имеем \(w^q=0\). Применяем градуированную лемму Энгеля R60, с. 4, к присоединённому действию на \(M_a\).
+
+\boxnote{В ветви I при каждом торе действие \(H\) на \(L\) строго треугольно и все сечения нильпотентны. При этом на общем торе активны все восемь весов по R70–R72. Их высокие степени могут действовать ненулевым образом на поперечных пространствах.}
+\src{Дополнение к шагу 11. Здесь выведена гипотеза нулевой ветви шага 6, с. 1–4. Единственность восьмимерной модели требует отдельного анализа смешанных скобок.}
+\end{document}
