@@ -1,0 +1,164 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R19}
+\newcommand{\running}{Коммутант радикала и поперечный ранг}
+\begin{document}
+\start
+\hdr{Коммутант радикала и ранг шесть}
+Работаем в условиях R18. Пусть \(\EE=\im T_\theta\subset U^\ast\), \(\dim\EE=27\), \(\rho\) — действие \(M=M_a\) на \(\EE\). Положим
+\[
+           \BB=\End_R\EE,\qquad
+           \OO=k[x,y]/(x^3,y^3),\qquad \Int(g)=[x^2y^2]g .
+\]
+Для \(g\in\ker\Int\) через \(T_g\) понимаем оператор функционала \(z\mapsto\Int(gz)\) на \(Q\). В частности, \(T_1=T_\theta\). По R18 определён оператор
+\[
+             F_g=T_g T_1^{-1}:\EE\to\EE ,
+\]
+где обратный берётся со значениями в \(V/C_V\). Все \(T_g\) обнуляют \(C_V\).
+
+\boxnote{\term{Утверждение R19.} Алгебра \(\BB\) изоморфна \(\OO\), причём \(F_g\) соответствует умножению на \(g\), а \(\EE\) свободен ранга три над \(\OO\). Следовательно, радикал действует матрицами из \(\operatorname{Mat}_3(\OO)\), и поперечный ранг \(r\) равен шести.
+
+Если \(0\ne I\subseteq\rho(R)\) и \([\rho(M),I]\subseteq I\), то \(I\) содержит единичный оператор. Это утверждение о линейных подпространствах потребуется в R20.}
+
+\sect{Восемь известных операторов}
+Из R18 по невырожденности спаривания на факторах следует, что \(g\mapsto F_g\) инъективно. Эквивариантность, инвариантность \(T_1\) и формула (5) R18 дают
+\[
+ \begin{gathered}
+    F_1=1,\qquad F_g\in\BB,\qquad
+    [\rho(w),F_g]=F_{\{\pi w,g\}}\quad(w\in M),\\
+             (F_g-g(0,0)1)\EE\subseteq J\EE .                     \tag{1}
+ \end{gathered}
+\]
+В частности, постоянный член виден в \(\EE/J\EE\). Коммутатор с \(\rho(M)\) сохраняет всю \(\BB\), поскольку \(R\) — идеал \(M\).
+\src{Из восьми линейных операторов пока не следует, что они действуют умножением. Сначала установим коммутативность всей алгебры \(\BB\).}
+\newpage
+\hdr{Пять слоёв и коммутативность}
+В обозначениях R18, с. 2–3, \(\EE/J\EE\) имеет размерность три. Действительно, она положительна, кратна трём и не больше \(27/9\) по независимости девяти мономов. Поэтому это простой модуль над \(\A/J=\operatorname{Mat}_3(k)\). Векторы
+\[
+ Q_1^iQ_2^j v_l,\quad 0\le i,j\le2,\qquad 1\le l\le3,
+\]
+для базиса \(v_l\) нулевой степени образуют весь базис \(\gr\EE\). Получаем
+\[
+\begin{array}{c|rrrrr}
+ t&0&1&2&3&4\\ \hline
+ \dim J^t\EE/J^{t+1}\EE&3&6&9&6&3\\
+ \text{число простых факторов}&1&2&3&2&1
+\end{array}
+\]
+Имеем \(J^5\EE=0\) по нильпотентности \(J\). Операторы \(P_1,P_2\) действуют на указанном базисе как частные производные по показателям \(i,j\) в силу (2) R18. В частности, их общее ядро в каждой положительной степени нулевое.
+
+\sect{Оценка размерности}
+Положим \(\BB_t=\{B\in\BB:B\EE\subseteq J^t\EE\}\). Поскольку \(B\) коммутирует с \(\A\), имеем \(\BB_t\BB_j\subseteq\BB_{t+j}\) и вложение
+\[
+ \BB_t/\BB_{t+1}\ \hookrightarrow\
+ \Hom_{\A/J}(\EE/J\EE,J^t\EE/J^{t+1}\EE).
+\]
+Следовательно, \(\dim\BB\le1+2+3+2+1=9\), а \(\BB=k1+\BB_1\).
+
+\sect{Повышение степени коммутаторов}
+Сначала \([\BB,\BB]\subseteq\BB_2\). Предположим включение в \(\BB_t\) при \(t\ge2\). Для \(B\in[\BB,\BB]\) коммутаторы \([\rho(x_i),B]\) опять лежат в \([\BB,\BB]\) по Якоби. По модулю \(J^t\EE\) на векторе \(v\in\EE\) получаем
+\[
+                   \rho(x_i)Bv=[\rho(x_i),B]v+B\rho(x_i)v
+                          \equiv0 .
+\]
+Значит, класс \(Bv\) степени \(t\) убит обоими \(P_i\). Он нулевой, так что \(B\in\BB_{t+1}\). Индукция до \(\BB_5=0\) даёт коммутативность.
+\boxnote{В частности, степень нуль коммутанта состоит из скаляров по модулю \(\BB_1\). Никакого разложения действия самого \(R\) в прямую сумму простых модулей здесь не требуется.}
+\newpage
+\hdr{Две координаты и свободный модуль}
+Положим \(X=F_x,\ Y=F_y\). Они лежат в \(\BB_1\). Для \(B\in\BB_1\) по коммутативности
+\[
+                 [\rho(w),B^3]=3 B^2[\rho(w),B]=0 .
+\]
+Модуль \(\EE\) прост над \(M'\), поэтому \(B^3\) скалярен, а по нильпотентности равен нулю. Значит, \(x\mapsto X,\ y\mapsto Y\) задаёт гомоморфизм \(\OO\to\BB\).
+
+Возьмём в \(M'\) подъёмы \(-y,x\) и обозначим их операторы на \(\EE\) через \(D_x,D_y\). По (1)
+\[
+       [D_x,X]=[D_y,Y]=1,\qquad [D_x,Y]=[D_y,X]=0 .              \tag{2}
+\]
+Их коммутаторы с многочленами от \(X,Y\) дают частные производные. Из ненулевой линейной связи между \(X^iY^j\) выберем член наибольшей суммарной степени с ненулевым коэффициентом. Применив \((\ad D_x)^i(\ad D_y)^j\), получим ненулевой скаляр \(i!j!\) при его коэффициенте и нуль на всех остальных членах. Поэтому \(\dim\BB=9\) и гомоморфизм есть изоморфизм.
+
+\sect{Свобода над \(\OO\)}
+На \(\gr\EE\) операторы \(D_x,D_y\) дают отображения степени \(-1\), а \(X,Y\) — степени \(+1\), поскольку \(X,Y\in\BB_1\). Равенства (2) верны и для этих отображений. Как на с. 3 R18, их девять мономов на каждом из трёх векторов нулевой степени дают 27 независимых классов. Поднимая базис нулевой степени в \(\EE\), получаем три свободные образующие. Таким образом,
+\[
+                 \EE\simeq\OO^3,\qquad \rho(R)\subseteq\operatorname{Mat}_3(\OO).
+\]
+
+\sect{Все восемь операторов}
+Для каждого монома \(g\in\ker\Int\) имеем \(F_g=g(X,Y)\). Для константы это (1). По индукции по степени и (1)–(2) разность имеет нулевые производные по обеим переменным, следовательно, она скалярна. Скаляр нулевой по действию на \(\EE/J\EE\). Линейность завершает доказательство.
+\src{В частности, формулы вычисляются в обычной усечённой алгебре. Факторизация по константам используется только в алгебре Ли \(Q\).}
+\newpage
+\hdr{Ранг и скалярный оператор}
+\sect{Ранг поперечного спаривания}
+Функция \(h\) из (4) R18 имеет нулевой постоянный член и ненулевую линейную часть. Дополняем её линейной формой \(t\) до системы координат. Действительно, \(h^3=t^3=0\), а замена обратима на ассоциированной градуированной алгебре по степеням \((x,y)\), так как линейные части независимы. В базисе \(h^i t^j\), \(0\le i,j\le2\), умножение на \(h\) имеет три цепочки длины три.
+
+На \(\EE\) оно имеет девять таких цепочек. Отсюда
+\[
+ 3r=\rank T_{\chi_a}=\rank F_{h/\Int(h^2)}
+       =3\cdot 6=18,\qquad \boxed{r=6}.
+\]
+Здесь \(T_1\) сюръективно на \(\EE\), поэтому переход к \(F\) сохраняет ранг. На факторе \(V/C_V\), отождествлённом с \(\EE\), ядро оператора равно \(h^2\OO^3\), а образ равен \(h\OO^3\).
+
+\sect{Инвариантное подпространство внутри радикала}
+Пусть \(0\ne I\subseteq\rho(R)\) устойчиво под \(\ad\rho(M)\). Построим ряд \(I_0=I,\ I_{j+1}=[\rho(R),I_j]\). Он убывает и обрывается по нильпотентности \(R\). Каждый член устойчив под \(\rho(M)\) по Якоби. Последний ненулевой член \(I_l\) коммутирует с \(\rho(R)\), значит, лежит в \(\BB=\OO\).
+
+В частности, \(I_l\) устойчив относительно обеих частных производных (2). Из ненулевого многочлена в нём выделим слагаемое старшей суммарной степени и продифференцируем по его показателям. Получаем ненулевую константу. Следовательно,
+\[
+                          1_{\EE}\in I_l\subseteq I.                 \tag{3}
+\]
+\boxnote{На двойственном факторе \(U/C_U\) тот же вывод следует транспонированием со сменой знака. В частности, образ ненулевого идеала сечения, содержащегося в \(R\) и действующего нетривиально на факторе, не может состоять только из нильпотентных операторов. \done}
+\src{Для (3) требуются нильпотентность радикала как алгебры Ли и устойчивость под всем сечением. Нильпотентность каждого элемента его представления не предполагается.}
+\end{document}

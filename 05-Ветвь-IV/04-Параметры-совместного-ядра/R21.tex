@@ -1,0 +1,163 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R21}
+\newcommand{\running}{Параметры совместного ядра и нулевого веса}
+\begin{document}
+\start
+\hdr{Параметры совместного ядра}
+\term{Условия.} Сохраняем обозначения и предпосылки R18–R20. Для общего двумерного тора \(T\) рассматриваем ветвь IV при \(d_*=8,\ d=3\). Пусть \(e\ne0,\ t\notin\F e\). По R19–R20 имеем \(n=9,\ r=6\), то есть формы \(B_e^e,B_e^t\) на \(L_e\times L_{-e}\) имеют ранги три и шесть. Обозначим через \(D_e\) их совместное левое ядро и через \(K_e\) левое ядро первой из них.
+
+\boxnote{\term{Утверждение R21.} Для всех независимых меток
+\[
+  (r,s,m)=(6,7,2),\qquad \dim K_e=6,\qquad \dim D_e=2.
+\]
+Выбранный тор внутренний, \(4\le\dim H\le11\). Следовательно,
+\[
+                     76\le\dim L=72+\dim H\le83 .
+\]
+Это необходимые условия. Существование простой алгебры для каждого из оставшихся значений размерности отсюда не следует.}
+
+\sect{Почему \(m\le2\)}
+Дополняем численную оценку шага 69, с. 9–10, в размерности три. На простом трёхмерном \(R_e\)-подфакторе \(W\) поперечного модуля пусть \(\N\) — образ \(R_e\). Он нильпотентен как алгебра Ли и неприводим, его центр скалярен. Абелев случай невозможен. Из предпоследнего ненулевого члена нижнего центрального ряда берём \(Y\) с \([\N,Y]=k1\), а затем \(X\) с \([X,Y]=1\). В жордановом базисе \(Y\) след на каждом диагональном блоке показывает, что его размер кратен трём. Значит, блок один.
+
+Централизатор \(Y\) в \(\N\) имеет коразмерность один, лежит в \(k[Y]\) и сохраняет собственную прямую \(kv\) оператора \(Y\). Поэтому \(\dim(kv+\N v)\le2\). Выберем линейную форму \(\eta\) с \(\eta(v)=1,\ \eta(wv)=\chi_t(w)\) для \(w\in H\cap R_e\). Требования согласованы, так как на \(W\) у \(w\) единственное собственное значение \(\chi_t(w)\). Здесь берётся поперечный модуль с весами \(t+ie\), где все три значения на \(H\cap R_e\) одинаковы.
+\src{Первые три страницы уточняют параметры спариваний. На с. 4–5 из точности действия \(M_a\) и из описания коммутанта в R19 выводятся оценки размерности.}
+\newpage
+\hdr{Что означало бы \(s=6\)}
+Для \(x\in K_e,\ y\in K_{-e}\) пишем \(xv=\eta(xv)v+\bar x\), аналогично для \(y\). По с. 1 векторы \(\bar x,\bar y\) принадлежат одной фиксированной прямой или нулю. Поэтому
+\[
+            B_e^t(x,y)=\eta(x\bar y)-\eta(y\bar x)
+\]
+есть сумма двух форм ранга не выше единицы. Итак, \(m\le2\). Как в (1) R20, \(6\le s\le7\).
+
+\sect{Пучок на шестимерном факторе}
+Предположим \(s=6\). Положим
+\[
+      E_e=L_e/D_e,\qquad J_e=K_e/D_e,\qquad
+      \omega_\xi(v,w)=\chi_\xi([v,w]),\quad \xi\in k\otimes_{\F}\G .
+\]
+Функционалы продолжены по \(k\)-линейности меток. На \(E_e\times E_{-e}\) форма \(B=\omega_t\) совершенна, \(\dim J_e=3\). Введём \(C\in\End E_e\) по правилу
+\[
+                        B(Cv,w)=\omega_e(v,w).
+\]
+Имеем \(\ker C=J_e\), а \(\im C\) — ортогонал к \(J_{-e}\) по \(B\). Пересечение этого ортогонала с \(J_e\) имеет размерность \(3-m\). Поэтому на \(E_e/J_e\) индуцированный оператор \(\bar C\) имеет ранг \(m\le2\).
+
+По Якоби обе формы инфинитезимально инвариантны под \(H\), так как \(\sigma([H,H])=0\). Значит, \(\bar C\) коммутирует с регулярной нильпотентной клеткой \(N_e\) на \(E_e/J_e=L_e/K_e\). Он полином от \(N_e\) и вырожден, следовательно, нильпотентен. Поскольку \(C J_e=0\), сам \(C\) тоже нильпотентен.
+
+\boxnote{Для \(\xi=\alpha t+\beta e\) матрица формы относительно \(B\) задаётся \(\alpha I+\beta C\). Значит, она вырождена в точности при \(\xi\in ke\). Это утверждение охватывает все метки над \(k\), включая не лежащие в \(\G\).}
+\sect{Зачем нужна единственность вырожденной метки}
+В двух соседних весах \(b,c\) получаются разные вырожденные направления \(kb,kc\). Инвариантность всех форм пучка позволит сравнить их одним и тем же оператором действия совместного ядра.
+\newpage
+\hdr{Почему совместное ядро не трёхмерно}
+Положим \(\mathfrak b=H+\sum_{a\ne0}D_a\). Это общий радикал всех форм \(\omega_\xi\) на \(L\). Действительно, весовые блоки спаривают только противоположные веса, а \([H,H]\) убивается всеми функционалами. Для \(x\in\mathfrak b\) по Якоби
+\[
+      \omega_\xi([x,v],w)+\omega_\xi(v,[x,w])=\chi_\xi([x,[v,w]])=0.
+\]
+Поэтому \(\mathfrak b\) — подалгебра и формы на \(L/\mathfrak b=\bigoplus E_e\) инвариантны.
+
+\sect{Разные собственные значения}
+Для независимых \(a,b\) положим \(c=a+b\). Возьмём базис \(\xi,\eta\) пространства меток над \(k\) с \(\xi\notin kb\cup kc\). Для \(e=b,c\) определим \(P_e\) равенством
+\[
+                  \omega_\xi(P_e v,w)=\omega_\eta(v,w).
+\]
+По с. 2 единственное собственное значение \(\mu_e\) удовлетворяет \(\eta-\mu_e\xi\in ke\). Значения \(\mu_b,\mu_c\) различны. Для \(x\in D_a\) оператор \(X=\ad x:E_b\to E_c\) удовлетворяет \(P_cX=XP_b\), что получается переносом \(X\) на \(E_{-c}\) в обоих спариваниях. Значит, \(X=0\), поскольку \((P_b-\mu_b I)^6=0\), а \(P_c-\mu_b I\) обратим. Итак,
+\[
+                      [D_a,L_b]\subseteq D_{a+b}.                 \tag{1}
+\]
+
+\sect{Возвращение к стабилизатору из R20}
+Для \(w\in[D_a,L_{-a}]\) и независимого \(b\) по (1) и Якоби
+\[
+     [w,L_b]\subseteq[D_a,L_{b-a}]+[L_{-a},D_{a+b}]\subseteq D_b .
+\]
+Поэтому \(w\) действует нулём на \(L_b/K_b\). Действие \(\pi_b H\) на этом пространстве точно, так как \(I,N_b\) независимы. Получаем \(w\in R_b\) и \(\theta_b(w)=0\). Спаривание \(\theta_b([L_a,L_{-a}])\) невырождено по R20. Отсюда \(D_a=0\), вопреки \(\dim D_a=9-6=3\).
+
+\boxnote{Итак, \(s=7\), \(\ell=s-3=4\), \(m\ge2\ell-r=2\), откуда \(m=2\). Совместное ядро двумерно.}
+\newpage
+\hdr{Тор и нижняя оценка для \(H\)}
+\sect{Какие операторы уже лежат в \(L\)}
+Фиксируем \(a,b\) из R18 и \(\EE=V\) через \(T_\theta\). По R20 действие \(\rho\) сечения \(M_a\) на \(\EE\) точно. Радикал действует нетривиально, поскольку его простой подфактор имеет размерность три. Применим (3) R19 к \(I=\rho(R_a)\). Получим \(z\in R_a\) с \(\rho(z)=1\). Для любого \(w\in M_a\) имеем \(\rho([w,z])=0\), значит, \(z\) централен в \(M_a\). На \(U\) он действует как \(-1\) по двойственности.
+
+Следовательно, \(\ad_L z\) совпадает с элементом \(T\) из \(\ker a\), имеющим значение \(1\) на \(-b\). Два различных направления дают
+\[
+              T\subseteq\ad L,\qquad H=T\oplus\HH,\quad\HH=\ker\sigma
+\]
+при отождествлении \(L=\ad L\). Здесь \(\sigma\) тождественно на \(T\). Для каждого \(a\) также \(\theta_a(T)=0\), поскольку на \(L_a/K_a\) тор действует скалярно, а в образе \(H\) нескалярным направлением служит регулярная клетка.
+
+\sect{Два независимых функционала}
+Пусть \(a,b\) независимы. Тогда \(\theta_a\) и \(\theta_b\) на \(\HH\) линейно независимы. Иначе существовала бы ненулевая комбинация, равная нулю на \(H\). Оба функционала ненулевые на \(H\), поскольку \(\pi_a H,\pi_b H\) содержат внешнее направление соответствующего сечения. На \(H_b=[L_b,L_{-b}]\) имеем \(\theta_b=0\), тогда как \(\theta_a\) на \(H_b\) даёт спаривание ранга девять по R20. Это исключает зависимость.
+
+\boxnote{Получили \(\dim\HH\ge2\) и \(\dim H\ge4\). Для верхней оценки используем точность действия на \(V\) и трёхмерный слой модуля из R19.}
+\src{Утверждение о внутренности относится к выбранному двумерному тору. Замкнутость всей алгебры \(L\) относительно кубов в доказательстве не требуется.}
+\newpage
+\hdr{Верхняя оценка для \(H\)}
+Пусть \(R_0=H\cap R_a\), \(\dim H=\dim R_0+2\). По R19 имеем \(\EE=\OO^3\) и \(\rho(R_a)\subseteq\operatorname{Mat}_3(\OO)\). Обозначим \(\mathfrak m=(x,y)\). Подпространство \(\mathfrak m\EE\) совпадает с \(J\EE\), так как первое содержится во втором по (1) R19 и оба имеют коразмерность три. Поэтому вычисление матриц в начале координат даёт образ \(\N\) радикала на простом трёхмерном модуле \(\EE/\mathfrak m\EE\), как на с. 1.
+
+Как на с. 1, \(\N\subseteq kX+k[Y]\) имеет размерность не выше четырёх. Образ \(R_0\) собственный в \(\N\), поскольку \(R_0\) действует треугольно и на подфакторе, а \(\N\) действует неприводимо. Итак, его размерность не больше трёх.
+
+\sect{Один дополнительный коммутатор}
+Пусть \(h\) — функция из R18, с ненулевой линейной частью. Выберем \(v\in L_{\epsilon a}\) так, чтобы \(\{\pi_a v,h\}(0)\ne0\). Такой выбор возможен, поскольку \(S=kh+S_++S_-\) и одна из скобок с \(x,y\) имеет ненулевую константу. Возьмём подъём \(u\in H\) функции \(h\) из \(T\) с \(a(u)=1\). Он существует по действию на \(L_a/K_a\) и с. 4. Утверждаем, что отображение
+\[
+     R_0\to\operatorname{Mat}_3(k)\oplus K_{\epsilon a},\qquad
+                w\mapsto\big(\rho(w)(0),[v,w]\big)
+\]
+инъективно. Для \(w\) в ядре матрица \(B=\rho(w)\) коммутирует с \(\rho(u),\rho(v)\). По (1) R19 эти два оператора в свободном базисе имеют вид \(D_f+A_f\), где \(D_f=\{f,-\}\) действует покоординатно, \(A_f\) — матрица над \(\OO\), \(f=h,\pi_a v\). Действительно, после вычитания \(D_f\) оператор коммутирует с умножениями на \(x,y\).
+
+Если \(B\ne0\), его младшая однородная часть \(B_j\) имеет степень \(j>0\). В равенствах \(D_f B+[A_f,B]=0\) часть степени \(j-1\) означает, что \(B_j\) убивается двумя независимыми постоянными производными. Их независимость следует из \(\{\pi_a v,h\}(0)\ne0\). Это невозможно, так как показатели мономов меньше трёх. Значит, \(B=0\), а по точности \(w=0\).
+
+\boxnote{Итак, \(\dim R_0\le3+6=9,\ \dim H\le11\). В частности, размерность 77 потребовала бы \(\dim H=5\). Вопрос о её реализации остаётся открытым. \done}
+\end{document}

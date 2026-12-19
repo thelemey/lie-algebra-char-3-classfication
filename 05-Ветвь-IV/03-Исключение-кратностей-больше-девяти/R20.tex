@@ -1,0 +1,156 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R20}
+\newcommand{\running}{Исключение кратностей больше девяти}
+\begin{document}
+\start
+\hdr{Почему кратность равна девяти}
+\boxnote{\term{Утверждение R20.} В ветви IV при \(d_*=8,\ d=3\) и предпосылках R18 имеем
+\[
+             \boxed{n=9},\qquad \dim L=72+\dim H .
+\]
+Для каждого направления общего тора ненулевой функционал \(\theta_a\) на \(M_a/M_a^\prime\), поднятый на \(M_a\) и продолженный нулём на поперечных весах, имеет стабилизатор в \(L\), равный \(M_a\). Оба поперечных модуля просты над \(M'_a\).}
+
+Здесь \(M_a^\prime\) означает прообраз \(S\) при \(\pi_a:M_a\to Q_a\), как в R18. Используем разложение \(L=M_a\oplus U\oplus V\) и ядра \(C_U,C_V\) из R18. Пишем \(M=M_a\). Принадлежность к ядру эквивалентна условию, что скобки со всей противоположной тройкой весов лежат в \(R_a\).
+\sect{Численная подготовка}
+Для \(e\ne0\) и независимого \(t\) напомним обозначения шага 69, с. 4
+\[
+\begin{aligned}
+ B_e^t(v,w)&=\chi_t([v,w]),\qquad v\in L_e,\ w\in L_{-e},\\
+ K_e&=\ker_{\rm left}B_e^e=R_e\cap L_e,\quad D_e=K_e\cap\ker_{\rm left}B_e^t,\\
+ s&=\codim_{L_e}D_e,\qquad \ell=s-3=\rank B_e^t|_{K_e\times L_{-e}},\\
+ m&=\rank B_e^t|_{K_e\times K_{-e}},\qquad r=\rank B_e^t=6 .
+\end{aligned}
+\]
+Здесь \(r\) вычислен в R19. С обеих сторон ранги ограничений на одно ядро равны \(\ell\). По шагу 69, с. 9–10, \(m\le 2\lfloor\log_3 d\rfloor=2\). Для полноты при \(d=3\) эта оценка также выведена в R21.
+
+В матрице \(B_e^t\) выделим блок \(K_e\times K_{-e}\) и выберем в нём \(m\) опорных пар строк и столбцов. После их исключения внутренний блок нулевой. Два оставшихся смежных блока имеют ранг \(\ell-m\) каждый и дают независимые вклады. Поэтому
+\[
+   2\ell-m\le r\le s,\qquad 6\le s\le7,\qquad s-r\le1.             \tag{1}
+\]
+\sect{Куда попадает ядро поперечного спаривания}
+Фиксируем \(a,b\) из R18. Пишем \(C=C_U+C_V,\ C_e=C\cap L_e\) для \(e\notin\F a\). По R18 имеем \(C_e\subseteq\ker_{\rm left}B_e^a\). Проекция последнего ядра в \(L_e/K_e\) имеет размерность \(s-r\), значит, образ \(C_e\) не более чем одномерен.
+\newpage
+\hdr{Скобки двух противоположных ядер}
+\sect{Проверка нулевого веса}
+Оба ядра \(C_U,C_V\) устойчивы под \(M\), в частности под \(H\). На \(L_e/K_e\) действие \(H\) содержит регулярную нильпотентную клетку \(N_e\) размера три. На противоположной стороне клетка \(N_{-e}\) сопряжена к \(-N_e\) относительно совершенной формы \(B_e^e\). Это следует из Якоби и \(\chi_e([H,H])=0\) при выборе одного подъёма нильпотентного элемента сечения \(M_e\).
+
+По (1) проекция \(C_e\) лежит в \(\ker N_e=\im N_e^2\), а противоположная в \(\ker N_{-e}\). Эти прямые ортогональны. Поэтому
+\[
+        \chi_e([C_e,C_{-e}])=0,\qquad \chi_a([C_e,C_{-e}])=0 .
+\]
+Второе равенство следует из определения \(C_e\) для направления \(a\). Метки независимы, и при \(\HH=\ker\sigma\) получаем
+\[
+                  [C_U,C_V]\cap H\ \subseteq\ \HH.              \tag{2}
+\]
+Действительно, нулевая компонента суммы скобок получается только из противоположных весов, так как оба ядра градуированы.
+
+\sect{Переход от нулевого веса ко всему идеалу}
+Пусть \(I=[C_U,C_V]\). По R18 имеем \(I\subseteq R_a\), и \(I\) есть идеал \(M\) по Якоби. На \(\EE=V/C_V\) образ \(I\) устойчив под действием \(M\). Если он ненулевой, по (3) R19 некоторый \(w\in I\) действует единичным оператором. Переход к нулевой компоненте \(w_0\in I\cap H\) сохраняет это действие, поскольку операторы весов \(a,-a\) переводят каждый вес в другой.
+
+Но \(w_0\in\HH\) по (2). На всех трёх весах \(V\) он действует нильпотентно, а потому и на факторе. Получено противоречие. Итак,
+\[
+                 [C_U,C_V]\ \text{убивает }V/C_V\text{ и }U/C_U .   \tag{3}
+\]
+Второй фактор двойствен первому по \(T_\theta\).
+\src{Вывод (3) использует структуру действия радикала из R19. Из нильпотентности на одном нулевом весе сама по себе тривиальность всего идеала не следует.}
+\newpage
+\hdr{Стабилизатор и два поперечных действия}
+Продолжим \(\theta=\theta_a\) нулём вне \(M\). Тогда его коприсоединённый стабилизатор есть
+\[
+ \FF=\{x\in L:\theta([x,L])=0\}=M+C_U+C_V .
+\]
+Равенство следует из \(\theta([M,M])=0\), градуировки и R18. По Якоби это подалгебра. Рассмотрим на \(L/\FF=A+B\), где \(A=U/C_U,\ B=V/C_V\), представление \(\rho_0\) этой подалгебры. Градуировка относительно \(\ker a\) даёт
+\[
+ \rho_0(C_U)A\subseteq B,\quad \rho_0(C_U)B=0,\qquad
+ \rho_0(C_V)B\subseteq A,\quad \rho_0(C_V)A=0 .
+\]
+По (3) операторы из \(\rho_0(C_U)\) и \(\rho_0(C_V)\) коммутируют. Их произведения в обоих порядках нулевые, так как они действуют на разных диагональных блоках. Если \(\rho_0(C_U)A\ne0\), этот образ совпадает с \(B\) по \(M'\)-устойчивости и простоте. Тогда \(\rho_0(C_V)B=0\). Значит, хотя бы одно действие нулевое.
+
+\sect{Почему действия исчезают одновременно}
+При выборе общего тора уточним его по рангам
+\[
+  \dim\big(([C_U,U]+C_V)/C_V\big)
+\]
+для всех независимых упорядоченных пар \(a,b\). Это допустимо после фиксации предыдущих рангов. Действительно, \([M,M]\subset M'\), а образ \([M,M]\) в \(Q\) равен \(S\). При этом \(R\) вычисляется по \(K_{\pm a}\) и ядру действия \(H\) на \(L_a/K_a\). Поэтому \(M'=R+[M,M]\), и вся конструкция использует ядра и образы постоянного ранга на картах миноров.
+
+Ранги постоянны на орбитах \(\mathrm{SL}_2(\F)\) по аргументу шага 69, с. 3. Напомним его на следующей странице. В частности, \(-I\) меняет \((a,b)\) на \((-a,-b)\). Сечение и прямая \(k\theta\) сохраняются, а \(U,V\) меняются местами. Оба ранга равны, значит, оба нулевые. Получили
+\[
+                     [C_U,U]\subseteq C_V,\qquad
+                     [C_V,V]\subseteq C_U .                     \tag{4}
+\]
+\src{Одного совпадения размерностей \(C_U,C_V\) было бы недостаточно. Симметрия применяется к рангам самих действий.}
+\newpage
+\hdr{Перенос рангов и последнее применение Якоби}
+\sect{Уточнение общего тора}
+Для каждого нового набора сначала максимизируем сумму рангов на открытом множестве с зафиксированными предыдущими максимумами. Сумма не зависит от выбора торального базиса. По шагу 11, с. 3–5, достаточно неприводимой компоненты базисов, представляющей каждый тор. Когда в семействе через такую общую точку ранги не уменьшаются, максимальность суммы заставляет их оставаться покоординатно равными исходным.
+
+Для активного \(v\in L_{\epsilon a}\) нормируем \(v^q=z\). В формуле R18, с. 4, при \(\tau=0,1\) получаем базисы \((u,z)\) и \((u+\epsilon z,z)\) одного тора. В семействе через эти две точки в окрестности каждой сохраняются все достигнутые ранги по отдельности. Открытые множества параметров пересекаются, поэтому наборы на концах совпадают. Два независимых активных направления шага 69 дают две элементарные замены. В базисе соответствующих направлений их степени дают обе группы элементарных сдвигов, порождающие \(\mathrm{SL}_2(\F)\). Это доказывает требуемый перенос в (4).
+
+\sect{Идеал в исходной алгебре}
+Пусть \(I_0\) — ядро действия \(M\) на \(A+B\). Это идеал \(M\). Для \(c\in C_U,\ v\in V,\ u\in U\) по Якоби
+\[
+       [[c,v],u]=[[c,u],v]+[c,[v,u]]\in C_U .
+\]
+Первое слагаемое лежит там по двум включениям (4), второе по \(M\)-устойчивости. Значит, \([c,v]\in M\) убивает \(A\), а по двойственности и \(B\). Перестановка \(U,V\) даёт
+\[
+             [C_U,V]+[C_V,U]\subseteq I_0 .
+\]
+По определению \([I_0,U]\subseteq C_U,\ [I_0,V]\subseteq C_V\). Вместе с (4) и устойчивостью под \(M\) это доказывает, что \(I_0+C_U+C_V\) — идеал \(L\). Он собственный, поскольку \(A\ne0\). По простоте \(L\) все три слагаемых нулевые.
+
+\boxnote{По R18 теперь \(3n=\dim U=\dim V=27\), то есть \(n=9\). Кроме того, \(M\) действует точно на каждом поперечном модуле. Утверждение о стабилизаторе следует из формулы для \(\FF\) на с. 3. \done}
+\end{document}
