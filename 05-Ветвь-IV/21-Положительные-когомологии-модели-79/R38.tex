@@ -1,0 +1,146 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R38}
+\newcommand{\running}{Положительные когомологии модели размерности 79}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\begin{document}
+\start
+\hdr{Положительные когомологии \(G_{79}\)}
+Пусть \(\g=G_{79}\) из R37. Используем обычные когомологии алгебры Ли с коэффициентами в присоединённом модуле. Индекс \(j\) означает повышение целой степени на \(j\).
+
+\boxnote{\term{Утверждение R38.} Для \(j>0\) выполнено
+\[
+ \dim H^2_j(\g,\g)=
+ \begin{cases}
+ 4,& j=2,\\
+ 1,& j=5,\\
+ 0,&\text{иначе}.
+ \end{cases}
+\]
+Все классы имеют вес нуль. В R39 четыре координаты степени два записаны в виде матрицы \(M\), а пятая координата обозначена через \(\lambda\).}
+
+\sect{Положительные степени}
+Выбор линейного расщепления фильтрации при \(\gr L\simeq\g\) переносит её на \(F_i=\bigoplus_{r\ge i}\g_r\). Полагаем \(F_i=\g\) при \(i\le-1\) и \(F_i=0\) при \(i>3\). Любая фильтрованная скобка с заданной градуированной частью имеет вид
+\[
+ [x,y]'=\{x,y\}_0+\sum_{j=1}^5\varphi_j(x,y),
+ \qquad \varphi_j(\g_r,\g_s)\subseteq\g_{r+s+j}.
+\]
+Максимальное повышение равно \(3-(-1)-(-1)=5\). Требования однородности поправок по весам нет.
+
+\sect{Дифференциалы}
+Пишем \(C^m_j\) для знакопеременных коцепей арности \(m\), повышающих сумму степеней на \(j\). Скобки справа в следующих формулах берутся в \(\g\).
+\[
+ \begin{aligned}
+ \partial f(x,y)&=[f(x),y]+[x,f(y)]-f([x,y]),\\
+ J\varphi(x,y,z)&=\cyc\big([\varphi(x,y),z]+\varphi([x,y],z)\big).
+ \end{aligned}                                                    \tag{1}
+\]
+Здесь \(J\) — линейная часть Якоби. Операторы дают комплекс \(C^1_j\to C^2_j\to C^3_j\). Равенство \(J\partial=0\) получается также переносом скобки посредством \(1+\varepsilon f\) при \(\varepsilon^2=0\).
+\newpage
+\hdr{Сведение к конечным матрицам}
+Коцепь веса \(\gamma\in\G\) переводит однородные по весу входы в вес, равный сумме входных плюс \(\gamma\). Оба оператора (1) сохраняют вес. Элементы \(p,q\) степени нуль задают диагональные внутренние дифференцирования.
+
+Если \(J\varphi=0\) и \(\gamma\ne0\), возьмём \(t\in kp+kq\) с \(\gamma(t)\ne0\) и положим \(f(x)=\varphi(t,x)\). Из \(J\varphi(t,x,y)=0\) следует
+\[
+ \partial f(x,y)=[t,\varphi(x,y)]-\varphi([t,x],y)-\varphi(x,[t,y])
+                =\gamma(t)\varphi(x,y).
+\]
+Следовательно, достаточно подкомплекса веса нуль. Для кограниц это следует проекцией первообразной на вес нуль. Тот же аргумент для дифференцирования \(D\) ненулевого веса даёт \(\gamma(t)D=-\ad D(t)\).
+
+\sect{Столбцы и строки}
+Пусть \(b_i\) — мономы R37 с весами \(w_i\) и степенями \(h_i\), а \([b_i,b_l]=\sum_t A_{il}^t b_t\). Столбцы \(C^m_{j,0}\) индексируем наборами
+\[
+ (i_1,\dots,i_m;k),\qquad i_1<\cdots<i_m,\quad
+ w_k=\sum_\nu w_{i_\nu},\quad h_k=j+\sum_\nu h_{i_\nu}.
+\]
+Для \(i<l\) и выходного индекса \(k\) первая матрица действует по правилу
+\[
+             \sum_t(f_i^t A_{tl}^k-f_l^t A_{ti}^k-A_{il}^t f_t^k).
+\]
+Для тройки \(i<l<m\) и выхода \(k\) вторая даёт
+\[
+                 \cyc\sum_t(A_{il}^t u_{tm}^k+u_{il}^t A_{tm}^k).
+\]
+Входы коцепи \(u\) переставляются со знаком, на повторах ставится нуль. Недопустимые индексы считаются нулевыми. Получены в точности две матрицы программы R43.
+
+\src{Вычисление ведётся над \(\F\). Ранги не меняются при расширении до \(k\) по критерию миноров. Все значения на упорядоченных наборах берутся напрямую, без деления на факториал.}
+\newpage
+\hdr{Ранги и порядок устранения членов}
+В таблице \(c_m=\dim C^m_{j,0}\). Последний столбец равен \(c_2-\rank J-\rank\partial\).
+\[
+ \begin{array}{c|rrr|rr|r}
+ j&c_1&c_2&c_3&\rank\partial&\rank J&\dim H^2_j\\ \hline
+ 1&140&3335&52086&137&3198&0\\
+ 2&84&1786&26084&80&1702&4\\
+ 3&32&700&10208&31&669&0\\
+ 4&8&184&2936&8&176&0\\
+ 5&0&24&560&0&23&1
+ \end{array}
+\]
+Ранги получены исключением Гаусса в R43. При \(j>5\) имеем \(C^2_j=0\). Это доказывает R38. Заодно получаем в положительных степенях \(\dim H^1_2=2\), а все остальные \(H^1_j\) равны нулю. Действительно, из \(c_1-\rank\partial\) вычитаем размерность \(\g_{j,0}\), то есть \(3,2,0,0,0\) соответственно. Центр нулевой по простоте.
+
+\sect{Переход к полной скобке}
+При переносе по \(P=1+f_j\), \(f_j\in C^1_j,\ j>0\), член порядка \(j\) меняется на \(\varphi_j+\partial f_j\), а меньшие порядки остаются прежними. Обратимость \(P\) следует из нильпотентности \(f_j\). Если две скобки совпадают до порядка \(j-1\) включительно, разность сумм Якоби порядка \(j\) равна
+\[
+                         J(\varphi_j-\psi_j).
+\]
+В самом деле, парные произведения положительных поправок в этом порядке определяются уже совпадающими членами.
+
+\boxnote{Отсюда можно убрать первый порядок. После выбора представителя класса второго порядка третий порядок также устраняется. В четвёртом порядке требуется решить неоднородное уравнение с правой частью, квадратичной по \(\varphi_2\). Равенство \(H^2_4=0\) гарантирует единственность решения с точностью до кограницы только при его существовании. В R39 вычисляется само препятствие.}
+\done
+\end{document}

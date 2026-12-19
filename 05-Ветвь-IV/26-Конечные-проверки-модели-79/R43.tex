@@ -1,0 +1,516 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R43}
+\newcommand{\running}{Конечные проверки модели размерности 79}
+\begin{document}
+\start
+\hdr{Базис и исключение Гаусса}
+Десять блоков выполняются подряд командой из PLAN.md в одном процессе Python 3.10 или новее с включёнными проверками. Внешние пакеты не нужны. Ключи словарей задают индексы ненулевых коэффициентов. Операции выполняются в \(\F\).
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+from itertools import product, combinations
+if not __debug__: raise RuntimeError("Enable assertions")
+W=list(product(range(3),repeat=2))
+def plus(*v):
+    return tuple(sum(u)%3 for u in zip(*v))
+def put(d,i,x):
+    x=(d.get(i,0)+x)%3
+    if x: d[i]=x
+    else: d.pop(i,None)
+def add(d,x,row):
+    for i,c in row.items(): put(d,i,x*c)
+def rank(rows):
+    P={}
+    for row in rows:
+        t=row.copy()
+        while t:
+            i=max(t)
+            c=t[i]
+            if i not in P:
+                P[i]={j:c*v%3 for j,v in t.items()}
+                break
+            add(t,-c,P[i])
+    return len(P)
+
+def model(full=False):
+    return sorted([(s,x,y) for s in W for x,y in W
+                  if any(s) or 0<x+y<4 or full and x+y==4],
+                  key=lambda z:sum(z[1:]))
+def bracket(i,j):
+    a,x,y=B[i]
+    b,z,v=B[j]
+    s=plus(a,b)
+    out={}
+    for r,t,c in [(x+z-1,y+v,x*b[0]-z*a[0]),
+                  (x+z,y+v-1,y*b[1]-v*a[1])]:
+        if (s,r,t) in T: put(out,T[s,r,t],c)
+    return out
+def cycle(i,j,k):
+    return [(i,j,k),(j,k,i),(k,i,j)]
+\end{verbatim}
+}
+
+\src{Ненулевой ведущий коэффициент равен своему обратному. Функция \texttt{bracket} использует (1) R37 для мономов \(U^a p^x q^y\) и \(U^b p^z q^v\). Отсутствие результата в словаре \texttt{T} отвечает усечению или проекции.}
+\newpage
+\hdr{Слои, свёртки и порождение}
+Сначала берём \(G_{79}\), затем \(G_{80}\). Списки \texttt{L} и \texttt{D} группируют индексы соответственно по весу и степени или только по степени. В \texttt{slot} складываются веса и степени входов, затем степень увеличивается на \texttt{d}.
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+def setup(full):
+    global B,I,T,w,h,L,D,A
+    B=model(full)
+    I=range(len(B))
+    T={b:i for i,b in enumerate(B)}
+    w=[b[0] for b in B]
+    h=[x+y-1 for s,x,y in B]
+    L={(s,r):[i for i in I if (w[i],h[i])==(s,r)]
+       for s in W for r in range(-1,4)}
+    D={r:[i for i in I if h[i]==r] for r in range(-1,4)}
+    A={(i,j):bracket(i,j) for i in I for j in I}
+def slot(u,d=0):
+    return L.get((plus(*(w[i] for i in u)),sum(h[i] for i in u)+d),[])
+for full in (False,True):
+    setup(full)
+    sizes=[len(D[r]) for r in D]
+    assert sizes==[8,18,27,18,8+full]
+    for i,j in product(I,repeat=2):
+        test=A[i,j].copy()
+        add(test,1,A[j,i])
+        assert not test and A[i,j].keys()<=set(slot((i,j)))
+    for r in range(4):
+        rows=[{(j,k):x for j in D[-1] for k,x in A[i,j].items()}
+              for i in D[r]]
+        assert rank(rows)==len(D[r])
+    pairs=[(-1,1),(-1,2),(-1,3),(1,1),(1,2)]
+    dims=[rank(A[i,j] for i in D[r] for j in D[s]) for r,s in pairs]
+    assert dims==[18,27,18,18,8]
+    print("Layers",sizes,"brackets",dims)
+\end{verbatim}
+}
+
+\src{Проверяются знакопеременность и однородность, инъективность свёрток с отрицательной частью и размерности образов пяти скобок из R37. В обоих случаях последний список равен \((18,27,18,18,8)\). После цикла остаётся полная модель для вычисления верхних границ.}
+\newpage
+\hdr{Верхние границы для символов}
+Индекс \((i,t)\) задаёт коэффициент при \(b_t\) в \(F(e_i)\) на с. 2 R37. Сначала накладывается симметрия. При \(r=2\) проверяется тройная свёртка в нулевом весе либо та же свёртка для \(F_z\) при противоположном весе \(z\).
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+def upper(r,s):
+    R=[]
+    for i,j in combinations(D[-1],2):
+        v={}
+        for a,b,e in [(i,j,1),(j,i,-1)]:
+            for t in L.get((plus(s,w[a]),r-1),[]):
+                for k,x in A[t,b].items():
+                    put(v.setdefault(k,{}),(a,t),e*x)
+        R.extend(v.values())
+    if r==2 and not any(s):
+        for i in D[-1]:
+            j=L[plus(w[i],w[i]),-1][0]
+            row={}
+            for t in L[w[i],1]:
+                for k,x in A[t,i].items():
+                    put(row,(i,t),x*A[k,j].get(i,0))
+            R.append(row)
+    if r==2 and any(s):
+        for g in L[plus(s,s),0]:
+            for i in D[-1]:
+                j=L[plus(w[i],w[i]),-1][0]
+                row={}
+                for t in L.get((plus(s,w[i]),1),[]):
+                    for z,x in A[g,t].items():
+                        for k,y in A[z,i].items():
+                            put(row,(i,t),x*y*A[k,j].get(i,0))
+                for u,x in A[g,i].items():
+                    for t in L[w[i],1]:
+                        for k,y in A[t,i].items():
+                            put(row,(u,t),-x*y*A[k,j].get(i,0))
+                R.append(row)
+    dim=sum(len(L.get((plus(s,w[i]),r-1),[])) for i in D[-1])
+    return dim-rank(R)
+for r,a,b in [(1,3,3),(2,2,2),(3,1,1),(4,0,0)]:
+    result=[upper(r,s) for s in W]
+    assert result==[a]+[b]*8
+    print("upper",r,result)
+setup(False)
+\end{verbatim}
+}
+
+\src{Девять значений для каждого слоя соответствуют всем весам, начиная с нулевого. После расчёта возвращаемся к модели размерности 79.}
+\newpage
+\hdr{Матрицы комплекса коцепей}
+Следующие функции строят строки двух матриц (1) R38 в весе нуль. Ключи \texttt{row} имеют последний индекс выхода. Порядок входов строго возрастающий. Знаки при перестановках учитываются в строке. Проверяется принадлежность всех ключей списку столбцов.
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+def basis(m,d):
+    for u in combinations(I,m):
+        for t in slot(u,d): yield (*u,t)
+def first(Y,d):
+    for i,j,k in Y:
+        row={}
+        for t,x in A[i,j].items(): put(row,(t,k),-x)
+        for a,b,e in [(i,j,1),(j,i,-1)]:
+            for t in slot((a,),d):
+                put(row,(a,t),e*A[t,b].get(k,0))
+        yield row
+def second(Z,d):
+    for i,j,k,l in Z:
+        row={}
+        for a,b,c in cycle(i,j,k):
+            for t,x in A[a,b].items():
+                if t<c: put(row,(t,c,l),x)
+                if c<t: put(row,(c,t,l),-x)
+            for t in slot((a,b),d):
+                y=A[t,c].get(l,0)
+                if a<b: put(row,(a,b,t),y)
+                if b<a: put(row,(b,a,t),-y)
+        yield row
+def check(rows,keys):
+    keys=set(keys)
+    for row in rows:
+        assert row.keys()<=keys
+        yield row
+for d in range(1,6):
+    X,Y,Z=[list(basis(m,d)) for m in (1,2,3)]
+    p=rank(check(first(Y,d),X))
+    q=rank(check(second(Z,d),Y))
+    print(d,len(X),len(Y),len(Z),p,q,len(Y)-p-q)
+\end{verbatim}
+}
+
+\src{В каждой из пяти строк выводятся степень, размеры трёх пространств коцепей, ранги двух дифференциалов и размерность \(H^2_j\). Последний столбец должен равняться \(0,4,0,0,1\).}
+\newpage
+\hdr{Дополнительный столбец Якоби}
+Для \(\epsilon(\{f,g\}_0)\) требуется нулевой суммарный вес и ровно одна степень по \(p,q\) у двух входов вместе. Два монома в цикле по \((r,l,q)\) представляют скобку \(\{p^2q^2,h\}_0\) из (6) R39.
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+def defect(i,j,k):
+    row={}
+    for a,b,c in cycle(i,j,k):
+        s,x,y=B[a]
+        t,z,v=B[b]
+        u,m,n=B[c]
+        if any(plus(s,t)) or x+y+z+v!=1: continue
+        scalar=x*t[0]-z*s[0]+y*t[1]-v*s[1]
+        for r,l,q in [(1+m,2+n,2*u[0]),(2+m,1+n,2*u[1])]:
+            if (u,r,l) in T: put(row,T[u,r,l],scalar*q)
+    return row
+Z=list(basis(3,4))
+U=list(second(Z,4))
+for row,(i,j,k,l) in zip(U,Z):
+    put(row,(100,),defect(i,j,k).get(l,0))
+assert rank(U)==177
+print("Obstruction",rank(U))
+def jacobi(C,det):
+    count=0
+    for i,j,k in combinations(I,3):
+        value={}
+        for u,v,r in cycle(i,j,k):
+            for l,x in C[u,v].items():
+                add(value,x,C[l,r])
+        if det: add(value,-det,defect(i,j,k))
+        assert not value
+        count+=1
+    return count
+\end{verbatim}
+}
+
+\src{Столбец \((100,)\) добавлен к \(J\) четвёртого порядка и отличается от всех его тройных индексов. Ранг возрастает с 176 до 177. Функция \texttt{jacobi} сравнивает фактическую сумму с \(\det M\cdot\mathcal D\) на всех тройках различных индексов. Этого достаточно по знакопеременности. Её вызовы даны на с. 8.}
+\newpage
+\hdr{Полная таблица деформации}
+Входные числа \((a,b,c,d,e)\) — элементы \(M\) по строкам и параметр \(\lambda=e\). Функция \texttt{lift} строит \(\sigma\) из R39, а \texttt{term} проектирует результат. В цикле по \(m,n\) последовательно учитываются \(I,-N,N^2\). Последнее слагаемое вносит \(\lambda\Xi\).
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+def deformed(a,b,c,d,e):
+    top=((0,0),2,2)
+    def lift(i):
+        s,x,y=B[i]
+        m=0 if any(s) else {(0,2):a,(2,0):d}.get((x,y),0)
+        return [(B[i],1)]+([(top,-m)] if m else [])
+    def table(i,j):
+        row={}
+        for (s,x,y),f in lift(i):
+            for (t,z,v),g in lift(j):
+                h=plus(s,t)
+                def term(r,l,k):
+                    if (h,r,l) in T: put(row,T[h,r,l],f*g*k)
+                for m in (0,1):
+                    r=x+z-(m==0)
+                    l=y+v-(m==1)
+                    for n in (0,1):
+                        k=((x,y)[m]*t[n]-(z,v)[m]*s[n])
+                        if m==n: term(r,l,k)
+                        mat=((a,b),(c,d))
+                        term(r+2*(n==0),l+2*(n==1),-mat[m][n]*k)
+                        term(r+2,l+2,mat[m][1-n]*mat[1-n][n]*k)
+                term(x+z+2,y+v+2,e*(s[0]*t[1]-s[1]*t[0]))
+        return row
+    C={(i,j):table(i,j) for i in I for j in I}
+    for i,j in product(I,repeat=2):
+        test=C[i,j].copy()
+        add(test,1,C[j,i])
+        assert not test
+        extra=C[i,j].copy()
+        add(extra,-1,A[i,j])
+        for k in extra:
+            assert h[k]-h[i]-h[j] in (2,4,5)
+            assert w[k]==plus(w[i],w[j])
+    return C
+\end{verbatim}
+}
+
+\src{Для \(N^2\) остаётся только промежуточный индекс \(1-n\), иначе получился бы четвёртый показатель одной переменной. Проверяются вес и возможные порядки разности скобок.}
+\newpage
+\hdr{Кубы присоединённых операторов}
+Столбцы кодируют матрицы \((\ad b_i)^n\). Сначала выделяем базис \(\ad L\), затем приводим кубы по нему. Список \texttt{R} представляет \(\kappa\) из R41. Исключение с сохранением коэффициентов даёт базис \texttt{K} ядра.
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+def invariants(C):
+    P={}
+    def reduce_column(col,insert=False):
+        for r in sorted(P,reverse=True):
+            if r in col: add(col,-col[r],P[r])
+        if col and insert:
+            r=max(col)
+            P[r]={j:x*col[r]%3 for j,x in col.items()}
+        return col
+    def column(i,n):
+        out={}
+        for j in I:
+            v={j:1}
+            for step in range(n):
+                y={}
+                for l,c in v.items(): add(y,c,C[i,l])
+                v=y
+            for k,c in v.items(): put(out,(j,k),c)
+        return out
+    for i in I: reduce_column(column(i,1),True)
+    assert len(P)==79
+    R=[reduce_column(column(i,3)) for i in I]
+    piv={}
+    K=[]
+    for i,r in enumerate(R):
+        v,z=r.copy(),{i:1}
+        while v:
+            a=max(v)
+            c=v[a]
+            if a not in piv:
+                piv[a]=({j:c*x%3 for j,x in v.items()},
+                        {j:c*x%3 for j,x in z.items()})
+                break
+            col,row=piv[a]
+            add(v,-c,col)
+            add(z,-c,row)
+        if not v: K.append(z)
+    def equations():
+        for z in K:
+            eq={}
+            for i in I:
+                for j,v in z.items():
+                    for l,y in C[i,j].items():
+                        for a,x in R[l].items():
+                            put(eq.setdefault(a,{}),i,v*y*x)
+            yield from eq.values()
+    return (79+rank(R),rank([R[i] for i in I if h[i]>=0]),
+            79-rank(equations()))
+\end{verbatim}
+}
+
+\src{Все коэффициенты из \(\F\), поэтому найденный базис ядра сохраняется для полулинейного отображения над \(k\). Уравнения \(\kappa([z,K])=0\) решаются по кубам координат \(z\).}
+\newpage
+\hdr{Представители и спаривания}
+Первые четыре строки — таблица R40. Далее идут контрольные случаи \(\Delta=1\) и \(\Delta=0\) с ненулевой \(\lambda\) в последнем. Ответы для первых четырёх — \(\dim P_L,\dim\kappa(F_0),\dim N_L(K)\). По R41 к \(\ad L\) достаточно добавить первые кубы.
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+cases=[(0,0,0,0,0),(0,0,0,0,1),(1,0,0,0,0),
+       (0,1,0,0,0),(1,0,0,1,0),(2,1,1,2,2)]
+answers=[(79,0,79),(81,0,72),(81,1,71),(81,1,72)]
+for l,m in enumerate(cases):
+    a,b,c,d,e=m
+    C=deformed(*m)
+    print(m,"triples",jacobi(C,a*d-b*c))
+    if l<4:
+        ans=invariants(C)
+        print("Invariants",ans)
+        assert ans==answers[l]
+def pairing(a,b):
+    U=[i for i in I if w[i]==a]
+    V=[i for i in I if w[i]==plus(a,a)]
+    x=T[(0,0),1,0]
+    y=T[(0,0),0,1]
+    def form(i,j,v):
+        c=A[i,j]
+        return (c.get(x,0)*v[0]+c.get(y,0)*v[1])%3
+    def rows(*vs):
+        for i in U:
+            z={}
+            for v in vs:
+                for j in V: put(z,(j,v),form(i,j,v))
+            yield z
+    assert [rank(rows(*q)) for q in [(a,),(b,),(a,b)]]==[3,4,5]
+    return 1
+pairs=[(a,b) for a,b in product(W,repeat=2)
+       if (a[0]*b[1]-a[1]*b[0])%3]
+print("Pairs",sum(pairing(a,b) for a,b in pairs))
+\end{verbatim}
+}
+
+\src{На каждой строке проверяется \(79\,079\) троек. По исходной таблице \texttt{A} проверяются три ранга спариваний R42 на всех 48 упорядоченных базисах \(\G\).}
+\newpage
+\hdr{Кубы как поля на кольце}
+Код \(t=0\) обозначает (1) R37. Для \(t=1,2\) берём поля R41. Куб дифференцирования определяется значениями на четырёх генераторах. В последних двух случаях после вычитания \(rD_1+sD_2\) остаток проверяется на принадлежность \(kZ_0\).
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+V=list(product(range(3),repeat=4))
+gens=[(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)]
+def op(f,g,t):
+    a,b,x,y=f
+    m,n,z,r=g
+    out={}
+    if t:
+        terms=[(x+z,y+r,b*m-a*n),(x+z-1,y+r-1,t*(y*z-x*r)),
+               (x+z+2,y+r-1,t*(a*r-y*m)),
+               (x+z-1,y+r+2,t*(x*n-b*z))]
+    else:
+        terms=[(x+z-1,y+r,x*m-a*z),(x+z,y+r-1,y*n-b*r)]
+    for i,j,c in terms:
+        if i in range(3) and j in range(3):
+            put(out,((a+m)%3,(b+n)%3,i,j),c)
+    return out
+def column(f,t,power):
+    col={}
+    for l,g in enumerate(gens):
+        cur={g:1}
+        for step in range(power):
+            after={}
+            for v,y in cur.items(): add(after,y,op(f,v,t))
+            cur=after
+        for v,y in cur.items(): put(col,(l,v),y)
+    return col
+base=[v for v in V if any(v) and v!=(0,0,2,2)]
+for t in (0,1,2):
+    H=[column(f,t,1) for f in base]
+    C=[column(f,t,3) for f in base]
+    assert rank(H)==79
+    if not t:
+        assert rank(H+C)==79
+    else:
+        for (a,b,x,y),col in zip(base,C):
+            if (x,y)==(0,0): r,s=b,-a
+            elif (x,y)==(0,1): r,s=t,0
+            elif (x,y)==(1,0): r,s=0,-t
+            else: r,s=0,0
+            v=col.copy()
+            for l,z in enumerate([r,s]): put(v,(l,gens[l]),-z)
+            m=v.get((2,gens[2]),0)
+            for l in (2,3): put(v,(l,gens[l]),(2*l-5)*m)
+            assert not v
+        assert rank(H+C)==81
+    print("Cubes",t,len(C),rank(H+C))
+\end{verbatim}
+}
+
+\src{Ранги объединённых списков полей и кубов равны \(79,81,81\). Этот расчёт выполнен в кольце функций независимо от присоединённых матриц на с. 7.}
+\newpage
+\hdr{Якоби по всем коэффициентам}
+По (5) R39 таблица квадратична по первым четырём параметрам и линейна по пятому без смешанных членов с ним. Восстанавливаем её коэффициенты из значений в нуле, на \(\pm e_i\) и \(e_i+e_j\). Для линейного члена используем \(-2=1\) в \(\F\).
+{\footnotesize\linespread{.94}\selectfont
+\begin{verbatim}
+def coefficients():
+    P={ij:{():v} if v else {} for ij,v in A.items()}
+    terms={():A}
+    def record(m,col):
+        terms[m]=col
+        for ij,v in col.items():
+            if v: P[ij][m]=v
+    def value(m):
+        return deformed(*(m.count(i) for i in range(5)))
+    def diff(X,Y,c):
+        Z={}
+        for ij,v in X.items():
+            z=v.copy()
+            add(z,c,Y[ij])
+            Z[ij]=z
+        return Z
+    for i in range(5):
+        a=diff(value((i,)),A,-1)
+        b=diff(value((i,i)),A,-1)
+        record((i,),diff(b,a,-1))
+        if i<4: record((i,i),diff(a,terms[i,],-1))
+    for i,j in combinations(range(4),2):
+        z=diff(value((i,j)),A,-1)
+        for t in (i,j):
+            for m in ((t,),(t,t)): z=diff(z,terms[m],-1)
+        record((i,j),z)
+    return P
+P=coefficients()
+for i,j,k in combinations(I,3):
+    R={}
+    for a,b,c in cycle(i,j,k):
+        for m,row in P[a,b].items():
+            for l,x in row.items():
+                for n,v in P[l,c].items():
+                    key=tuple(sorted(m+n))
+                    add(R.setdefault(key,{}),x,v)
+    for m,c in [((0,3),-1),((1,2),1)]:
+        add(R.setdefault(m,{}),c,defect(i,j,k))
+    assert not any(R.values())
+print("Jacobi polynomial OK",len(list(combinations(I,3))))
+\end{verbatim}
+}
+
+\src{Ключ произведения — отсортированный список индексов параметров с повторениями. После вычитания \((ad-bc)\mathcal D\) обнуляется каждый коэффициент как формальный полином. Ожидается \texttt{Jacobi polynomial OK 79079}.}
+\end{document}

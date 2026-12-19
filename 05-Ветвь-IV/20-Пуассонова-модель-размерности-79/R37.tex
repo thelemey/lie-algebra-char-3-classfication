@@ -1,0 +1,142 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R37}
+\newcommand{\running}{Пуассонова модель размерности 79}
+\newcommand{\g}{\mathfrak g}
+\begin{document}
+\start
+\hdr{Пуассонова модель размерности 79}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). В ветви IV при \(d=1\) рассмотрим стандартную фильтрацию шага 69 в случае \(\alpha=0\) и \(\dim L=79\). На с. 2 перечислены используемые предпосылки. Начиная с R38, классификация деформаций требует только фиксированной градуированной алгебры.
+
+\sect{Координаты и таблица}
+Положим \(\G=\F^2,\ U^a=X^{a_1}Y^{a_2},\ p_1=p,\ p_2=q\) и
+\[
+ \BB=k[X,Y,p,q]/(X^3-1,Y^3-1,p^3,q^3),\quad
+ D_1=X\partial_X,\quad D_2=Y\partial_Y .
+\]
+На \(\BB\) берём скобку
+\[
+ \{f,g\}_0=\sum_{i=1}^2\bigl(\partial_{p_i} f\, D_i g-D_i f\,\partial_{p_i}g\bigr).
+                                                               \tag{1}
+\]
+Все четыре дифференцирования коммутируют. При раскрытии Якоби члены со второй производной попарно сокращаются. В факторе \(G_{80}=\BB/k1\) по центральной прямой вес монома \(U^a p^i q^j\) равен \(a\), степень равна \(i+j-1\). Вес складывается в \(\G\), степень в \(\mathbb Z\).
+
+Обозначим \(P=p^2q^2\), а через \(\tau(f)\) — коэффициент при \(U^0P\). Все \(D_i,\partial_{p_i}\) имеют образ в \(\ker\tau\). Перенос производных в (1) даёт \(\tau(\{f,g\}_0)=0\). Поэтому можно удалить ещё и старшую прямую веса нуль.
+
+\boxnote{\term{Утверждение R37.} При условиях с. 2 имеем
+\[
+   \gr L\simeq\g=G_{79}=(\ker\tau)/k1,\qquad
+   \begin{array}{c|rrrrr}
+   r&-1&0&1&2&3\\ \hline
+   \dim\g_r&8&18&27&18&8
+   \end{array}
+\]
+Алгебра \(\g\) проста. В (1) берём все 81 моном, кроме \(1,P\), и отбрасываем константу в результате. Как алгебра без градуировки это простая гамильтонова алгебра \(H(4;\mathbf 1)^{(2)}\).}
+\newpage
+\hdr{Восстановление по действию и символам}
+Пусть \(\mathfrak l=\gr L\) транзитивна, градуирована по \(\G\) и по целым числам начиная с \(-1\). Это означает, в частности, что однородный элемент неотрицательной степени, коммутирующий с \(\mathfrak l_{-1}\), равен нулю. Используем следующие данные шага 69, с. 7, 21–24, формулы (6), (7).
+\begin{itemize}
+\item \(A=\mathfrak l_{-1}=\bigoplus_{a\ne0}ke_a\), где \(e_a=U^a\bmod k1\), \(e_0=0\).
+\item Нулевая степень действует в точности операторами \(e_b\mapsto \xi(b)e_{a+b}\), \(\xi\in(k^2)^*,\ a\in\G\). В (1) им отвечают \(U^a(\xi_1p+\xi_2q)\).
+\item Для \(u\in\mathfrak l_2\) веса нуль имеем \([[[u,e_a],e_a],e_{-a}]=0\) при \(a\ne0\).
+\end{itemize}
+В \(G_{80}\) последнее условие следует из \((a_1\partial_p+a_2\partial_q)^3=0\). Действительно, скобки справа с \(e_b\) дифференцируют по направлению \(b\) и умножают на \(U^b\). Потерянные константы не влияют на следующую производную.
+
+\sect{Верхняя граница}
+По индукции вложим предыдущий слой в \((G_{80})_{r-1}\). Для \(u\) степени \(r\ge1\) и веса \(s\) рассмотрим инъективное по \(u\) соответствие \(u\mapsto F\), \(F(e)=[u,e]\). В силу Якоби
+\[
+ F:A\to (G_{80})_{r-1},\qquad [F(e_i),e_j]=[F(e_j),e_i].
+\]
+В степени два и весе нуль добавляем третье условие. При \(r=2,\ s\ne0\) применяем его к \(F_z(e)=[z,F(e)]-F([z,e])\) для каждого \(z\) степени нуль веса \(-s\). Это свёртка элемента \([z,u]\).
+
+Решение этих линейных систем в R43 даёт следующие границы.
+\[
+ \begin{array}{c|rrr}
+ r & s=0 &\text{каждый }s\ne0 &\text{всего}\\ \hline
+ 1&3&3&27\\2&2&2&18\\3&1&1&9\\4&0&0&0
+ \end{array}
+\]
+Свёртки в \(G_{80}\) достигают границ по проверке их рангов в R43. Поэтому каждый \(F\) единственным образом представляется элементом \(G_{80}\), а формула для \(F_z\) сплетает действия нулевой степени. Дальнейшие слои нулевые по транзитивности.
+\newpage
+\hdr{Какая прямая исчезает}
+Вложения сохраняют скобку. Для пары неотрицательных степеней достаточно сравнить свёртки с \(e\in A\) по формуле
+\[
+            [[u,v],e]=[u,[v,e]]-[v,[u,e]] .
+\]
+Справа сумма степеней уменьшается. Начало индукции обеспечено определением свёрток и действием нулевого слоя.
+
+\sect{Дефицит размерности один}
+В \(G_{80}\) обозначим слои через \(B_r\). Непосредственно по (1) в R43 вычислены ранги оболочек скобок.
+\[
+ \begin{array}{c|rrrrr}
+ (i,j)&(-1,1)&(-1,2)&(-1,3)&(1,1)&(1,2)\\ \hline
+ \dim[B_i,B_j]&18&27&18&18&8\\
+ \dim[\g_i,\g_j]&18&27&18&18&8
+ \end{array}
+\]
+При \(\dim\mathfrak l=79\) лишь один слой имеет дефект один. Если бы это был первый, он заполнился бы скобкой \([A,B_2]\). Если бы второй, его заполнила бы \([B_1,B_1]\). Значит, отсутствует ровно одна прямая третьего слоя. Скобка \([B_1,B_2]\) лежит в \(\ker\tau/k1\) и имеет размерность восемь. Она и определяет весь оставшийся слой.
+
+\sect{Простота}
+Пусть \(I\) — ненулевой идеал в \(\g\). Понижая старшую компоненту ненулевого элемента последовательными скобками с \(A\), получаем ненулевой элемент \(I\cap A\) по транзитивности. Выделим некоторый \(e_b\) действием коммутирующих диагональных операторов \(\ad p,\ad q\). Формула нулевой степени при \(\xi(b)=1\) даёт все \(e_c,\ c\ne0\). По второй строке рангов получаем слои \(0,1,2\), затем \(3\). Значит, \(I=\g\).
+
+\sect{Гамильтоновы координаты}
+Положим \(x=X-1,\ y=Y-1,\ u=p/X,\ v=q/Y\). Тогда все четыре куба равны нулю и
+\[
+      (dX/X)\wedge dp+(dY/Y)\wedge dq=dx\wedge du+dy\wedge dv .
+\]
+В этих координатах (1) стандартна. Отображение \(f\mapsto\{f,-\}_0\) имеет ядро \(k1\). У гамильтоновых полей из всех функций коммутант равен \(\g\) по простоте и условию \(\tau=0\). У всех полей, сохраняющих форму, коммутаторы гамильтоновы по формуле Картана. Отсюда их второй коммутант равен \(\g\), что объясняет обозначение \(H(4;\mathbf 1)^{(2)}\). \done
+\end{document}

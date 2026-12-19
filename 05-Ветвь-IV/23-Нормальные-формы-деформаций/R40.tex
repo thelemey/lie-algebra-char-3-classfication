@@ -1,0 +1,157 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R40}
+\newcommand{\running}{Нормальные формы фильтрованных деформаций}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\om}{\omega}
+\newcommand{\fr}[1]{#1^{[3]}}
+\begin{document}
+\start
+\hdr{Четыре фильтрованных класса}
+Пусть \(L(M,\lambda)\) обозначает (3) R39 при \(\det M=0\). Сначала опишем замены, действующие на параметры. Различие полученных представителей будет доказано в R41 внутренними инвариантами алгебры и её фильтрации.
+
+\boxnote{\term{Теорема R40.} С точностью до фильтрованного изоморфизма список состоит из четырёх строк. Буквой \(E_{ij}\) обозначена матричная единица.
+\[
+ \begin{array}{c|l|cc}
+     &\text{условие}& M_{\rm норм}&\lambda_{\rm норм}\\ \hline
+ 1 & M=0,\ \lambda=0&0&0\\
+ 2 & M=0,\ \lambda\ne0&0&1\\
+ 3 & \rank M=1,\ \tr M\ne0&E_{11}&0\\
+ 4 & \rank M=1,\ \tr M=0&E_{12}&0
+ \end{array}
+\]
+Если требуется тождество на \(\gr\), то \(M\) сохраняется. При \(M=0\) сохраняется и \(\lambda\), а при \(M\ne0\) параметр \(\lambda\) можно устранить.}
+
+\sect{Какие замены допускаются}
+Для произвольной невырожденной замкнутой формы \(\om\) на \(\BB\) рассмотрим
+\[
+  \mathcal L(\om)=\{f\in\BB:f\om^2\text{ точна}\}/k1
+\]
+при условии точности \(\om^2\). Для форм R39 это условие есть \(\Delta=0\). Как показано там, скобка задаётся гамильтоновыми полями. Если \(\om'=c^{-1}\phi^*\om\), где \(c\in k^\times\) и \(\phi^*\) — замена координат, то \(f\mapsto c^{-1}\phi^* f\) индуцирует изоморфизм \(\mathcal L(\om)\to\mathcal L(\om')\). Действительно, обратная форма при этом умножается на \(c\), а точность переносится заменой.
+
+Пишем \(x=(X-1,Y-1)^t,\ u=(p/X,q/Y)^t\). Сохраняющие идеал \(I=(u_1,u_2)=(p,q)\) замены сохраняют и фильтрацию функций по \(I^{r+1}\) с переходом к фактору по константам. В (3) R39 подъём \(\sigma\) и проекция \(\pi\) сохраняют эту фильтрацию. В этих координатах \(\om_0=\sum_i dx_i\wedge du_i\).
+\newpage
+\hdr{Классы дифференциальных форм}
+Для усечённого кольца по переменным \(z_i^3=0\) когомологии комплекса дифференциальных форм образуют внешнюю алгебру на
+\[
+                         \eta(z_i)=[z_i^2\,dz_i].
+\]
+В одной переменной это видно по производным \(1,z,z^2\). Комплекс распадается в сумму двух одномерных представителей когомологий и двух пар, в которых дифференциал обратим. При тензорном умножении комплексов слагаемые с такой парой стягиваемы. Это даёт утверждение для любого числа переменных.
+
+Если \(f\) не имеет постоянного члена и \(f=\sum a_i z_i\bmod (z)^2\), то
+\[
+                         [f^2df]=\sum_i a_i^3\eta(z_i).            \tag{1}
+\]
+Действительно, форма замкнута, а коэффициент при \(\eta(z_i)\) можно прочитать, зануляя все остальные переменные. Поэтому на когомологиях действие замены определяется покомпонентными кубами линейной части. В частности, \([dX/X]=\eta(x_1)\), \([p^2dp]=\eta(u_1)\), и аналогично для второй пары.
+
+\sect{Два варианта выпрямления}
+В полной степени присвоим всем \(z_i,dz_i\) вес один. Две замкнутые формы с одинаковой невырожденной постоянной частью и одинаковым классом когомологий связаны заменой с тождественной линейной частью. Докажем это одновременно с нужным фильтрованным вариантом.
+
+В фильтрованном варианте веса \(x_i,dx_i\) равны нулю, веса \(u_i,du_i\) равны единице. У обеих форм младший член \(\om_0\) веса один, вес два отсутствует, классы когомологий совпадают. Требуется замена, тождественная на \(\gr\) и на линейных частях.
+
+\sect{Один шаг}
+Пусть первая разность имеет вес \(m\). Она точна по совпадению классов и однородности \(d\). Выберем первообразную \(\beta\) того же веса. Для общей начальной формы \(\om_*\) решим \(\iota_V\om_*=\beta\), беря разность в порядке «целевая минус текущая». Тогда замена \(z_i\mapsto z_i+V(z_i)\) даёт приращение \(d\beta\) в весе \(m\).
+\newpage
+\hdr{Фильтрованные замены координат}
+Действительно, вклад первого порядка от подстановки равен \(\mathcal L_V\om_*=d\iota_V\om_*\). В полной степени \(m\ge3\), компоненты \(V\) имеют степень \(m-1\). В фильтрованном случае \(m\ge3\) и
+\[
+                       V(x_i)\in I^{m-1},\qquad V(u_i)\in I^m .
+\]
+Во всех случаях \(V\) повышает вес. Два вхождения поправки или её действие на старшие члены имеют вес больше \(m\). Переменные остаются в максимальном идеале, их кубы равны нулю, а линейная часть замены тождественна. Следовательно, подстановка обратима и по (1) не меняет класс. Повторяем до исчерпания весов. Это доказывает оба варианта без применения экспоненты.
+
+\sect{Действие на параметры}
+В базисе когомологий \(\xi_i=\eta(x_i),\ \zeta_i=\eta(u_i)\) имеем
+\[
+              [\om_{M,\lambda}]
+               =\sum M_{ij}\xi_i\wedge\zeta_j
+                       +\lambda\zeta_1\wedge\zeta_2 .              \tag{2}
+\]
+Сама форма в координатах \(x,u\) состоит из \(\om_0\) и членов весов три и шесть. Например, \(p^2dp\) имеет вес три, а в \(P\,dp\wedge dq\) слагаемые с дополнительным множителем \(p\) или \(q\) исчезают. Поэтому можно заменить форму на любую другую с таким же классом, началом \(\om_0\) и без веса два.
+
+Пусть \(A\in\operatorname{GL}_2(k)\), \(c\ne0\). Подставим \(x\mapsto Ax,\ u\mapsto c A^{-t}u\) и разделим форму на \(c\). Начало сохраняется. По (1)–(2) новые параметры после выпрямления имеют вид
+\[
+  M'=c^2 C M C^{-1},\qquad \lambda'=c^5(\det A)^{-3}\lambda,
+                 \qquad C=(A^{[3]})^t,                             \tag{3}
+\]
+где \(A^{[3]}\) означает покомпонентное возведение в куб. Любая обратимая \(C\) получается таким способом, поскольку \(k\) алгебраически замкнуто.
+
+\src{Вычисления в этой работе относятся к когомологиям дифференциальных форм на \(\BB\). Когомологии алгебры Ли, обеспечивающие полноту семейства, вычислены отдельно в R38.}
+\newpage
+\hdr{Устранение пятого порядка}
+Возьмём симметрическую матрицу \(S\) и выполним сдвиг
+\[
+                          x\longmapsto x+Su,\qquad u\longmapsto u.
+\]
+Он сохраняет \(\om_0\) и тождествен на градуированной алгебре. Члены выше первого веса остаются веса не меньше трёх. По (1)–(2) с последующим фильтрованным выпрямлением \(M\) не меняется, а параметр пятого порядка переходит в
+\[
+         \lambda'=\lambda+(S^{[3]}M)_{12}-(S^{[3]}M)_{21}.         \tag{4}
+\]
+При \(M=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\) добавка равна \(bS_{11}^3+(d-a)S_{12}^3-cS_{22}^3\). Она тождественно равна нулю только для скалярной матрицы. Ненулевая матрица ранга один скалярной быть не может. Следовательно, при таком \(M\) можно положить \(\lambda'=0\).
+
+\sect{Список представителей}
+При ранге один и ненулевом следе собственные значения равны \(0,\tr M\) и различны. По (3) можно перейти к \(E_{11}\), выбрав \(c^2\tr M=1\). При нулевом следе \(M^2=0\), и сопряжением получаем \(E_{12}\). При \(M=0\) формула (3) нормирует ненулевое значение \(\lambda\) до единицы. В R41 доказано, что четыре строки таблицы попарно различны.
+
+\sect{При фиксированном отождествлении с \(\gr\)}
+Пусть \(P=1+f_1+f_2+\cdots\) переносит одну нормальную скобку (5) R39 в другую, причём \(f_j\) повышает степень на \(j\). По первому порядку \(f_1\) есть дифференцирование \(\mu_0\). По второму порядку разность равна
+\[
+           \partial f_2+[f_1(-),f_1(-)]_0
+                         =\partial(f_2-\tfrac12 f_1^2).
+\]
+Второе равенство следует из двукратного правила Лейбница. Независимость классов R39 влечёт \(M'=M\).
+
+При \(M=0\) имеем \(P^{-1}\Xi(P-,P-)=\Xi\) по максимальной степени. Поэтому изменение \(\lambda\) на \(\lambda'\) перенесло бы также \(\mu_0\) в \(\mu_0+(\lambda'-\lambda)\Xi\). При ненулевой разности это невозможно по разным торальным рангам в R41. При \(M\ne0\) уже достаточно (4). \done
+\end{document}
