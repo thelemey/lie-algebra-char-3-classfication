@@ -1,0 +1,154 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R44}
+\newcommand{\running}{Градуированная модель размерности 80 и её когомологии}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\begin{document}
+\start
+\hdr{Старшая прямая в размерности 80}
+Поле \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). В ветви IV при \(d=1,\ \alpha=0\) используем стандартную фильтрацию шага 69 и предпосылки R37, с. 2. Сначала восстановим \(\gr L\) при \(\dim L=80\). Результаты о деформациях относятся ко всем фильтрованным алгебрам с указанной \(\gr L\).
+
+\sect{Восстановление}
+Пусть \(\G=\F^2,\ U^a=X^{a_1}Y^{a_2},\ p_1=p,\ p_2=q\). Возьмём
+\[
+  \BB=k[X,Y,p,q]/(X^3-1,Y^3-1,p^3,q^3),\qquad
+  D_1=X\partial_X,\quad D_2=Y\partial_Y .
+\]
+В факторе по константам как алгебре Ли положим
+\[
+ \g=G_{80}=\BB/k1,\qquad
+ \{f,g\}_0=\sum_i(\partial_{p_i} f\,D_i g-D_i f\,\partial_{p_i}g).
+                                                               \tag{1}
+\]
+Моном \(U^a p^i q^j\) имеет вес \(a\) и степень \(i+j-1\). Остаются все мономы, кроме \(1\), в том числе \(P=p^2q^2\) веса нуль. Степень нуль действует на \(e_b=U^b\bmod k1\) операторами \(e_b\mapsto \xi(b)e_{a+b}\), \(e_0=0\).
+
+При транзитивности, этом действии и условии (7) шага 69 на тройную свёртку R37, с. 2–3, даёт вложение \(\gr L\hookrightarrow G_{80}\). В доказательстве вложения размерность 79 не использовалась. По расчёту R43 верхние границы заполнены, так как
+\[
+             8+18+27+18+9=80 .
+\]
+Отсюда \(\gr L\simeq G_{80}\). В нулевом весе размерность восемь, в каждом ненулевом — девять.
+
+\boxnote{Пусть \(\tau(f)=[U^0P]f\). В R37 установлена простота \(S=G_{79}=\ker\tau/k1\). По переносу производных \(\tau(\{f,g\}_0)=0\), поэтому
+\[
+                    [\g,\g]=S,\qquad \g=S\oplus kP
+\]
+как разложение пространств. В R46 выясняется, когда \(S\) поднимается до идеала после деформации.}
+\newpage
+\hdr{Положительные степени комплекса}
+Пишем \(F_i=\bigoplus_{r\ge i}\g_r\), с \(F_i=\g\) при \(i\le-1\) и \(F_i=0\) при \(i>3\). На функциях \(F_i\) — образ \((p,q)^{i+1}\) при \(i\ge-1\). Любое линейное расщепление фильтрации записывает скобку в виде
+\[
+                    \mu=\mu_0+\varphi_1+\cdots+\varphi_5 ,
+\]
+где \(\mu_0\) задана в (1), а \(\varphi_j\) повышает сумму степеней на \(j\). Предел пять достигается только при входах степеней \(-1,-1\) и выходе степени три. Сохранение весов деформированной скобкой не предполагается.
+
+\sect{Сведение к весу нуль}
+Обозначим через \(C^m_j\) знакопеременные коцепи арности \(m\) и повышения \(j\) со значениями в \(\g\), через \(C^m_{j,0}\) их часть веса нуль. Берём обычные когомологии Ли с присоединёнными коэффициентами. В исходной скобке пишем
+\[
+ \begin{aligned}
+ \partial f(x,y)&=[f(x),y]+[x,f(y)]-f([x,y]),\\
+ J\varphi(x,y,z)&=\cyc\big([\varphi(x,y),z]+\varphi([x,y],z)\big).
+ \end{aligned}                                                    \tag{2}
+\]
+Операторы (2) сохраняют веса и степени, \(J\partial=0\). Для коцикла \(\varphi\) веса \(\gamma\ne0\) выберем \(t\in kp+kq\) с \(\gamma(t)\ne0\). Из \(J\varphi(t,x,y)=0\) следует
+\[
+             \partial(\varphi(t,-))=\gamma(t)\varphi .
+\]
+Значит, достаточно считать в весе нуль, как в R38. Кограницы этого веса также получаются проекцией первообразной на нулевой вес.
+
+\sect{Индексы матриц}
+Для мономиального базиса \((b_i)\) с весами \(w_i\) и степенями \(h_i\) берём столбцы
+\[
+ (i_1,\ldots,i_m;l),\qquad i_1<\cdots<i_m,\quad
+ w_l=\sum_\nu w_{i_\nu},\quad h_l=j+\sum_\nu h_{i_\nu}.
+\]
+Здесь \(P\) допускается как вход и как выход. В частности, в \(C^2_{5,0}\) при противоположных весах выход может быть именно \(P\). Ранги с удалённой старшей прямой для этого комплекса неприменимы.
+\newpage
+\hdr{Ранги и сравнение скобок}
+В R49 по (1)–(2) построены матрицы \(\partial:C^1_{j,0}\to C^2_{j,0}\) и \(J:C^2_{j,0}\to C^3_{j,0}\). Приведём размеры \(c_i=\dim C^i_{j,0}\) и ранги. Все коэффициенты лежат в \(\F\), поэтому ранги сохраняются над \(k\) по минорам.
+\[
+ \begin{array}{c|rrr|rr|r}
+ j&c_1&c_2&c_3&\rank\partial&\rank J&c_2-\rank\partial-\rank J\\ \hline
+ 1&142&3426&53854&139&3287&0\\
+ 2&87&1856&27195&83&1769&4\\
+ 3&34&741&10792&33&708&0\\
+ 4&8&200&3156&8&192&0\\
+ 5&0&28&616&0&27&1
+ \end{array}
+\]
+
+\boxnote{\term{Утверждение R44.} Для \(j>0\) имеем
+\[
+ \dim H^2_j(\g,\g)=
+ \begin{cases}
+ 4,&j=2,\\
+ 1,&j=5,\\
+ 0,&\text{иначе}.
+ \end{cases}
+\]
+В степенях \(j>5\) нулевы уже \(C^2_j\). Числа для \(H^2\) совпали с R38, но в четвёртом порядке ранг \(J\) равен \(192\) вместо \(176\). Условия продолжения коциклов проверяются в R45.}
+
+\sect{Замены с тождественным действием на \(\gr\)}
+Пусть \(f_j\in C^1_j\) при \(j>0\). Перенос скобки посредством \(Q=1+f_j\) даёт
+\[
+            Q^{-1}\mu(Qx,Qy)=\mu(x,y)+\partial f_j(x,y)
+                          +\text{члены порядка выше }j .
+\]
+Обратимость следует из нильпотентности \(f_j\). Если две скобки Ли уже совпадают до порядка \(j-1\) включительно, разность членов порядка \(j\) лежит в \(\ker J\). Действительно, в разности тождеств Якоби сокращаются все произведения двух положительных поправок в этом порядке. Значит, при \(H^2_j=0\) можно согласовать и порядок \(j\).
+
+\src{Конечный расчёт положительных когомологий в R49 использует все тройки входов с допустимой степенью выхода. Переход к фильтрованным скобкам не требует деления на факториалы.}
+\end{document}

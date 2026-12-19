@@ -1,0 +1,143 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R46}
+\newcommand{\running}{Подъём идеала размерности 79 и критерий простоты}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\om}{\omega}
+\begin{document}
+\start
+\hdr{Когда поднимается идеал \(G_{79}\)}
+Пусть \(L=L(M,\lambda)=\BB/k1\) с формой \(\om\) и скобкой из R45. Пишем \(S=G_{79}\subset\gr L=G_{80}\). Под подъёмом понимаем идеал \(I\) в \(L\) с \(\gr I=S\) при индуцированной фильтрации.
+
+\boxnote{\term{Теорема R46.} При \(\Delta=\det M=0\) подъём существует и единственен. Это простой идеал \(I=[L,L]\) размерности 79. При \(\Delta\ne0\) алгебра \(L\) проста. Параметр \(\lambda\) на этот критерий не влияет.}
+
+\sect{Функционал объёма}
+Работаем сначала до факторизации. Положим
+\[
+  \tau(f)=[U^0p^2q^2]f,\quad
+  \rho=1+ap^2+dq^2+\Delta p^2q^2,\quad \ell(f)=\tau(\rho f).
+\]
+Как в R39, с. 2, \(\ell(f)\) с точностью до ненулевого множителя есть коэффициент верхнего монома формы \(f\om^2\) в нильпотентных переменных \(X-1,Y-1,p,q\). Гамильтоновы поля сохраняют \(\om\), откуда
+\[
+      \{f,g\}\om^2=\mathcal L_{H_f}(g\om^2)=d\iota_{H_f}(g\om^2).
+\]
+Поэтому \(\ell(\{f,g\})=0\). Кроме того,
+\[
+                     \ell(P)=1,\qquad \ell(1)=\Delta .
+\]
+
+\sect{Все скобки в кольце}
+Спаривание \((f,g)=\ell(fg)\) невырождено. Для \(\tau\) двойственным к \(U^s p^i q^j\) служит \(U^{-s}p^{2-i}q^{2-j}\), а умножение на \(\rho\) обратимо. По правилу Лейбница
+\[
+                 \ell(h\{f,g\})=-\ell(g\{f,h\}).
+\]
+Следовательно, ортогональное дополнение линейной оболочки всех скобок есть центр пуассоновой алгебры. Он равен \(k1\), так как из \(H_h=0\) следует \(dh=0\), а в усечённом кольце это означает постоянство. Итак,
+\[
+                    \{\BB,\BB\}=\ker\ell,\qquad \dim\ker\ell=80 ,
+\]
+где фигурные скобки пространств означают линейную оболочку.
+\newpage
+\hdr{Критерий простоты}
+Пусть \(\pi:\BB\to L\) — факторизация по константам. По предыдущей странице
+\[
+ [L,L]=\pi(\ker\ell),\qquad
+ \dim [L,L]=
+ \begin{cases}
+ 79,&\Delta=0,\\
+ 80,&\Delta\ne0.
+ \end{cases}                                                       \tag{1}
+\]
+В первом случае \(1\in\ker\ell\). Во втором у каждого класса есть единственный представитель в \(\ker\ell\), получаемый вычитанием \(\ell(f)/\Delta\).
+
+\sect{Ограничение на все идеалы}
+В \(\g=G_{80}\) централизатор \(S\) равен нулю. Действительно, \(S\) содержит классы \(X,Y,p,q\) и их квадратов. Если \(f\bmod k1\) централизует \(S\), то \(H_f(z)\) и \(2zH_f(z)\) постоянны для каждого из этих четырёх генераторов \(z\). Значит, \(H_f(z)=0\), откуда \(f\in k1\).
+
+Пусть \(J\ne0\) — идеал в \(\g\). При \(J\cap S=0\) имеем \([J,S]=0\), что невозможно. По простоте \(S\) из R37 получаем \(S\subseteq J\). Таким образом, единственный ненулевой собственный идеал в \(\g\) есть \(S\).
+
+Для любого идеала \(I\) в \(L\) пространства \(I\cap F_i\) дают идеал \(\gr I\) в \(\gr L\) с \(\dim\gr I=\dim I\). Поэтому всякий ненулевой собственный идеал имеет размерность 79 и \(\gr I=S\). Фактор по нему одномерен, так что \(I\supseteq[L,L]\).
+
+\boxnote{Если \(\Delta\ne0\), по (1) такой идеал невозможен. Если \(\Delta=0\), он равен \([L,L]\). Сам \([L,L]\) в этом случае прост, поскольку его градуированная алгебра \(S\) проста и каждый его идеал также допускает индуцированную фильтрацию.}
+\done
+
+\sect{Что меняется при переходе к 80 мономам}
+Один и тот же определитель в R39 измерял дефект проекции на 79 мономов. Здесь он равен значению функционала объёма на константе. Ненулевое значение делает образ коммутанта после факторизации полным.
+\newpage
+\hdr{Подъём и исходное подпространство}
+При \(\Delta=0\) формула идеала в координатах R45 имеет вид
+\[
+ I=\left\{ f\bmod k1:
+          [U^0P]f+a[U^0q^2]f+d[U^0p^2]f=0\right\}.                \tag{2}
+\]
+В ней коэффициент при \(1\) произволен. Возьмём \(V\) с мономиальным базисом R37, исключив \(1,P\). Тогда
+\[
+                     \sigma:V\longrightarrow I,\qquad
+                     f\longmapsto f-\ell(f)P\bmod k1
+\]
+есть линейный фильтрованный изоморфизм. Он тождествен на градуированных слоях. Обратная проекция отбрасывает \(1,P\). Перенос скобки на \(V\) даёт ровно (3) R39 с теми же \(M,\lambda\). Таким образом, все деформации R39 возникают как коммутанты в размерности 80.
+
+\sect{Три разных условия}
+\begin{enumerate}
+\item Подъём \(G_{79}\) до идеала существует ровно при \(\Delta=0\).
+\item Сама линейная оболочка 79 прежних мономов в базисе R45 является идеалом ровно при \(\Delta=0,\ a=d=0\). Это следует из (2) и единственности идеала. Условие зависит от выбранного расщепления фильтрации.
+\item Полученный идеал изоморфен исходной алгебре \(G_{79}\) даже без фильтрации ровно при \(M=0,\lambda=0\). Во всех остальных случаях с \(\Delta=0\) по R41 абсолютный торальный ранг идеала равен трём.
+\end{enumerate}
+
+\sect{Примеры}
+Для \(M=E_{11}\) в идеале вместо \(q^2\) лежит \(q^2-P\), а класс \(q^2\) в идеал не входит. Для \(M=E_{12}\) прежнее подпространство остаётся идеалом с изменённой скобкой. Наконец, при \(M=I_2\) имеем \(\ell(1)=1\) и никакого подъёма нет.
+
+\src{При фиксированной \(\gr L\) отсутствие подъёма уже равносильно простоте. Торальный ранг всей 80-мерной алгебры устанавливается в R47.}
+\end{document}

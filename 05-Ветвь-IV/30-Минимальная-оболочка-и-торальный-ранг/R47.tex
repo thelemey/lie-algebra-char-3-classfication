@@ -1,0 +1,169 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 05 \enspace / \enspace Ветвь IV \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}{R47}
+\newcommand{\running}{Минимальная оболочка и абсолютный торальный ранг}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\om}{\omega}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\mm}{\mathfrak m}
+\begin{document}
+\start
+\hdr{Ранг 80-мерных деформаций}
+Для алгебры \(L=L(M,\lambda)\) из R45 обозначим через \(P_L\) минимальную \(3\)-оболочку присоединённой алгебры и через \(\TR(L)\) максимальную размерность тора в ней.
+
+\boxnote{\term{Теорема R47.} Для всех значений параметров выполнено
+\[
+ \begin{array}{l|rrr}
+ \text{условие}&\dim[L,L]&\dim P_L&\TR(L)\\ \hline
+ M=0,\ \lambda=0&79&80&2\\
+ \det M=0,\ (M,\lambda)\ne(0,0)&79&82&3\\
+ \det M\ne0&80&84&4
+ \end{array}
+\]
+В частности, любая простая деформация \(G_{80}\) имеет ранг четыре.}
+
+\sect{Оболочка в алгебре полей}
+Алгебра \(L\) реализуется всеми гамильтоновыми полями \(H_f\), поскольку ядро \(f\mapsto H_f\) равно \(k1\). В \(\Der_k\BB\) замкнём их относительно скобок и кубов. Полученные поля сохраняют \(\om\), так как \(\mathcal L_Z^3=\mathcal L_{Z^3}\) на функциях, их дифференциалах и произведениях. Всякое сохраняющее форму поле удовлетворяет \([Z,H_f]=H_{Zf}\).
+
+Действие полученной оболочки на \(L\) инъективно. Если \(Z\) централизует \(L\), то \(Zf\) константа для каждого \(f\). Применяя это к четырём генераторам и их квадратам, получаем \(Z=0\). Так как \((\ad Z)^3=\ad Z^3\), образ действия есть ровно \(P_L\).
+
+\sect{Смена координат}
+Пишем \(z=(x_1,x_2,u_1,u_2)^t=(X-1,Y-1,p/X,q/Y)^t\). Это четыре переменные с нулевыми кубами. По R40, с. 2–3, замкнутая невырожденная форма с точностью до замены, тождественной на линейных частях, определяется постоянной частью и классом когомологий дифференциальных форм. Если \(\om'=c^{-1}\phi^*\om\), то \(f\mapsto c^{-1}\phi^*f\) индуцирует изоморфизм на всех функциях по модулю констант. Для вычисления ранга можно использовать замены без сохранения фильтрации.
+\newpage
+\hdr{Размеры 80 и 82 для оболочки}
+Обозначим \(\eta(z_i)=[z_i^2 dz_i]\). В базисах \(dz_i(0)\) и \(\eta(z_i)\) матрицы постоянной части и класса формы равны
+\[
+ J=\begin{pmatrix}0&I\\-I&0\end{pmatrix},\qquad
+ C=\begin{pmatrix}0&M\\-M^t&\lambda E\end{pmatrix},
+ \qquad E=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.                  \tag{1}
+\]
+Матрица \(C\) здесь записана непосредственно в базисе когомологий, без извлечения кубического корня. При \(\Delta=0\) её ранг равен нулю или двум.
+
+\sect{Исходная модель}
+При \(M=0,\lambda=0\) берём \(L=G_{79}+kP\) по R44. Кубы полей из \(G_{79}\) лежат в \(G_{79}\) по R41. Дополнительное поле \(H_P\) повышает степень по \(p,q\) на три, поэтому \(H_P^3=0\). Формула
+\[
+                 (Z+W)^3=Z^3+W^3+[Z,[Z,W]]+[W,[W,Z]]
+\]
+даёт \(P_L=L\). Поля \(D_1,D_2\) образуют базис тора. Форма точна, поэтому верхняя граница два со с. 4 R41 применима ко всем сохраняющим её торам.
+
+\sect{Ненулевой класс ранга два}
+При \(\Delta=0,\ (M,\lambda)\ne(0,0)\) по R41, с. 2, форма после замены и масштабирования имеет вид
+\[
+ (dX/X+u^2du)\wedge(dY/Y+v^2dv)+t^{-1}du\wedge dv,\qquad t=\pm1 ,
+\]
+где \(X^3=Y^3=1,\ u^3=v^3=0\). Для идеала из R46 оболочка порождена им и \(D_1,D_2\) по R41, с. 3. Вся алгебра дополняет идеал полем функции \(u^2v^2\), которое в обозначениях той страницы равно
+\[
+             2t(u^2v\partial_u-uv^2\partial_v).
+\]
+Оно повышает полную степень по \(u,v\) на два, его куб нулевой. Поля \(D_1,D_2\) независимы по модулю всех гамильтоновых полей по классам свёрток с формой. Значит, \(\dim P_L=82\). Тор размерности три уже построен в оболочке идеала. Тор размерности четыре невозможен при ранге \(C\) два по R41, с. 4.
+\newpage
+\hdr{Четыре обратимые координаты}
+Пусть \(\Delta\ne0\). Приведём форму к постоянной матрице в логарифмических дифференциалах четырёх единиц. Это позволит получить торальные поля непосредственно из кубов.
+
+Для матрицы \(A\) обозначим через \(A^{[3]}\) покомпонентное возведение в куб. По (1) R40 подстановка \(z\mapsto Az\) заменяет \(J,C\) соответственно на
+\[
+                 A^t J A,\qquad (A^{[3]})^t C A^{[3]} .
+\]
+Подстановкой \(x\mapsto Bx,\ u\mapsto B^{-t}u\) оставляем \(J\) и сопрягаем \(M\) матрицей \((B^{[3]})^t\). Можно считать, что \(M\) верхнетреугольна. При этом \(\lambda\) может измениться, и ниже она произвольна.
+
+\sect{Треугольная система}
+Выберем \(D\) так, чтобы \(D^tM-M^tD=\lambda E\), например \(D=-(\lambda/2)M^{-t}E\). Верхнетреугольная обратимая матрица
+\[
+              R=\begin{pmatrix}I&D\\0&M\end{pmatrix}
+              \quad\text{удовлетворяет}\quad R^t J R=C .
+\]
+Существует обратимая верхнетреугольная \(A\) с \(A^{[3]}=AR\). На диагонали выбираем \(A_{ii}^2=R_{ii}\ne0\), затем в строке слева направо решаем
+\[
+             A_{ij}^3-R_{jj}A_{ij}=\sum_{\ell=i}^{j-1} A_{i\ell}R_{\ell j}
+                       \qquad(j>i).
+\]
+Каждое уравнение имеет корень в \(k\). В частности, рассуждение работает для жордановой клетки.
+
+\sect{Форма}
+Положим \(Z_i=1+(Az)_i,\ \vartheta_i=dZ_i/Z_i,\ S=A^{-t}JA^{-1}\). Тогда \(Z_i^3=1\). У формы \(\om'=\sum_{i<j} S_{ij}\vartheta_i\wedge\vartheta_j\) постоянная часть \(A^tSA=J\). Класс равен
+\[
+              (A^{[3]})^t S A^{[3]}=R^t J R=C ,
+\]
+так как \([\vartheta_i]=\eta((Az)_i)\). По выпрямлению в полной степени из R40 формы \(\om,\om'\) связаны заменой координат.
+\newpage
+\hdr{Тор принадлежит минимальной оболочке}
+В новых координатах для \(a\in\F^4\) обозначим \(Z^a=\prod_i Z_i^{a_i}\), \(\delta_i=Z_i\partial_{Z_i}\) и \(\delta_b=\sum b_i\delta_i\) для строки \(b\in k^4\). Функции \(Z^a\) образуют базис кольца, в факторе исключается \(a=0\). Для \(a\) как столбца имеем
+\[
+      H_{Z^a}= Z^a\delta_{b(a)},\qquad b(a)=a^t S^{-1},\qquad
+      \{Z^a,Z^d\}=(a^t S^{-1}d)Z^{a+d}.
+\]
+Так как \(b(a)a=0\), множитель \(Z^a\) коммутирует с \(\delta_{b(a)}\). Получаем
+\[
+                   (H_{Z^a})^3=\delta_{b(a)^{[3]}} .               \tag{2}
+\]
+Для четырёх координатных \(a\) строки справа образуют базис ввиду обратимости \(S\). Итак, все \(\delta_i\) лежат в \(P_L\). Они коммутируют, независимы и удовлетворяют \(\delta_i^3=\delta_i\).
+
+\sect{Размерность и верхняя граница}
+Пространство \(\sum k\delta_i\) не пересекается с \(L\), поскольку каждый \(H_{Z^a}\) имеет ненулевой вес \(a\) для этих полей. По (2), формуле куба суммы и нормализации \(L\) уже имеем
+\[
+              P_L=L\oplus\sum k\delta_i,\qquad \dim P_L=84 .
+\]
+Всякий тор в \(\Der_k\BB\) допускает четыре общие собственные координаты, порождающие кольцо, как на с. 4 R41. Его размерность не выше четырёх по точности действия. Значит, \(\TR(L)=4\). Это завершает доказательство R47. \done
+
+\sect{Следствие для классификации}
+Отображение \(\kappa:L\to P_L/L,\ f\mapsto H_f^3\bmod L\) полулинейно по формуле куба суммы. Запишем \(f=\sum c_a Z^a\). Тогда по (2)
+\[
+      \kappa(f)=\overline{\delta_{(\sum c_a b(a))^{[3]}}},\qquad
+      H_f(0)=\sum c_a b(a)
+\]
+в базисе \(\delta_i(0)\) при \(Z_i=1\). Следовательно, в простом случае ядро \(\kappa\) есть в точности подалгебра полей, исчезающих в точке. Это описание внутреннее и переносится любым изоморфизмом \(L\).
+\end{document}
