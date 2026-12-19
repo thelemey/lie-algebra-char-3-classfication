@@ -1,0 +1,149 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 04 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R5}
+\newcommand{\running}{Исключение кратности шесть}
+\newcommand{\grr}{\gamma}
+\begin{document}
+\start
+\hdr{Почему кратность шесть невозможна}
+\term{Начальный случай.} В ветви III при \(n=6\) пространство \(L_a\) имеет размерность шесть. Левое ядро \(K_a\) собственной формы имеет размерность три, а совместное ядро \(D_a\) — один. Покажем, что все три измерения \(K_a\) нужны уже в абелевизации радикала сечения. Тогда действие ряда элементов \(H\) имеет нулевой квадрат. Это несовместимо с существованием обратимого поперечного действия.
+
+\boxnote{\term{Утверждение R5.} В условиях R1–R4 при \(d_*=7,\ n>3\) на торе общего положения имеем
+\[
+           3\mid n,\qquad n\ge9,\qquad \dim D_a=n-5\ge4 .
+\]
+При \(n=9\) в нижнем центральном ряду каждого радикала ровно два слоя с ненулевыми весами. Для этого последнего вывода тор уточняется по рангам, как на с. 4.}
+
+\sect{Исходные данные}
+Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два над алгебраически замкнутым полем \(k\) характеристики 3. Сохраняем предпосылки шагов 10–11 и обозначения R1–R4. Для двумерного тора \(T\) пишем \(H=C_L(T)\), \(\HH=\ker(\sigma:H\to T)\), \(\chi_e=e\circ\sigma\). На \(L_e\) любой \(w\in H\) имеет единственное собственное значение \(\chi_e(w)\).
+
+Фиксируем независимые веса \(a,b\in\G=\F^2\). На \(L_a\times L_{-a}\) положим \(A_a^e(x,y)=\chi_e([x,y])\), \(K_a=\ker_{\rm left} A_a^a\), \(D_a=K_a\cap\ker_{\rm left} A_a^b\). По R1 и R4
+\[
+\begin{gathered}
+ M=M_a=H\oplus L_a\oplus L_{-a},\quad
+ R=\rad M=(H\cap\ker\chi_a)\oplus K_a\oplus K_{-a},\\
+ S=M/R=kh_0\oplus S_+\oplus S_-\simeq\ps(k),\qquad S_\pm=\pi(L_{\pm a}),\\
+ \dim K_{\pm a}=n-3,\qquad \dim(K_{\pm a}/D_{\pm a})=2 .
+\end{gathered}
+\]
+Здесь \(\pi\) — факторизация, \(R\) нильпотентен, \(h_0\) — класс \(\operatorname{diag}(1,-1,0)\), а \(\pi w=\chi_a(w)h_0\) для \(w\in H\). Обозначение \(\ps\) означает \(\slthree/kI\).
+\src{Зависимости — R1, с. 1–2 и 6, R2, с. 1–2, R3, с. 1–2, R4, с. 3. Оценка сверху из архивного шага 17 здесь не используется.}
+\newpage
+\hdr{Три измерения в каждом из двух весов}
+\sect{Лемма о модулях}
+Пусть на конечномерном \(S\)-модуле \(V\) оператор \(h_0\) имеет спектр в \(\F\), а образы шести внедиагональных матричных единиц нильпотентны. Если действие нетривиально, то каждое обобщённое собственное пространство \(h_0\) для \(1,-1\) имеет размерность не меньше трёх.
+
+\term{Доказательство.} Сначала перейдём к нетривиальному простому подфактору. Иначе образ \(S\) строго треуголен, что невозможно для ненулевого образа совершенной алгебры. Обобщённые кратности складываются при переходе к подмодулю и фактору.
+
+Обозначим через \(e_1,e_2\) классы \(E_{12},E_{23}\), через \(f_1,f_2\) — классы их транспонированных матриц. В \(S\) имеем
+\[
+ [e_i,f_j]=\delta_{ij} h_0,\qquad [h_0,f_i]=f_i,\qquad [h_0,e_i]=-e_i .
+\]
+В частности, \(E_{22}-E_{33}\) и \(E_{11}-E_{22}\) отличаются на скалярную матрицу. У \(e_1,e_2,[e_1,e_2]\) есть общее ненулевое ядро. Сначала берём ядро центрального в этой тройке \(E_{13}\), затем общее ядро двух коммутирующих на нём нильпотентных операторов.
+
+В общем ядре, устойчивом под \(h_0\), берём собственный вектор \(v\ne0\) веса \(t\). При \(t=0\) хотя бы один \(f_i v\ne0\) по простоте и порождению \(S\) четырьмя операторами. Он лежит в том же ядре и имеет вес 1. Значит, можно считать \(t=\pm1\).
+
+Векторы \(f_1v,f_2v\) независимы, поскольку \(e_i f_jv=\delta_{ij}t v\). Для \(e_i u=0,\ h_0u=s u\) имеем \(e_i f_i^2u=(2s+1)f_i u\).
+\begin{itemize}
+\item При \(t=-1\) в весе 1 берём \(f_1^2v,f_2^2v,f_1f_2v\). Оператор \(e_1\) даёт на них \(-f_1v,0,0\), второй \(e_2\) даёт \(0,-f_2v,-f_1v\). Это доказывает независимость.
+\item При \(t=1\) в весе 1 берём \(v,f_1^2f_2v,f_2^2f_1v\). На втором векторе \(e_1^2\) даёт \(2(t+1)f_2v=f_2v\), на остальных двух — нуль. Аналогично \(e_2^2\) выделяет третий вектор.
+\end{itemize}
+Скручивая действие автоморфизмом \(X\mapsto-X^{\mathsf T}\), получаем ту же оценку в весе \(-1\). \done
+\src{Лемма усиливает подсчёт шага 11, с. 11–12. В обеих альтернативах выписаны три независимых вектора одного веса. Классификация простых модулей не требуется.}
+\newpage
+\hdr{Абелевизация и активная скобка}
+\sect{Нижний центральный ряд}
+Положим \(\grr_1=R,\ \grr_{j+1}=[R,\grr_j]\). Каждый член является однородным идеалом \(M\), и \(V_j=\grr_j/\grr_{j+1}\) — модуль над \(S\). Подъём \(h_0\) из \(H\) разделяет три компоненты по обобщённым собственным значениям \(0,1,-1\). Любая внедиагональная единица поднимается в \(x\in L_{\pm a}\). Она действует нильпотентно на \(M\) и его подфакторах, поскольку \((\ad x)^q\in\ker a\subset T\) при большой степени тройки \(q\), а \(\ker a\) действует нулём на \(M\).
+
+По R1–R3 имеется характер \(\lambda:R\to k\) с \(\lambda([R,R])=0\), равный \(\chi_b\) на \(H\cap R\). Для \(y\in[R,R]\cap L_a\) и \(z\in L_{-a}\) имеем \([y,z]\in[R,R]\cap H\). Значит,
+\[
+ [R,R]\cap L_{\pm a}\subseteq D_{\pm a},\qquad
+ \dim (V_1)_{\pm a}\ge2 .
+\]
+По лемме со с. 2 обе размерности не меньше трёх. При \(n=6\) это исчерпывает \(K_{\pm a}\), откуда \([R,R]\cap L_{\pm a}=0\).
+
+\sect{Для любого \(a\) найдутся \(w\in\HH,\ u\in L_a\) с \(\lambda([w,u])\ne0\)}
+Напомним геометрию R3. Стабилизатор \(\p\subset S\) характера имеет размерность пять, \(h_0\notin\p\), \(\dim(\p\cap S_\pm)=1\). Обе проекции \(J_{\p}=\p^\perp\to S_\pm\) инъективны для следовой формы. Отображение
+\[
+ \varphi:R\to J_{\p},\qquad
+ (\varphi(y),z)=\lambda([\widetilde z,y])
+\]
+сюръективно по определению стабилизатора и невырожденности формы. Тильда означает любой подъём в \(M\). При \(p\in\p\) по Якоби
+\[
+ \varphi([\widetilde p,y])=[p,\varphi(y)] .
+\]
+Действительно, при спаривании с \(z\) слагаемое \(\lambda([\widetilde p,[\widetilde z,y]])\) исчезает. Остаётся
+\[
+  \lambda([[\widetilde z,\widetilde p],y])=(\varphi(y),[z,p])=([p,\varphi(y)],z).
+\]
+
+Берём \(0\ne p\in\p\cap S_-\) и \(y\in K_a\) так, чтобы у \(\varphi(y)\) была ненулевая \(h_0\)-компонента. Это возможно, так как \(\varphi(K_a)=J_{\p}\) по R3 и \(\dim(K_a/D_a)=2\). При подъёме \(\widetilde p\in L_{-a}\) элемент \(w=[\widetilde p,y]\) лежит в \(\HH\), поскольку \(\chi_a(w)=\lambda(w)=0\). Вектор \(\varphi(w)=[p,\varphi(y)]\) имеет ненулевую проекцию на \(S_-\). Именно слагаемое \([p,h_0]=p\) даёт эту проекцию. Спаривание с \(S_+\) даёт нужный \(u\). \done
+\newpage
+\hdr{Дважды применяем дифференцирование}
+\sect{Противоречие при \(n=6\)}
+Пусть \([R_e,R_e]\cap L_e=0\) для всех \(e\ne0\). При \(n=6\) это доказано на с. 3. Для любого \(w\in\HH\) и \(W=\ad w\) имеем
+\[
+ W L_e\subseteq K_e,\qquad W K_e\subseteq [R_e,R_e]\cap L_e=0,
+ \qquad W^2 L_e=0 .
+\]
+Первое включение следует из \(\pi_e(w)=0\), второе — из \(\HH,K_e\subset R_e\).
+
+Возьмём независимые \(a,b\). Для каждого \(e\in\{a,b\}\) множество \(w\in\HH\), для которых \([w,L_e]\) содержит активный вектор, непусто и открыто по с. 3. Его дополнение задано линейными уравнениями \(\lambda_e([w,L_e])=0\). Здесь активность в \(K_e\) означает ненулевое значение соответствующего характера, эквивалентное \((\ad x)^q\ne0\) по R3. Два открытых множества пересекаются, поскольку \(\HH\) — линейное пространство над бесконечным полем.
+
+Для общего \(w\) выбираем \(u\in L_a,\ v\in L_b\) с активными \(Wu,Wv\). Так как \(a+b\ne0\), получаем
+\[
+ 0=W^2[u,v]=[W^2u,v]+2[Wu,Wv]+[u,W^2v]=2[Wu,Wv].
+\]
+Но \((\ad Wu)^q\) — ненулевой элемент \(\ker a\), действующий на \(L_b\) ненулевым скаляром. Значит, \([Wu,Wv]\ne0\), противоречие. Поскольку по R4 \(3\mid n\), следующий кандидат есть \(n=9\). \done
+
+\sect{Что меняется при \(n=9\)}
+Уточним тор по рангам \(\dim([R_e,R_e]\cap L_e)\) для всех \(e\ne0\). Это ранги однородных скобок в уже выбранных подпространствах постоянных размерностей. По переносу R2, с. 1–2, они одинаковы. Только что доказано, что все они нулевыми быть не могут.
+
+Теперь \(\dim K_e=6\). После первого слоя с тремя или более измерениями остаётся хотя бы один ненулевой вес в последующих слоях по нильпотентности \(R_e\). Каждый такой слой требует не менее трёх измерений в обоих знаках по с. 2. Поэтому размеры в каждом знаке равны \(3+3\), а \(\dim([R_e,R_e]\cap L_e)=3\). У слоёв, имеющих только вес нуль, номер и размерность этим подсчётом не определяются.
+\boxnote{\term{Следствие.} При \(n=9\) имеем \(\dim D_e=4\), \(\dim\bigl(D_e/([R_e,R_e]\cap L_e)\bigr)=1\). На \(L_e\) любой \(W=\ad w,\ w\in\HH\), удовлетворяет \(W^3=0\), поскольку действие радикала понижает ряд и ненулевой вес встречается только в двух слоях после входа в \(K_e\).}
+\end{document}
