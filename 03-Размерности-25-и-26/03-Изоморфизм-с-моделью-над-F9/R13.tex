@@ -1,0 +1,279 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 03 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R13}
+\newcommand{\running}{Весовая модель и явный изоморфизм в размерности 25}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\La}{\Lambda}
+\newcommand{\iy}{\iota}
+\newcommand{\Int}{\mathcal I}
+\begin{document}
+\start
+\hdr{Две реализации одной алгебры}
+\term{Задача.} В программе шагов 27–28 независимо проверены таблица \(7+9+9\) и скобка с метками из \(\mathbb F_9\). Установим связь между ними. Поле \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). Метки лежат в подпространстве \(\La=\F+\lambda\F\subset k\), где \(\lambda\notin\F\). Для архивной модели берём \(\lambda=\iy,\ \iy^2=-1\).
+
+\boxnote{\term{Утверждение R13.} Приведённая ниже алгебра \(\LL_\lambda\) проста, имеет размерность 25, абсолютный торальный ранг два и \(d_*=7\). Для каждого \(\lambda\) она изоморфна нормированной таблице R12. На с. 3–4 дана явная замена базиса, на с. 5–6 приведена её проверка над \(\mathbb F_9\). Разные \(\lambda\) допускают разные весовые координаты.}
+
+\sect{Построение и Якоби}
+В коммутативной алгебре \(k[\La]\otimes k[t]/(t^3)\) пишем \(z_\alpha z_\beta=z_{\alpha+\beta},\ z_0=1\). Дифференцирования \(\delta(z_\alpha t^i)=\alpha z_\alpha t^i\) и \(\partial_t\) коммутируют. Поэтому скобка
+\[
+             \{f,g\}=(\partial_t f)\delta g-(\delta f)\partial_t g
+\]
+удовлетворяет Якоби. Действительно, для \(D_f=(\partial_t f)\delta-(\delta f)\partial_t\) правило Лейбница даёт \([D_f,D_g]=D_{\{f,g\}}\).
+
+Пусть \(\Int\) извлекает коэффициент \(z_0t^2\). Тогда \(\Int\delta=\Int\partial_t=0\), и перенос производных между сомножителями даёт \(\Int\{f,g\}=0\). Берём \(\LL_\lambda=(\ker\Int)/k1\), так как константы центральны. В базисе \(e_{\alpha,i}=z_\alpha t^i\) остаются \(t=e_{0,1}\) и \(e_{\alpha,i}\) при \(\alpha\ne0,\ 0\le i\le2\). Имеем
+\[
+         [e_{\alpha,i},e_{\beta,j}]
+              =(i\beta-j\alpha)e_{\alpha+\beta,i+j-1}.            \tag{1}
+\]
+Отсутствующие символы дают нуль. При выходе в \(e_{0,2}\) коэффициент уже равен нулю. Спаривание \(\langle f,g\rangle=\Int(fg)\) на факторе корректно, инвариантно по тому же переносу производных и невырождено по мономиальному базису.
+
+\sect{Простота}
+Оператор \(D=\ad t\) имеет веса \(\alpha\), и каждый ненулевой вес трёхмерен. Обозначим его пространство через \(L_\alpha\). Любой идеал распадается по этим весам. Для \(\alpha\ne0\) скобка с противоположным весом даёт совершенное спаривание со значениями в \(kt\) по (1) при \(i+j=2\). Поэтому ненулевой идеал содержит \(t\), затем и все \(L_\alpha\). \done
+\newpage
+\hdr{Тор и действие на поперечных весах}
+\sect{Минимальная \(3\)-оболочка}
+При \(i=0,2\) оператор \(\ad e_{\alpha,i}\) меняет степень по \(t\) на \(-1,1\) соответственно, и его куб нулевой. При \(i=1\) на \(e_{\beta,j}\) получаем
+\[
+        (\ad e_{\alpha,1})^3=D^3-\alpha^2D ,
+\]
+поскольку произведение трёх коэффициентов равно \(\prod_{l\in\F}(\beta+(l-j)\alpha)=\beta^3-\alpha^2\beta\). Формулу можно вычислять до факторизации. Операторы \(D,D^3\) независимы ввиду \(\lambda\notin\F\), а \(D^9\) лежит в их линейной оболочке, поскольку на \(\La\) всякая \(\F\)-линейная функция в \(k\) задаётся \(u\beta+v\beta^3\). Поэтому
+\[
+         T=kD+kD^3,\qquad P=\ad\LL_\lambda+kD^3 .
+\]
+Здесь \(T\) — двумерный тор, \(P\) — минимальная \(3\)-оболочка. Замкнутость следует из \([D^3,\ad x]=\ad(D^3x)\) и формулы для куба суммы из R11. Оператор \(D^3\) внешний, так как внутренний оператор, коммутирующий с \(D\), кратен \(D\).
+
+Имеем \(\dim C_P(D)=2\). Если бы в \(P\) был тор размерности хотя бы три, нашёлся бы \(B\) с линейно независимыми \(B,B^3,B^9\). Действительно, при одновременной диагонализации можно взять три независимые координаты на торе и задать в них три \(\F\)-независимых значения. Ненулевой многочлен \(aX+bX^3+cX^9\) не может обращаться в нуль на всех 27 их линейных комбинациях над \(\F\). Независимость степеней и условие \(\dim C_P(B)\le2\) открыты по минорам. Их непустые открытые множества пересеклись бы в векторном пространстве \(P\), хотя все три степени централизуют \(B\). Следовательно, абсолютный ранг равен двум.
+
+\sect{Матрица каждой поперечной скобки}
+Пусть \(\beta\notin\F\alpha\), \(\alpha\ne0\), \(x=\sum_{i=0}^2 c_i e_{\alpha,i}\). В порядке степеней \(0,1,2\) оператор \(\ad x:L_\beta\to L_{\alpha+\beta}\) имеет матрицу
+\[
+ \begin{pmatrix}
+  \beta c_1&-\alpha c_0&0\\
+  2\beta c_2&(\beta-\alpha)c_1&-2\alpha c_0\\
+  0&(2\beta-\alpha)c_2&(\beta-2\alpha)c_1
+ \end{pmatrix},\qquad \det=\beta(\beta^2-\alpha^2)c_1^3 .
+\]
+При \(x\ne0,\ c_1=0\) средний столбец ненулевой и независим с одним из крайних. Это даёт точно ранги R11 на всех \(8\cdot6=48\) упорядоченных независимых парах.
+\src{Максимальная размерность фактора сечения будет установлена на с. 3. При \(\lambda=\iy\) имеем \(D^9=D\).}
+\newpage
+\hdr{Матричные единицы внутри сечения}
+Положим \(z=z_1,\ r=z-1,\ s=z^{-1}t\). Тогда \(r^3=s^3=0\), \(z^3=1\). В подалгебре функций с метками из \(\F\) замена обратима, поскольку \(z=1+r,\ t=(1+r)s\). На ней \(\{s,r\}=1\), а \(\Int\) извлекает коэффициент \(r^2s^2\), что видно из \(r^i s^2=(z-1)^i z^{-2}t^2\) при \(0\le i\le2\).
+
+\sect{Семь базисных функций}
+Пусть \(d^3(\lambda^3-\lambda)=1\). Сечению с метками \(0,\pm1\) соответствует пространство всех мономов \(r^i s^j\) без \(1,r^2s^2\) по модулю констант. В порядке R11 положим
+\[
+ \begin{array}{c|rrrrrrr}
+      &h_0&Z&E&X&Y&F&W\\ \hline
+ \text{образ}&-rs&-rs^2&-d^{-1}r^2&ds&r&ds^2&-d^{-1}r^2s
+ \end{array}                                                       \tag{2}
+\]
+Для функций \(f,g\) в этом сечении скобка равна \(f_s g_r-f_r g_s\). Для двух мономов с показателями \((i,j),(l,m)\) коэффициент равен \(jl-im\), показатели результата равны \((i+l-1,j+m-1)\). Подстановка в (2) даёт веса \(1\) на \((Z,E,X)\) и \(-1\) на \((Y,F,W)\). Имеем
+\[
+\begin{gathered}
+ \relax [Z,E]=-W,\quad [E,X]=-Y,\quad [X,Z]=-F,\\
+ \relax [Y,F]=X,\quad [F,W]=Z,\quad [W,Y]=E,\qquad
+ [Z,Y]=[E,F]=[X,W]=-h_0 .
+\end{gathered}
+\]
+Остальные смешанные скобки нулевые. Это таблица \(\ps(k)\). В частности, \(h_0\) в (2) отличается от исходного \(t\). Для каждого \(\alpha\ne0\) отображение \(e_{m,i}\mapsto\alpha^{-1} e_{\alpha m,i}\), \(m\in\F\), даёт изоморфизм на соответствующее сечение по (1).
+
+\sect{Почему \(d_*=7\)}
+Для \(T\) со с. 2 все четыре сечения семимерны и просты. Проверим, что при смене двумерного тора размерности весовых пространств сохраняются. Применим аргумент шага 11, с. 3, к найденной оболочке. На открытом множестве \(B\in P\), где \(B^{27},B^{81}\) независимы, они порождают двумерный тор. Обе степени диагонализируемы по размерности и порождают коммутирующую диагональную \(3\)-подалгебру ранга не выше двух. Каждый двумерный тор встречается, поскольку в нём можно выбрать \(B\) с двумя \(\F\)-независимыми диагональными координатами.
+
+Выбор упорядоченного базиса тора из фиксированных кубом элементов даёт конечное накрытие этого открытого множества. В базисе двух степеней условие на столбцы матрицы \(Z\) имеет вид \(C Z^{(3)}=Z\), где \(C\) — обратимая матрица куба, а \(Z^{(3)}\) означает покоординатный куб. Кубы выражены через первые степени, независимость столбцов равносильна \(\det(C)\det(Z)^2=1\) на решениях. Базис существует по выбору двух разделяющих диагональных координат. Одна неприводимая компонента покрывает всю базу, так как конечный морфизм замкнут, а база неприводима.
+
+Для такого базиса \(t_1,t_2\) у проектора \(\prod_i(1-(t_i-e_i)^2)\) на вес \(e\in\F^2\) ранг постоянен на компоненте по минорам проектора и его дополнения. Поэтому на всех торах кратности равны \(1,3,\ldots,3\) и каждое сечение имеет размерность семь.
+
+\boxnote{Модель \(\LL_\lambda\) удовлетворяет условиям R11 для любого \(\lambda\notin\F\). Следующий расчёт задаёт изоморфизм с R12 на всём пространстве. Для \(\lambda=\iy\) можно взять \(d=\iy\).}
+\newpage
+\hdr{Явная замена базиса}
+На \(U=z_\lambda\big(k[r,s]/(r^3,s^3)\big)\) выносим общий множитель \(z_\lambda\). Из \(\partial_t=z^{-1}\partial_s,\ \delta=z\partial_r-s\partial_s\) на функциях сечения и \(\delta z_\lambda=\lambda z_\lambda\) получаем
+\[
+ [f,z_\lambda g]=z_\lambda(f_s\nabla g-f_r g_s),\qquad
+ \nabla=\partial_r+\lambda/(1+r).
+\]
+В частности, \(X=d\nabla,\ Y=-\partial_s,\ F=2ds\nabla\) как операторы. Имеем \(\nabla(z^m)=(m+\lambda)z^{m-1}\), поэтому \(X^3=1\). Положим
+\[
+ f_{3i+j}=z_\lambda(d\nabla)^i(-\partial_s)^j(r^2s^2),\quad 0\le i,j\le2 .
+\]
+Это базис. Для каждого \(j\) степени \(s\) равны \(2-j\), а младшие степени \(r\) при \(i=0,1,2\) равны \(2,1,0\). На \(f_0\) операторы \(h_0,F,Z,E,W\) нулевые по (2). Коммутаторы с \(X,Y\) восстанавливают всё действие, как на с. 4 R11. На \(V=z_{-\lambda}\big(k[r,s]/(r^3,s^3)\big)\) возьмём базис \(g_j\), двойственный к \(f_i\) по \(\langle f_i,g_j\rangle=\delta_{ij}\). Инвариантность даёт двойственное действие.
+
+\sect{Два коэффициента определяют масштаб}
+В базисах \(f_i,g_j\) три скобки имеют вид \(\alpha p,\beta q,\gamma r_{\rm mix}\), где \(r_{\rm mix}\) — тензор \(r\) из R12. Для смешанной скобки
+\[
+ \langle[f_0,g_1],Y\rangle=\langle[Y,f_0],g_1\rangle=1.
+\]
+В (2) только \(Z\) спаривается с \(Y\), причём \(\langle Z,Y\rangle=-1\). Так как \((r_{\rm mix})_{0,1,1}=1\), получаем \(\gamma=-1\).
+
+Далее \(f_5=z_\lambda d(r-\lambda r^2)\), а \(f_7/z_\lambda\equiv 2d^2s\pmod r\). По (1) или правилу Лейбница
+\[
+ [f_0,f_5]=2d\,z_{-\lambda}r^2s,\qquad
+ \langle[f_0,f_5],f_7\rangle=4d^3=d^3 .
+\]
+Из \(p_{0,5,7}=-1\) имеем \(\alpha=-d^3\). По Якоби из R12 следует \(\beta=-d^{-3}\). Подставим в формулу смены базиса из R12 множители \(d^{-1}\) и \(-d\).
+\boxnote{\term{Изоморфизм из таблицы R12 в \(\LL_\lambda\).} На \(S\) используется (2), а на поперечных компонентах
+\[
+                  u_i\longmapsto d^{-1} f_i,\qquad
+                  v_j\longmapsto -d\,g_j .
+\]
+При этих масштабах коэффициенты равны \((1,-1,1)\). \done}
+
+\sect{Если требуется сохранить исходные веса}
+Пусть \(\lambda=\chi_b(h)\) взято из R11. Сопоставим метке \(ma+lb\) число \(m+l\lambda\). В исходной алгебре и в \(\LL_\lambda\) на сечениях можно отождествить \(h\) с \(t\), пользуясь базисами R1 для значений \(0,\pm1\). В обоих случаях характер поперечного модуля на этой диагонали имеет куб \(\lambda^3-\lambda\). По R11, с. 3, после автоморфизма, фиксирующего диагональ, совпадают и сами характеры. По с. 4–5 R11 модули теперь изоморфны как модули одного сечения. Масштабирование из R12 согласует скобки, сохраняя диагональ. Девять собственных значений различны, поэтому полученный изоморфизм уважает все исходные метки.
+\newpage
+\hdr{Проверка над девятиэлементным полем}
+Программа на с. 5–6 продолжает код R12 в том же процессе Python. Элемент \(a+b\iy\) кодируется целым \(a+3b\) для \(0\le a,b\le2\). Словарь хранит коэффициенты при \(z_\alpha t^i\). Обычное произведение вычисляется до факторизации. При скобке удаляется константа. Буква \texttt{I} в коде означает \(\iy\).
+{\footnotesize\linespread{.98}\selectfont
+\begin{verbatim}
+# Continue after R12.  a + i*b in F9 is stored as a + 3*b.
+def add(x,y):
+    return (x%3+y%3)%3 + 3*((x//3+y//3)%3)
+def mul(x,y):
+    b,a = divmod(x,3)
+    d,c = divmod(y,3)
+    return (a*c-b*d)%3 + 3*((a*d+b*c)%3)
+def inv(x):
+    return next(y for y in range(1,9) if mul(x,y) == 1)
+
+def unit9(a,i): return {(a,i):1}
+def put(v,key,c):
+    a = add(v.get(key,0),c)
+    if a: v[key] = a
+    elif key in v: del v[key]
+def lin(cs,vs):
+    out = {}
+    for c,v in zip(cs,vs):
+        for key,x in v.items(): put(out,key,mul(int(c),x))
+    return out
+def scale(c,v): return lin([c],[v])
+def calc(v,w,lie):
+    out = {}
+    for (a,i),x in v.items():
+        for (b,j),y in w.items():
+            n = i+j-int(lie)
+            if not 0 <= n <= 2: continue
+            t = add(mul(i,b),mul((-j)%3,a)) if lie else 1
+            put(out,(add(a,b),n),mul(mul(x,y),t))
+    if lie:
+        assert (0,2) not in out
+        out.pop((0,0),None)
+    return out
+def times(v,w): return calc(v,w,False)
+def lie(v,w): return calc(v,w,True)
+
+I = 3
+r0 = lin([1,2],[unit9(1,0),unit9(0,0)])
+s0 = unit9(2,1)
+rr,ss = times(r0,r0),times(s0,s0)
+S0 = [scale(2,times(r0,s0)),scale(2,times(r0,ss)),scale(I,rr),
+      scale(I,s0),r0,scale(I,ss),scale(I,times(rr,s0))]
+for poly in S0: poly.pop((0,0),None)
+def orbit(i,j):
+    f = times(unit9(I,0),times(rr,ss))
+    for _ in range(j): f = lie(S0[4],f)
+    for _ in range(i): f = lie(S0[3],f)
+    return f
+idx = list(product(range(3),repeat=2))
+P0 = [orbit(i,j) for i,j in idx]
+\end{verbatim}
+}
+\newpage
+\hdr{Изоморфизм и ранги переходов}
+Столбцы обратной матрицы спаривания задают \(g_j\). Сравним образы скобок из массива \texttt{A} в R12 со скобками образов по (1). Затем проверим ранги со с. 2 для всех \(9^3-1\) ненулевых векторов при каждой независимой паре меток.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+Q0 = [unit9(add(m,mul(2,I)),j) for m,j in idx]
+def pair(u,v): return times(u,v).get((0,2),0)
+def identity(n):
+    return [[int(i==j) for j in range(n)] for i in range(n)]
+def inverse(B):
+    n = len(B)
+    C = [x+y for x,y in zip(B,identity(n))]
+    for j in range(n):
+        k = next(i for i in range(j,n) if C[i][j])
+        C[k],C[j] = C[j],C[k]
+        d = inv(C[j][j])
+        C[j] = [mul(d,t) for t in C[j]]
+        for i in range(n):
+            if i == j: continue
+            d = mul(2,C[i][j])
+            C[i] = [add(x,mul(d,y)) for x,y in zip(C[i],C[j])]
+    assert [row[:n] for row in C] == identity(n)
+    return [row[n:] for row in C]
+
+B0 = [[pair(x,y) for y in Q0] for x in P0]
+dual = [lin(col,Q0) for col in zip(*inverse(B0))]
+assert [[pair(x,y) for y in dual] for x in P0] == identity(9)
+M = S0 + [scale(inv(I),x) for x in P0] + [scale(mul(2,I),y) for y in dual]
+ids = [(a,i) for a,i in product(range(9),range(3)) if a or i==1]
+assert len(ids) == len(M) == 25
+inverse([[x.get(key,0) for key in ids] for x in M])
+for i,j in product(range(25),repeat=2):
+    assert lie(M[i],M[j]) == lin(A[i,j],M)
+print('Isomorphism OK', len(M)**2)
+
+counts = [0,0]
+for a,b in product(range(1,9),repeat=2):
+    if b in (a,mul(2,a)): continue
+    for c in product(range(9),repeat=3):
+        if not any(c): continue
+        x = lin(c,[unit9(a,i) for i in range(3)])
+        cols = [lie(x,unit9(b,j)) for j in range(3)]
+        n = [[v.get((add(a,b),i),0) for i in range(3)] for v in cols]
+        if c[1]: inverse(n)
+        else:
+            assert not any([n[0][0],n[0][2],n[2][0],n[2][2],n[1][1]])
+            assert (n[0][1] or n[2][1]) and (n[1][0] or n[1][2])
+        counts[int(bool(c[1]))] += 1
+assert counts == [3840,31104]
+print('Ranks 2, 3:', counts)
+\end{verbatim}
+}
+\boxnote{Проверены все 625 пар базисных векторов. Среди 34\,944 поперечных переходов над \(\mathbb F_9\) получено 3840 ранга два и 31\,104 ранга три. Доказательство над \(k\) дано на с. 1–4.}
+\src{В размерности 26 нулевой вес двумерен и сечение восьмимерно. Вывод R11 о нулевом радикале на этот случай не переносится.}
+\end{document}

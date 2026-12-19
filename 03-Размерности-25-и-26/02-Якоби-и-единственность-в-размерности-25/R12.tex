@@ -1,0 +1,217 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 03 \enspace / \enspace Ветвь III \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\code}{R12}
+\newcommand{\running}{Тождество Якоби и единственность таблицы в размерности 25}
+\begin{document}
+\start
+\hdr{Одна таблица в размерности 25}
+Работаем в условиях R11 над алгебраически замкнутым полем \(k\) характеристики 3. Для выбранного сечения \(S\simeq\ps(k)\) имеем градуировку по \(\F\) с компонентами \(S,U,V=U^\ast\) размерностей \(7,9,9\). По R11, с. 4–5, действие \(S\) фиксировано. Остаётся определить три скобки между поперечными модулями.
+
+\boxnote{\term{Утверждение R12.} В нормировке ниже ограничения эквивариантной скобки имеют вид
+\[
+ [\ ,\,]|_{U\times U}=\alpha p,\qquad [\ ,\,]|_{V\times V}=\beta q,\qquad [\ ,\,]|_{U\times V}=\gamma r.
+\]
+Тождество Якоби равносильно \(\alpha\beta+\gamma=0\). В условиях R11 все коэффициенты ненулевые и дают один класс изоморфизма с представителем \((1,-1,1)\). Эта таблица задаёт простую алгебру. Реализация с требуемым тором построена в R13.}
+
+\sect{Выбор координат}
+Используем порядок \(h_0,Z,E,X,Y,F,W\) из R11. Пишем \(u_{3i+j}=x^iy^j\) для \(0\le i,j\le2\), а через \(v_l\) обозначаем двойственный базис. В обоих случаях индексы начинаются с нуля. В таблице приведены размеры линейных систем после отбора по весу \(h_0\) и нормировка единственной образующей каждого ядра. Индексы тензора означают два входа и координату выхода.
+\[
+\begin{array}{c|c|r|r|r|c}
+ &\text{пространство}&\text{неизвестных}&\text{ранг}&\dim\ker&\text{условие}\\ \hline
+ p&\Hom_S(\Lambda^2U,V)&108&107&1&p_{0,5,7}=-1\\
+ q&\Hom_S(\Lambda^2V,U)&108&107&1&q_{0,1,2}=-1\\
+ r&\Hom_S(U\otimes V,S)&189&188&1&r_{0,1,1}=1
+\end{array}
+\]
+Для произвольного тензора \(f:A\times B\to C\) строки системы задаются равенствами
+\[
+       f(z u,v)+f(u,z v)-z f(u,v)=0\qquad (z\in S).
+\]
+Берём все семь базисных \(z\) и все пары базисных аргументов. В первых двух системах хватает коэффициентов для строго упорядоченных пар с продолжением по кососимметрии. Условие для диагонального \(h_0\) обнуляет коэффициенты с несовпадающими весами. Для внешнего квадрата остаётся \(36\cdot3=108\) параметров. Для смешанной скобки три веса входа имеют по 27 пар, откуда \(27(1+3+3)=189\).
+
+Все матрицы имеют элементы в \(\F\). Ранги на с. 3–4 вычисляются точным исключением по модулю 3. Миноры сохраняют нулевые и ненулевые значения при расширении до \(k\), поэтому размерности в таблице относятся ко всему \(k\).
+\src{По архивной программе Lie25\_char3.py восстановлены нормировки и порядок базиса. Воспроизводимая проверка на с. 3–4 не требует доступа к архиву.}
+\newpage
+\hdr{Какие тройки ограничивают скобку}
+Пишем якобиан как циклическую сумму \([[x,y],z]\). Тройки с двумя или тремя аргументами из \(S\) проверяют представления и саму скобку \(S\). При одном аргументе из \(S\) получаем эквивариантность на с. 1. Для остальных троек укажем все множители двух последовательных скобок.
+\[
+ \begin{array}{c|c|c}
+ \text{входы}&\text{выход}&\text{множители}\\ \hline
+ U,U,U&S&\alpha\gamma\\
+ V,V,V&S&\beta\gamma\\
+ U,U,V&U&\alpha\beta,\ \gamma\\
+ V,V,U&V&\alpha\beta,\ \gamma
+ \end{array}
+\]
+\sect{Необходимость и достаточность}
+На \(u_i,u_j,v_k\) получаем \(\alpha\beta J+\gamma K\), где
+\[
+ J=q(p(u_i,u_j),v_k),\qquad
+ K=r(u_j,v_k)u_i-r(u_i,v_k)u_j .
+\]
+Для \(i=0,\ j=5,\ k=1\) коэффициенты обоих векторов при \(u_4\) равны 1. Поэтому обязательно \(\alpha\beta+\gamma=0\). На с. 4 проверяется полная таблица при \((1,-1,1)\) на всех тройках базиса. Для двух первых строк таблицы это обнуляет соответствующую циклическую сумму без множителя. Для каждой из последних двух строк коэффициенты при \(\alpha\beta\) и \(\gamma\) совпадают, так как при проверке эти множители равны \(-1\) и \(1\). Полученное условие достаточно даже при нулевых коэффициентах.
+
+\sect{Изоморфизм и простота}
+В исходной задаче \([L_b,L_b]=L_{-b}\), \([L_{-b},L_{-b}]=L_b\), \([L_b,L_{-b}]=H\) по R11. Поэтому \(\alpha,\beta,\gamma\ne0\). При замене базисов \(u_i'=s u_i,\ v_j'=t v_j\) новые коэффициенты равны
+\[
+             \alpha'=\alpha s^2/t,\qquad
+             \beta'=\beta t^2/s,\qquad \gamma'=\gamma st .
+\]
+Берём \(s^3=(\alpha\gamma)^{-1}\), \(t=\alpha s^2\). Тогда \((\alpha',\beta',\gamma')=(1,-1,1)\).
+
+Для построенной таблицы \(U\) прост непосредственно по формулам R11. Ненулевой подмодуль пересекает \(\ker F=\langle1,x,x^2\rangle\) по нильпотентности \(F\). Действия \(h_0,X\) дают все три монома, а \(Y\) порождает весь модуль. Двойственный \(V\) также прост. Оператор \((\ad X)^3\) действует на \(S,U,V\) тремя разными скалярами \(0,1,-1\). Каждый идеал распадается по ним. Ненулевой идеал содержит одну из трёх простых \(S\)-компонент целиком, а затем все три по действию \(S\) и ненулевой смешанной скобке. \done
+\src{При \(\gamma=0\) пространство \(U+V\) является собственным идеалом. Таким образом, вырожденная часть равенства Якоби не даёт других простых алгебр.}
+\newpage
+\hdr{Проверка матриц и исключение по модулю 3}
+Два блока на с. 3–4 образуют одну программу для Python 3 с NumPy и включёнными проверками. В матрицах действия второй индекс задаёт строку, третий — столбец. Для ненулевого ведущего элемента в \(\F\) обратный равен ему самому.
+{\footnotesize\linespread{.97}\selectfont
+\begin{verbatim}
+import numpy as np
+from itertools import product, combinations
+
+def unit(i, j):
+    return np.outer(np.eye(3, dtype=int)[i], np.eye(3, dtype=int)[j])
+
+roots = [unit(1,0), unit(2,1), unit(0,2)]
+base = [np.diag([1,-1,0])] + roots + [x.T for x in roots]
+G = np.zeros((7,7,7), int)
+for i, j in product(range(7), repeat=2):
+    a, b = base[i], base[j]
+    m = a@b - b@a
+    G[i,:,j] = [m[0,0]-m[2,2], m[1,0], m[2,1], m[0,2],
+                m[0,1], m[1,2], m[2,0]]
+G %= 3
+
+U = np.zeros((7,9,9), int)
+for i, j in product(range(3), repeat=2):
+    terms = [(i-j,i,j), (j*(-i+2*j-2),i,j-1), (-i,i-1,j+1),
+             (1,i+1,j), (1,i,j+1), (-j,i+1,j-1),
+             (i*(2*i-2-j),i-1,j)]
+    for l, (c,r,s) in enumerate(terms):
+        if 0 <= s < 3:
+            U[l,3*(r%3)+s,3*i+j] = c % 3
+V = -U.transpose(0,2,1) % 3
+for i, j in product(range(7), repeat=2):
+    m = U[i]@U[j] - U[j]@U[i]
+    assert not ((m - np.einsum('s,sij->ij', G[i,:,j], U)) % 3).any()
+for i, x in enumerate(U):
+    z = U[0] if i == 0 else np.eye(9,dtype=int) if i == 3 else 0
+    assert not ((x@x@x-z) % 3).any()
+
+def kernel(M):
+    A = M.copy() % 3
+    n = A.shape[1]
+    piv = []
+    for j in range(n):
+        i = len(piv)
+        p = np.flatnonzero(A[i:,j])
+        if not len(p): continue
+        A[[i,i+p[0]]] = A[[i+p[0],i]]
+        A[i] = A[i]*A[i,j] % 3
+        t = np.flatnonzero(A[:,j])
+        t = t[t != i]
+        A[t] = (A[t]-A[t,j,None]*A[i]) % 3
+        piv.append(j)
+    f, = sorted(set(range(n))-set(piv))
+    v = np.eye(n,dtype=int)[f]
+    v[piv] = -A[:len(piv),f] % 3
+    assert not (M@v % 3).any()
+    print(n, len(piv))
+    return v
+\end{verbatim}
+}
+\newpage
+\hdr{Три ядра и полный якобиан}
+Функция \texttt{tensor} составляет систему для базисных тензоров нужного веса. В конце проверяется весь тензор Якоби для упорядоченных троек, включая совпадающие индексы.
+{\footnotesize\linespread{.98}\selectfont
+\begin{verbatim}
+def tensor(A, B, C, alt, pos, value):
+    a,b,c = (x.shape[1] for x in (A,B,C))
+    ids = [(i,j,k) for i,j,k in product(range(a),range(b),range(c))
+           if (not alt or i < j)
+           and (A[0,i,i]+B[0,j,j]-C[0,k,k]) % 3 == 0]
+    t = np.zeros((len(ids),a,b,c),int)
+    for m, (i,j,k) in enumerate(ids):
+        t[m,i,j,k] = 1
+        if alt: t[m,j,i,k] = -1
+    eq = (np.einsum('sli,mljk->msijk', A,t)
+        + np.einsum('slj,milk->msijk', B,t)
+        - np.einsum('skl,mijl->msijk', C,t))
+    v = kernel(eq.reshape(len(ids),-1).T)
+    T = np.einsum('m,mijk->ijk', v,t) % 3
+    assert T[pos] != 0
+    return T * (value*T[pos]) % 3
+
+p = tensor(U,U,V,True,(0,5,7),2)
+q = tensor(V,V,U,True,(0,1,2),2)
+r = tensor(U,V,G,False,(0,1,1),1)
+J = np.einsum('ijl,lkm->ijkm', p,q)
+K = np.einsum('jka,ami->ijkm', r,U)
+K = K-K.swapaxes(0,1)
+assert (J[0,5,1,4] % 3,K[0,5,1,4] % 3) == (1,1)
+assert not ((J-K) % 3).any()
+
+s,u,v = slice(7),slice(7,16),slice(16,25)
+A = np.zeros((25,25,25), int)
+A[s,s,s] = G.transpose(0,2,1)
+A[s,u,u] = U.transpose(0,2,1)
+A[s,v,v] = V.transpose(0,2,1)
+A[u,v,s] = r
+A[u,s,u] = -A[s,u,u].swapaxes(0,1)
+A[v,s,v] = -A[s,v,v].swapaxes(0,1)
+A[v,u,s] = -r.swapaxes(0,1)
+A[u,u,v], A[v,v,u] = p, -q
+A %= 3
+assert not ((A+A.swapaxes(0,1)) % 3).any()
+T = np.einsum('ijl,lkm->ijkm', A,A)
+assert not ((T+T.transpose(1,2,0,3)+T.transpose(2,0,1,3)) % 3).any()
+print('Jacobi OK', len(list(combinations(range(25),3))))
+\end{verbatim}
+}
+\boxnote{Вывод — \texttt{108 107}, \texttt{108 107}, \texttt{189 188} и \texttt{Jacobi OK 2300}. Число \(2300=\binom{25}{3}\) учитывает тройки различных индексов с точностью до перестановки. Пара значений \((1,1)\) для \(J,K\) на с. 2 проверяется отдельно.}
+\end{document}
