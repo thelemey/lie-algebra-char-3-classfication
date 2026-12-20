@@ -1,0 +1,269 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\setmonofont{DejaVu Sans Mono}[Scale=.91]
+\newcommand{\code}{R113}
+\newcommand{\running}{Размерность 10. Полнота и проверка таблицы}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Классы в размерности десять}
+\term{Теорема.} Над алгебраически замкнутым полем \(k\) характеристики три простые алгебры размерности десять с точностью до изоморфизма образуют список
+\[
+  \{L(\eps):\eps\in k^\times,\ \eps\sim\eps^{-1}\}
+                \ \sqcup\ \{M\},\qquad M=L(-1,-1,0).
+\]
+В нём \(L(-1)=\mathfrak{sp}_4(k)\). Это в точности часть ветви II с \(n=1\) и \(h=2\). Ограничиваемость не входит в предпосылки.
+
+\sect{Из произвольной скобки в список}
+По R110 выбираем внутри \(L\) торальный базис \(h_1,h_2\) с общим централизатором \(T=kh_1+kh_2\). Все ненулевые веса из \(\F^2\) одномерны. Для них используем порядок \(A,-A,B,-B,C,-C,D,-D\), где \(A,B\) стандартны, \(C=A+B,\ D=A-B\). Из R111, с. 2–6, после исключения противоположных скобок получаются 32 квадрики. Четыре из пяти компонент целиком исключаются шестимерным абелевым идеалом. На оставшейся компоненте для простых точек выбираются масштабы корневых векторов, при которых
+\[
+ [e_a,e_b]=\det(a,b)z_{\pi(a,b)}e_{a+b}\quad(a,b\text{ независимы}),
+ \qquad [e_a,e_{-a}]=Ga.
+\]
+Здесь \(\pi(a,b)\) — аффинная прямая через \(a,b\). Для \(i=A,B,C,D\) положим \(i^\pm=\{x:\det(i,x)=\pm1\}\), \(w_i=z_{i^+}z_{i^-}\). Тогда
+\[
+ G=\begin{pmatrix}w_B+w_C+w_D&w_D-w_C\\w_D-w_C&w_A+w_C+w_D\end{pmatrix},
+ \qquad \Delta=\det G,\qquad J=\frac{(\sum_i w_i)^2}{\Delta}.
+\]
+Простота эквивалентна \(\Delta\ne0\) по R111, с. 7. Именно здесь становится законным деление на \(\Delta\).
+
+\sect{Как прочесть ответ по строкам}
+По R112, с. 4–6, сначала уменьшаем число ненулевых \(w_i\) до двух, затем устраняем лишние одиночные строки. При исходном носителе размера \(m>4\) последнюю одиночную строку нельзя убрать этим способом ровно при \(w_C=w_D\), то есть при \(J=1\). При \(m=4\) одиночных строк изначально нет. Так учитываются и вырожденные носители.
+\src{R107–R110 обосновывают вход в задачу. R111–R112 воспроизводят шаги 1–2. R113 связывает их с ветвью II и даёт отдельную проверку формул.}
+\newpage
+\hdr{Параметр и исключительный случай}
+В порядке \(A^+,A^-,B^+,B^-,C^+,C^-,D^+,D^-\) конечная таблица имеет вид
+\[
+ z=(0,\delta/\eps,0,0,1,1,-1,\eps),\quad
+ \Delta=-\eps,\quad J=2-\eps-\eps^{-1}.
+\]
+Решаем \(\eps^2+(J-2)\eps+1=0\). Выбираем \(\delta=-1\) при \(J=1,\ m>4\), во всех остальных случаях \(\delta=0\). При \(J=0\) корень \(1\) двойной, при \(J=1\) двойной корень \(-1\). Это вычисление не требует деления на \(\sum w_i\). Обратно, при каждом указанном выборе \(\Delta\ne0\), тождество Якоби выполнено, простота и абсолютный торальный ранг два следуют из R111, с. 7–8. R110 возвращает эти таблицы в ветвь II.
+
+\sect{Сопоставление с контактной таблицей}
+В \(k[x,y,v]/(x^3,y^3,v^3)\) положим \(D(f)=2f-xf_x-yf_y\). Возьмём скобку
+\[
+ \{f,g\}=D(f)g_v-D(g)f_v+f_xg_y-f_yg_x
+\]
+и следующий упорядоченный набор \(F_0,\ldots,F_9\) из работы [1] в обозначениях R112.
+\[
+\begin{gathered}
+ (1+\eps)xy^2+\eps yv,\quad x,\quad (1+\eps)x^2y-\eps xv,\quad y,\\
+ \eps(1+\eps)x^2y^2-\eps^2v^2,\quad 1,\quad y^2,\quad -x^2,\quad -xy-v,\quad xy-v.
+\end{gathered}
+\]
+Независимость следует по мономам \(yv,xv,v^2\) и независимости двух последних линейных комбинаций. К трём скобкам с индексами \((5,3),(5,6),(3,6)\) добавим соответственно \(\delta F_7,\delta F_2,-\delta F_4/\eps\), меняя знак у обратных пар. Умножив \(F_5\) на \(1/\eps\), а \(F_6\) на \(-1\), получим ровно таблицу \(z\) с \(h_1,h_2\) в конце. Проверка всех пар приведена ниже.
+
+\sect{Почему классы различны}
+При \(\delta=0\) инверсия реализуется перестановкой полных направлений и масштабированием. Необходимость условия при разных параметрах даёт теорема Кострикина. У \(M\) тор приведённой группы автоморфизмов имеет ранг один по Кириллову и Кузнецову. У \(L(\eps)\) диагональные замены дают тор размерности два по R112, с. 7. Так отделяется \(M\), включая случай одинакового \(J\). \done
+\src{Внешние результаты [1, 2] указаны в R112, с. 8. Ранг группы автоморфизмов в последнем аргументе и абсолютный торальный ранг алгебры — разные инварианты.}
+\newpage
+\hdr{Формальные параметры}
+Во всех трёх фрагментах используем один сеанс Python 3 с SymPy и включёнными проверками. Коэффициенты приводятся по модулю три после раскрытия скобок. Ни одной переменной не приписывается равенство \(t^3=t\). В частности, проверяются полиномиальные тождества и над бесконечным \(k\).
+{\fontsize{8.2}{10.1}\selectfont
+\begin{verbatim}
+from itertools import combinations, product
+import sympy as sp
+
+roots = ((1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,-1),(1,-1),(-1,1))
+pos = range(0,8,2)
+pairs = list(combinations(range(10),2))
+z = sp.symbols("A a B b C c D d")
+eps,delta = sp.symbols("eps delta")
+zero = sp.zeros(10,1)
+E = [sp.eye(10).col(i) for i in range(10)]
+
+def mod(i):
+    return (int(i)+1)%3-1
+
+def red(f):
+    terms = []
+    for a in sp.expand(f).as_ordered_terms():
+        c,y = a.as_coeff_Mul()
+        assert c.is_Integer
+        if mod(c):
+            terms.append(mod(c)*y)
+    return sum(terms, sp.S.Zero)
+
+def check(f):
+    if isinstance(f,sp.MatrixBase):
+        for c in f:
+            check(c)
+        return
+    r = red(f)
+    if r != 0:
+        raise AssertionError(r)
+\end{verbatim}
+}
+Пары соседних индексов \(2i,2i+1\) дают противоположные корни. Поэтому прибавить противоположный корень можно заменой индекса \(j\) на \(j\mathbin{\mathrm{xor}}1\).
+\src{Таблица и контактная проверка адаптированы из архивной программы \texttt{torus\_rank2\_p3.py}. Для запуска объединить три блока в порядке страниц.}
+\newpage
+\hdr{Таблица и 120 троек}
+Прямая через два независимых корня параллельна их разности. Из двух знаков выбирается тот, который даёт нужное значение определителя на первом корне. Матрицы ниже задают левые присоединённые операторы.
+{\fontsize{8.2}{10.1}\selectfont
+\begin{verbatim}
+def det(i,j):
+    a,b = roots[i]
+    c,d = roots[j]
+    return mod(a*d-b*c)
+
+def add(i,j):
+    return roots.index(tuple(mod(a+b) for a,b in zip(roots[i],roots[j])))
+
+def line(i,j):
+    r = add(i,j^1)//2*2
+    return r+int(det(r,i)<0)
+
+def gram(parameters):
+    a,b,c,d = [parameters[i]*parameters[i+1] for i in pos]
+    return sp.Matrix([[b+c+d,d-c],[d-c,a+c+d]])
+
+def table(parameters):
+    G = gram(parameters)
+    tab = {}
+    for i,j in pairs:
+        if i>=8:
+            ans = zero
+        elif j>=8:
+            ans = -roots[i][j-8]*E[i]
+        elif j==i^1:
+            ans = sp.Matrix.vstack(sp.zeros(8,1),G*sp.Matrix(roots[i]))
+        else:
+            ans = det(i,j)*parameters[line(i,j)]*E[add(i,j)]
+        tab[i,j] = ans
+        tab[j,i] = -ans
+    for i in range(10):
+        tab[i,i] = zero
+    return tab
+
+def adj(tab,i):
+    return sp.Matrix.hstack(*(tab[i,j] for j in range(10)))
+tab = table(z)
+M = [adj(tab,i) for i in range(10)]
+count = 0
+for i,j,k in combinations(range(10),3):
+    check(M[i]*tab[j,k] + M[j]*tab[k,i] + M[k]*tab[i,j])
+    count += 1
+assert count == 120
+print("Jacobi:", count)
+\end{verbatim}
+}
+Кососимметричность встроена в таблицу, поэтому достаточно неупорядоченных троек без повторений. Проверяется вся нормированная компонента, включая точки с нулевым определителем.
+\src{Таблица и контактная проверка адаптированы из архивной программы \texttt{torus\_rank2\_p3.py}. Для запуска объединить три блока в порядке страниц.}
+\newpage
+\hdr{Все 45 контактных скобок}
+Для каждой пары сравниваем многочлены после умножения на \(\eps^2\). Проверка показателя \(\eps\) подтверждает устранение знаменателей. Моном отбрасываем, только если одна из степеней \(x,y,v\) не меньше трёх.
+{\fontsize{8.2}{10.1}\selectfont
+\begin{verbatim}
+def verify_contact():
+    x,y,v=sp.symbols("x y v")
+    def contact(f,g):
+        def d(q):
+            return 2*q-x*q.diff(x)-y*q.diff(y)
+        return d(f)*g.diff(v)-d(g)*f.diff(v)+f.diff(x)*g.diff(y)-f.diff(y)*g.diff(x)
+    def truncated_zero(f):
+        f=sp.expand(eps**2*f)
+        for term in f.as_ordered_terms():
+            coeff,mon=term.as_coeff_Mul()
+            degrees=mon.as_powers_dict()
+            assert coeff.is_Integer and degrees[eps]>=0
+            if max(degrees[g] for g in (x,y,v))<3:
+                assert not mod(coeff), term
+    # A=alpha, B=alpha+beta, C=2alpha+beta, D=-beta.
+    # Порядок соответствует AaBbCcDd h1 h2, h1=H_beta-Z, h2=-H_beta-Z.
+    old=sp.Matrix([(1+eps)*x*y*y+eps*y*v,x,(1+eps)*x*x*y-eps*x*v,
+                   y,eps*(1+eps)*x*x*y*y-eps**2*v*v,1,y*y,-x*x,-x*y-v,x*y-v])
+    scalars=[1,1,1,1,1,1/eps,-1,1,1,1]
+    basis=sp.diag(*scalars)*old
+    # Три поправки из раздела 4, индексы начинаются с нуля.
+    change={(5,3):delta*old[7],(5,6):delta*old[2],(3,6):-delta/eps*old[4]}
+    target=table([0,delta/eps,0,0,1,1,-1,eps])
+    for i,j in pairs:
+        value=contact(basis[i],basis[j])
+        value+=scalars[i]*scalars[j]*(change.get((i,j),0)-change.get((j,i),0))
+        truncated_zero(value-basis.dot(target[i,j]))
+    print("Проверены 45 скобок контактной модели L(eps,delta,0) при eps != 0.")
+
+verify_contact()
+\end{verbatim}
+}
+Проверены 120 троек и 45 пар. Вычисление старшей скобки и отождествление с контактной таблицей не заменяют доказательство полноты R111–R112.
+\src{Таблица и контактная проверка адаптированы из архивной программы \texttt{torus\_rank2\_p3.py}. Для запуска объединить три блока в порядке страниц.}
+\end{document}
