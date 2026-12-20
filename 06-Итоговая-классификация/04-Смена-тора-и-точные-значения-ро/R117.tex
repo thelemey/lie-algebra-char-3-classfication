@@ -1,0 +1,166 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 06 \enspace / \enspace Итоговая классификация \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R117}
+\newcommand{\running}{Следствие. Сечения при смене тора}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Когда встречается \(\rho(T)=1\)}
+\term{Задача.} В шагах 6–8 исходным инвариантом служила величина
+\[
+  \rho(T)=\dim W_T,\qquad W_T=T\cap\langle\ad H\rangle_3,\qquad H=C_L(T).
+\]
+В обозначениях R116 опишем все её значения для каждого класса. Отождествляем \(L\) с \(\ad L\) в минимальной оболочке \(P\). В частности, \(H=L\cap C_P(T)\). Пишем \(e=\dim P-\dim L\).
+
+\boxnote{\term{Следствие R116.} При изменении двумерного тора получаются в точности следующие множества значений.
+\[
+ \begin{array}{c|c|c|c}
+  \dim L & e & \{\rho(T)\}&
+  \text{число нильпотентных сечений}\\\hline
+  8 & 2 &\{0\}&4\\
+  9,\ 25 &1 &\{1,2\}&1\text{ или }0\\
+  10,\ 18,\ 26,\ 52,\ 77,\ 79&0&\{2\}&0
+ \end{array}
+\]
+В средней строке одному нильпотентному сечению соответствует \(\rho=1\). При этом данное сечение есть подалгебра Картана размерности \(3\) или \(7\) соответственно.}
+
+\sect{1. Где может находиться тор}
+Если \(P=L\), то \(T\subseteq H\), поэтому \(\rho=2\). Равенство \(P=L\) установлено в размерности \(10\) в R109–R110, в \(18\) в R93, в \(26\) в R17, с. 2, в \(52\) в R35, с. 1, в \(77\) в R25 и в \(79\) в R41 для исходной модели. Во всех этих случаях достаточно замкнутости присоединённого образа относительно кубов.
+
+Для \(\mathcal B_8\) по R81 имеем \(H=0\) при любом \(T\), а кубы базисных операторов порождают двумерное дополнение к \(L\). Поэтому \(\rho=0\).
+
+В размерностях \(9\) и \(25\) по R105 и R13 имеем \(e=1\), а по R116 имеем \(h=1\). Для каждого \(T\)
+\[
+       1\le\dim(T\cap L)\le\dim H=1,\qquad T\cap L=H .
+\]
+Таким образом, \(H\) — прямая в торе. Она либо устойчива относительно куба, либо порождает весь тор. Это даёт только верхний список возможностей. Докажем, что реализуются обе.
+\src{Вывод для размерности 25 ниже дополняет R104. Здесь теорема R116 уже доказана, поэтому это следствие не входит в её предпосылки.}
+\newpage
+\hdr{Две явные смены тора}
+\sect{2. Общий расчёт}
+Пусть \(D,X\in L\), \([D,X]=\pm X\), \(Z\in P\setminus L\) ненулевой полупростой оператор, коммутирующий с \(D,X\), и \(Z^3\in kZ\). В обоих примерах \(Y_c=D-cX\ne0\) и
+\[
+ Y_c^3= D^3-cX-c^3 X^3=Y_c+\gamma(c)Z.
+\]
+Действительно, двойной коммутатор с \(D\) возвращает \(X\), а с \(X\) исчезает. На собственном пространстве \(Z\) со значением \(z\) многочлен \(t^3-t-\gamma(c)z\) имеет производную \(-1\). Поэтому \(Y_c\) полупрост. Итак, \(T_c=kY_c+kZ\) есть двумерный тор. По с. 1 его нулевой вес в \(L\) равен \(kY_c\), откуда
+\[
+             \rho(T_c)=1\quad\Longleftrightarrow\quad\gamma(c)=0.
+\]
+
+\sect{3. Обе девятимерные алгебры}
+Берём в R105 оператор \(D=\ad h\) и вместо обозначения \(X\) для вектора пишем \(X\) для его присоединённого оператора. Имеем
+\[
+       D^3=D,\qquad [D,X]=X,\qquad X^3=Z,\qquad Z^3=Z.
+\]
+Отсюда \(\gamma(c)=-c^3\). Получаем \(\rho=1\) при \(c=0\) и \(\rho=2\) при \(c\ne0\). Для параметра \(c=s^3-s\) из R104 исключительное множество равно \(\F\). В R105, с. 4, проверено совпадение всех четырёх сечений двух разных классов после такой замены тора.
+
+\sect{4. Двадцатипятимерная алгебра}
+В R13 выберем \(\lambda^2=-1\), тогда \(\Lambda=\mathbb F_9\). Для \(D=\ad e_{0,1}\) вес вектора \(e_{\beta,j}\) равен \(\beta\). Положим
+\[
+      X=\ad e_{-1,1},\qquad Z=D^3-D .
+\]
+По R13, с. 2, \(D^9=D,\ X^3=Z,\ Z\notin L\). Имеем \(Z^3=-Z\), а \([D,X]=-X\) даёт \([D^3,X]=-X\), так что \([Z,X]=0\). Здесь \(\gamma(c)=1-c^3\). Единственный особый параметр равен \(1\). В частности,
+\[
+   T_0=kD+kD^3,\quad \rho(T_0)=2,\qquad
+   T_1=k(D-X)+k(D^3-D),\quad \rho(T_1)=1.
+\]
+\src{В обоих примерах исходный \(Z\) внешний и потому независим от \(Y_c\). При \(Z^3=-Z\) торальным элементом служит \(\lambda Z\) с \(\lambda^2=-1\).}
+\newpage
+\hdr{Нильпотентные сечения и Картан}
+\sect{5. Критерий для каждого направления}
+Докажем в условиях R116 критерий шага 8, с. 16,
+\[
+  M_a=H+L_a+L_{-a}\ \text{нильпотентна}
+                 \quad\Longleftrightarrow\quad a(W_T)=0.
+\]
+Если \(a(W_T)=0\), то для \(w\in H\) и степени тройки \(q\ge\dim L\) имеем \(w^q\in W_T\) по R104. Он обнуляет \(M_a\). Для \(w\in L_{\pm a}\) имеем \(w^q\in\ker a\subset T\), что тоже обнуляет \(M_a\). Следовательно, все однородные элементы \(M_a\) нильпотентны в присоединённом действии на \(M_a\). Градуированная лемма Энгеля из R51, с. 3, даёт нильпотентность.
+
+Обратно, при нильпотентности \(M_a\) действие \(H\) строго понижает нижний центральный ряд \(M_a\). То же верно для линейных комбинаций, коммутаторов и кубов этих операторов. Каждый элемент \(W_T\) одновременно полупрост и нильпотентен на \(M_a\), поэтому действует нулём. Поскольку \(L_a\ne0\) по R116, получаем \(a(W_T)=0\).
+
+При \(\rho=0\) условие выполняется во всех четырёх направлениях, при \(\rho=2\) ни в одном. При \(\rho=1\) прямая \(W_T\) устойчива относительно куба и имеет торальную образующую \(t\), так что ровно одно из четырёх направлений её аннулирует.
+
+\sect{6. Самонормализуемость}
+В последнем случае \(H=W_T=kt\) по с. 1. Для найденного направления \(M_a=C_L(t)\). Если \(x\) нормализует \(M_a\), то \([x,t]\in M_a\), откуда \((\ad t)^2x=0\). Полупростота даёт \([t,x]=0\), значит, \(x\in M_a\). Это нильпотентная самонормализующаяся подалгебра размерности \(1+2n\).
+
+Два остальных собственных пространства \(U,V\) элемента \(t\) имеют размерности \(3n\) и \(3n\). По простоте \([U,V]=M_a\), так как \(U+V+[U,V]\) — идеал по Якоби. Действие \(M_a\) на \(U+V\) точно, поскольку ядро централизует также \([U,V]\) и потому лежит в \(Z(L)=0\). \done
+\boxnote{Отсюда в случае \(\rho(T)=1\) возможны ровно разложения размерностей \(3+3+3\) и \(7+9+9\). Это уточняет альтернативу шага 7, с. 6, после классификации ранга два.}
+\src{Нильпотентность сечения и разрешимость сечения различаются. Критерий здесь не используется для замены \(\dim Q_a\) в определении \(d_*\).}
+\end{document}
