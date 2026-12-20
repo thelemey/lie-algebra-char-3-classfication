@@ -1,0 +1,286 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\setmonofont{DejaVu Sans Mono}[Scale=.91]
+\newcommand{\code}{R106}
+\newcommand{\running}{Шаг 7. Проверка таблицы и изоморфизма}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Вычисления в характеристике три}
+Воспроизводим часть программы шага 7, относящуюся к R105. Нумерация с нуля, порядок \(h,X,Y,U_0,U_1,U_2,V_0,V_1,V_2\). Все пять блоков исполняются подряд в Python с SymPy, без оптимизации.
+{\fontsize{8.4}{10.5}\selectfont
+\begin{verbatim}
+from itertools import combinations, product
+import sympy as sp
+from sympy.polys.matrices import DomainMatrix
+if not __debug__: raise RuntimeError("Enable assertions")
+def rank3(M):
+    return DomainMatrix.from_Matrix(M).convert_to(sp.GF(3)).rank()
+def cols(mats):
+    return sp.Matrix.hstack(*(A.reshape(A.rows*A.cols,1) for A in mats))
+al,be,d = sp.symbols("alpha beta d")
+eye9=sp.eye(9)
+e=eye9.col
+zdiag=sp.diag(0,0,0,1,1,1,-1,-1,-1)
+
+
+def mod3(f):
+    f=sp.expand(f)
+    if not f.free_symbols:
+        assert f.is_Integer
+        return sp.Integer((int(f)+1)%3-1)
+    return sp.Poly(f,*sorted(f.free_symbols,key=str),modulus=3).as_expr()
+
+
+def reduce_matrix(M):
+    return M.applyfunc(mod3)
+
+
+def check_mat(M):
+    for x in M:
+        assert mod3(x)==0, x
+\end{verbatim}
+}
+\newpage
+\hdr{Построение таблицы}
+Элемент списка с индексом \(i\) есть матрица \(\ad e_i\). Функция \texttt{raw\_table} принимает независимые коэффициенты после применения коммутатора \(X,Y\). Функция \texttt{table} задаёт результат нормировки.
+{\fontsize{8.4}{10.5}\selectfont
+\begin{verbatim}
+def raw_table(c,A,B,U,V,r):
+    # Таблица до окончательного применения Якоби.
+    M=[sp.zeros(9) for _ in range(9)]
+    def put(i,j,f,k):
+        assert i!=j
+        M[i][k,j]=f
+        M[j][k,i]=-f
+    put(0,1,1,1)
+    put(0,2,-1,2)
+    put(1,2,c,0)
+    for i in range(3):
+        j,k=(i+1)%3,(i+2)%3
+        put(0,3+i,i,3+i)
+        put(0,6+i,i,6+i)
+        put(1,3+i,1,3+j)
+        put(1,6+i,-1,6+j)
+        put(2,3+i,(A,A,A-c)[i],3+k)
+        put(2,6+i,(B,B,B+c)[i],6+k)
+        put(3+j,3+k,U[i],6+(-i)%3)
+        put(6+j,6+k,V[i],3+(-i)%3)
+        for l in range(3):
+            put(3+i,6+l,r[3*i+l],(i+l)%3)
+    return list(map(reduce_matrix,M))
+
+
+def bracket(M,x,y):
+    return reduce_matrix(sum((x[i]*M[i] for i in range(9)),sp.zeros(9))*y)
+
+
+def table(alpha,beta):
+    A=alpha*beta
+    return raw_table(1,A,-A,[alpha]*3,[beta]*3,
+                     (0,A,1,A,1,1,1,-1,A-1))
+\end{verbatim}
+}
+\newpage
+\hdr{Необходимость и достаточность}
+Проверяем четырнадцать уравнений до нормировки, все \(\binom93\) троек после неё и перестановку параметров.
+{\fontsize{7.5}{9.7}\selectfont
+\begin{verbatim}
+def check_reduction():
+    c,A,B=sp.symbols('c A B')
+    U=sp.symbols('u0:3')
+    V=sp.symbols('v0:3')
+    r=sp.symbols('r0:9')
+    M=raw_table(c,A,B,U,V,r)
+    def J(i,j,k):
+        return reduce_matrix(-M[k]*M[i].col(j)-M[i]*M[j].col(k)-M[j]*M[k].col(i))
+    # Равенства, из которых получены все нормированные коэффициенты.
+    eqs={(1,3,4):U[2]-U[1],(1,3,5):U[0]-U[1],
+         (1,6,7):V[1]-V[2],(1,6,8):V[1]-V[0],
+         (1,3,7):r[4]-r[2], (1,4,6):r[6]-r[4],
+         (3,4,7):A*r[4]-r[1],(4,5,6):A*r[6]-r[3],
+         (3,7,8):-B*r[2]-r[1],(3,5,7):-r[1]+U[1]*V[0],
+         (1,3,6):r[0]-r[1]+r[3],
+         (1,3,8):-c*r[2]-r[0]+r[5],(1,5,6):-c*r[6]+r[0]-r[7],
+         (1,4,8):-r[3]+r[5]+r[8]}
+    for p,f in eqs.items():
+        nonzero=[x for x in J(*p) if x!=0]
+        assert nonzero==[mod3(f)],(p,nonzero,f)
+    # Независимая проверка всех векторных тождеств Якоби в F3[alpha,beta].
+    M=table(al,be)
+    for i,j,k in combinations(range(9),3):
+        check_mat(J(i,j,k))
+    for i,j in product(range(9),repeat=2):
+        check_mat(M[i].col(j)+M[j].col(i))
+    check_mat(M[1]**3-zdiag)
+    assert M[0]==sp.diag(0,1,-1,0,1,-1,0,1,-1)
+    # Действие S на M_+ и M_-.
+    orders=[[1,4,7],[2,5,8]]
+    for root,expected in [(3,[(-e(4),al*e(7),al*be*e(1)),(-al*be*e(5),-al*e(8),e(2))]),
+                          (6,[(e(7),-al*be*e(1),be*e(4)),(al*be*e(8),-e(2),-be*e(5))])]:
+        for order,values in zip(orders,expected):
+            for j,target in zip(order,values):
+                check_mat(M[root].col(j)-target)
+    # Обмен U,V с одновременной заменой X,Y на противоположные.
+    change=sp.Matrix.hstack(e(0),-e(1),-e(2),*(e(j) for j in (6,7,8,3,4,5)))
+    N=table(be,al)
+    for i,j in combinations(range(9),2):
+        check_mat(bracket(M,change.col(i),change.col(j))-change*N[i].col(j))
+    print("Коэффициенты до нормировки и 84 векторных тождества Якоби над F_3[alpha,beta]: OK")
+\end{verbatim}
+}
+\newpage
+\hdr{Полиномиальный переход}
+Проверяем формулу (2) R105 в матрицах над \(\F[d]\). Точное деление на степени \(1+d\) выполняет \texttt{exquo}.
+{\fontsize{8.4}{10.5}\selectfont
+\begin{verbatim}
+def check_isomorphism():
+    # Построение девяти столбцов в L(0,0). Без деления на d.
+    M=table(0,0)
+    a,b=1+d,1-d
+    def ad(x):
+        return reduce_matrix(sum((x[i]*M[i] for i in range(9)),sp.zeros(9)))
+    def f(x,y):
+        return bracket(M,x,y)
+    h=reduce_matrix(e(0)+a*e(5)+b*e(8)+a*a*b*e(3)+a*b*b*e(6))
+    X=reduce_matrix(e(1)+a*b*e(2)-a*e(3)+b*e(6))
+    H=ad(h)
+    Q=reduce_matrix(eye9-H**2)
+    C=reduce_matrix(ad(X)**3)
+    check_mat(H**3-H)
+    check_mat(C**3-d**6*C)
+    check_mat(H*X-X)
+    def quotient(M,g):
+        G=sp.Poly(g,d,modulus=3)
+        return M.applyfunc(lambda z:sp.Poly(z,d,modulus=3).exquo(G).as_expr())
+    U0=quotient((C+d**3*eye9)*C*Q.col(3),a**2)
+    V0=quotient((C-d**3*eye9)*C*Q.col(6),a**4)
+    U1=f(X,U0)
+    U2=f(X,U1)
+    V1=-f(X,V0)
+    V2=-f(X,V1)
+    Y=f(U0,V2)
+    col=[h,X,Y,U0,U1,U2,V0,V1,V2]
+    w=[0,1,2]*3
+    F=sp.Matrix.hstack(*col)
+    assert mod3(F.det(method='domain-ge')-d**36)==0
+    N=table(1-d**6,1)
+    # Полиномиальная проверка после умножения равенства на d^(wi+wj+2).
+    G=F*sp.diag(*(d**(2-r) for r in w))
+    for i,j in combinations(range(9),2):
+        check_mat(d**2*f(col[i],col[j])-d**(w[i]+w[j])*G*N[i].col(j))
+    print("Изоморфизм L(1-d^6,1) -> L(0,0): det F=d^36 и все 36 пар над F_3[d] проверены.")
+\end{verbatim}
+}
+\newpage
+\hdr{Внутренность кубов}
+Проверяем ранги, кубы и критерий замкнутости \(K\) для обоих представителей. Значение \(Z\) в локальной переменной программы обозначает разность после вычитания внешнего слагаемого.
+{\fontsize{8.4}{10.5}\selectfont
+\begin{verbatim}
+def check_separation():
+    for m in (0,1):
+        M=table(m,m)
+        assert rank3(cols(M+[zdiag]))==10
+        ell=e(1)+m*(e(4)-e(7))
+        eta=e(0)-m*(e(3)+e(6))
+        for i,x in enumerate(M):
+            Z=reduce_matrix(x**3-ell[i]*zdiag)
+            check_mat(Z-Z[1,1]*M[0])
+        F=sp.Matrix.vstack(*(ell.T*x for x in M))
+        E=F-eta*ell.T+ell*eta.T
+        if m==1:
+            check_mat(E)
+        else:
+            assert ell[5]==ell[8]==0 and mod3(F[5,8])==-1
+    print("Неизоморфность: замкнутость гиперплоскости относительно скобки различна.")
+
+
+check_reduction()
+check_isomorphism()
+check_separation()
+\end{verbatim}
+}
+\sect{Чтение проверки}
+Столбцы \(M_i\), развёрнутые в векторы, задают девять независимых внутренних дифференцирований. Добавление \(Z=(\ad X)^3\) повышает ранг до десяти. Для \(m=1\) проверено тождество с \(\eta\) на всех парах. Для \(m=0\) проверен выход из ядра на паре с индексами \(5,8\).
+
+\boxnote{Программа не накладывает на параметры уравнение \(x^3=x\). Нулевые остатки получаются покоэффициентно над простым полем и доказывают тождества над \(k\). В частности, проверка столбцов при \(d=1\) не требует деления на \(1-d\).}
+\src{Источник листинга — архивная программа \texttt{materials/switch\_rho\_char3.py}, функции построения, редукции, изоморфизма и разделения. Порядок запуска приведён в PLAN.md.}
+\end{document}

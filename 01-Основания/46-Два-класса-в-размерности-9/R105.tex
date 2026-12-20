@@ -1,0 +1,205 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R105}
+\newcommand{\running}{Ветвь II. Два класса в размерности девять}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Таблица с двумя параметрами}
+Пусть \(d_*=3,\ n=\dim H=1\) в условиях R104, с. 3. После смены тора фиксируем в минимальной оболочке \(h,z\) и \(X\in L_{1,0}\) с \(X^3=z\). Выбираем ненулевые \(Y\in L_{-1,0}, U_0\in L_{0,1}, V_0\in L_{0,-1}\). Циклы \(U_{i+1}=[X,U_i]\), \(V_{i+1}=-[X,V_i]\) согласованы по действию \(z\). В порядке
+\[
+ h,X,Y,U_0,U_1,U_2,V_0,V_1,V_2
+\]
+получим следующую таблицу \(\mathfrak L_{\alpha,\beta}\) при \(A=\alpha\beta,\ (G_0,G_1,G_2)=(h,X,Y)\). Индексы по модулю три.
+\[
+ \begin{aligned}
+ {}[h,X]&=X,&[h,Y]&=-Y,&[X,Y]&=h,\\
+ [h,U_i]&=iU_i,& [X,U_i]&=U_{i+1},& [Y,U_i]&=a_iU_{i-1},\\
+ [h,V_i]&=iV_i,& [X,V_i]&=-V_{i+1},& [Y,V_i]&=-a_iV_{i-1},
+ \end{aligned}
+\]
+\[
+ \begin{gathered}
+ (a_0,a_1,a_2)=(A,A,A-1),\\
+ [U_{i+1},U_{i+2}]=\alpha V_{-i},\qquad
+ [V_{i+1},V_{i+2}]=\beta U_{-i},\\
+ [U_i,V_j]=r_{ij}G_{i+j},\qquad
+ (r_{ij})=\begin{pmatrix}0&A&1\\ A&1&1\\1&-1&A-1\end{pmatrix}.
+ \end{gathered} \tag{1}
+\]
+
+\sect{Вывод коэффициентов}
+Сначала пишем \([X,Y]=ch\), коэффициенты действия \(Y\) на \(U_i,V_i\) обозначаем \(a_i,b_i\), а параметры двух внутренних скобок допускаем зависящими от \(i\). Из коммутатора действий \(X,Y\)
+\[
+ a_i-a_{i+1}=ci,\qquad b_{i+1}-b_i=ci,\qquad
+ a=(A,A,A-c),\quad b=(B,B,B+c).
+\]
+Применяя \(\ad X\) к парам внутри \(U,V\), получаем постоянные \(\alpha,\beta\). На смешанных парах раскрываем
+\([X,r_{ij}G_{i+j}]=(r_{i+1,j}-r_{i,j+1})G_{i+j+1}\). Отсюда
+\[
+ \begin{gathered}
+ r_{02}=r_{11}=r_{20}=p,\qquad r_{00}=r_{01}-r_{10},\\
+ r_{12}=r_{00}+cp,\qquad r_{21}=r_{00}-cp,\qquad r_{22}=r_{10}-r_{12}.
+ \end{gathered}
+\]
+Сумма \(U+V+[U,V]\) есть идеал по весам \(z\) и Якоби, где \(U,V\) обозначают линейные оболочки троек. По простоте \([U,V]=kh+kX+kY\), в частности \(p\ne0\).
+
+В выражении \(\sum_{\cyc}[[x,y],z]\) для троек \((U_0,U_1,V_1),(U_1,U_2,V_0)\), \((U_0,V_1,V_2),(U_0,U_2,V_1)\) коэффициенты при \(U_2,U_0,V_0,U_0\) равны
+\[
+        Ap-r_{01},\quad Ap-r_{10},\quad -Bp-r_{01},\quad \alpha\beta-r_{01}.
+\]
+Поэтому \(r_{00}=0,\ B=-A,\ r_{01}=r_{10}=Ap=\alpha\beta\). Для появления \(h\) нужно \(c\ne0\). Меняем \(Y\) на \(Y/c\), все \(U_i\) на \(U_i/(cp)\). Теперь \(c=p=1\), что после переобозначения даёт (1). Все \(84\) тождества Якоби проверены над \(\F[\alpha,\beta]\) в R106.
+\newpage
+\hdr{Изоморфизм со сменой тора}
+На любой таблице (1) оператор \(Z=(\ad X)^3\) имеет веса \(0,1,-1\) на \(\langle h,X,Y\rangle,U,V\). Все девять весов \(\ad h,Z\) различны. Поэтому любой ненулевой идеал содержит базисный вектор. Из \(U_i,V_i\) сдвигами и скобкой \([U_0,V_2]=Y\) получаем \(Y\). Из \(X\) или \(Y\) получаем \(h\), затем все векторы ненулевого первого веса и сдвигами остальные. Значит, таблица проста.
+
+\sect{Снятие параметров}
+Замена \(U_i,V_i\) на \(rU_i,r^{-1}V_i\) даёт параметры \(r^3\alpha,r^{-3}\beta\). Обмен троек с одновременной сменой знаков \(X,Y\) переставляет параметры. Кроме \((0,0)\), можно добиться \(\beta\ne0\) и взять \(r^3=\beta\). Остаётся \(\mathfrak L_{A,1}\).
+
+При \(A\ne1\) выбираем \(d^6=1-A,\ d\ne0,-1\), причём при \(A=0\) берём \(d=1\). В \(\mathfrak L_{0,0}\) положим \(a=1+d,\ b=1-d\) и возьмём столбцы
+\[
+ \begin{aligned}
+ h'&=h+aU_2+bV_2+a^2bU_0+ab^2V_0,\\
+ X'&=X+abY-aU_0+bV_0,\\
+ Q&=I-(\ad h')^2,\qquad C=(\ad X')^3,\\
+ U'_0&=a^{-2}(C+d^3I)CQ U_0,\qquad
+ V'_0=a^{-4}(C-d^3I)CQ V_0,\\
+ U'_{i+1}&=[X',U'_i],\qquad V'_{i+1}=-[X',V'_i]\quad (i=0,1),\\
+ Y'&=[U'_0,V'_2].
+ \end{aligned} \tag{2}
+\]
+Обозначим их матрицу в порядке с. 1 через \(F\), положим \(w=(0,1,2,0,1,2,0,1,2)\). В R106 над \(\F[d]\) проверяются точность деления в (2) и равенства
+\[
+    \det F=d^{36},\qquad d^2[F_i,F_j]=
+          \sum_l d^{2+w_i+w_j-w_l}c_{ij}^l(1-d^6,1)F_l .
+\]
+Здесь \(c_{ij}^l\) — коэффициенты (1). Следовательно, \(e_i\mapsto d^{-w_i}F_i\) задаёт изоморфизм с определителем \(d^{27}\). Этот переход допускает смену тора.
+
+\boxnote{Осталось не более двух классов. При \(\alpha\beta=1\) получаем \(L_1=\mathfrak L_{1,1}\). При \(\alpha\beta\ne1\) получаем \(L_0=\mathfrak L_{0,0}\), включая случаи одного и двух нулевых параметров.}
+\src{Архивный шаг 7, с. 8–12. В R106 приведена вычислительная часть с формальными переменными.}
+\newpage
+\hdr{Два класса и пример R94}
+Для \(m=0,1\) в \(L_m\) положим \(\ell_m=X^*+m(U_1^*-V_1^*)\). По (1) на каждом базисном \(x\) получаем
+\[
+          (\ad x)^3\equiv \ell_m(x)^3 Z\pmod{\ad L_m}.
+\]
+Проверка R106 вычисляет также остаток как кратное \(\ad h\). Для суммы применяем формулу куба R104. Оператор \(Z\) внешний, поскольку внутренние операторы нулевого веса кратны \(\ad h\), а \(Z\) и \(\ad h\) независимы. Из \(Z^3=Z\) и идеальности \(\ad L_m\) следует \(P=\ad L_m+kZ\).
+
+Для \(D=\ad h+\lambda Z,\ \lambda\notin\F\) все девять собственных значений различны и \(C_P(D)=k\ad h+kZ\). Тор большей размерности дал бы непустое открытое множество в \(P\), на котором \(D,D^3,D^9\) независимы, по аргументу R94, с. 2. Оно пересеклось бы с открытым условием \(\dim C_P(D)\le2\), что невозможно. Значит, \(\TR=2\). На данном торе сечение \(\langle h,X,Y\rangle\) есть \(\so\). На всех торах все кратности единичны по R69, с. 2–3. Поэтому \(d_*=3\) по R66.
+
+\sect{Инвариант обычной алгебры}
+Подпространство \(K(L)=\{x:(\ad x)^3\in\ad L\}\) сохраняется при изоморфизме. Для \(L_m\) это \(\ker\ell_m\). При \(m=0\) элементы \(U_2,V_2\) из ядра дают \(-X\) вне ядра. При \(m=1\) по таблице, с \(\eta=h^*-U_0^*-V_0^*\),
+\[
+             \ell_1([x,y])=\eta(x)\ell_1(y)-\ell_1(x)\eta(y).
+\]
+Только во втором случае \(K\) есть подалгебра. Полнота и различимость доказаны.
+
+\sect{Где находится пример R94}
+В базисе \(e_\alpha\) из R94 куб каждого присоединённого оператора равен \(D^3-\alpha^2D\), где \(D=\ad e_0\) и \(D^3\) внешний. Поэтому \(K=\ker f\) при \(f(\sum c_\alpha e_\alpha)=\sum c_\alpha\). Для \(g(\sum c_\alpha e_\alpha)=\sum\alpha c_\alpha\) имеем
+\[
+               f([x,y])=f(x)g(y)-g(x)f(y).
+\]
+Значит, пример R94 изоморфен \(L_1\). Этот вывод не требует узнавания модели по названию. \done
+\src{Для обеих моделей исходный тор имеет \(\rho=1\), а общий в семействе R104 имеет \(\rho=2\). Следующая страница объясняет, почему одних сечений недостаточно для различения.}
+\newpage
+\hdr{Совпадение всех четырёх сечений}
+В обеих моделях \(L_m\) на торе \(\langle\ad h,Z\rangle\) сечение \(\langle h,U_0,V_0\rangle\) абелево. Три остальных имеют фактор \(\so\). Покажем явно, как получить тор, на котором все четыре сечения изоморфны \(\so\) и их таблицы согласованы в двух моделях.
+
+Пусть \(s\in k\setminus\F,\ t=s^3-s,\ y=h-tX,\ D=\ad y\). Из \(D^3=D-t^3Z\) следует, что \(D+s^3Z,Z\) — торальный базис. Оба оператора принадлежат оболочке \(kD\). Нулевой вес равен \(ky\), что видно в централизаторе \(Z\) по действию \(D\) на \(\langle h,X,Y\rangle\). Для направления \((1,0)\) это же пространство даёт первое сечение.
+
+\sect{Остальные три направления}
+При \(i\in\F,\ b=i-s^3\) положим
+\[
+ \begin{aligned}
+ p_i&=t(1-b)U_0+t^2U_1-b(1-b)U_2,\\
+ n_i&=t(1+b)V_0-t^2V_1-b(1+b)V_2 .
+ \end{aligned}
+\]
+По \(b^3-b=-t^3\) и формулам сдвига в (1) имеем \(Dp_i=bp_i,\ Dn_i=-bn_i\). Это векторы противоположных весов \(\pm(i,1)\). Их скобка лежит в \(ky\), а коэффициент при \(h\) равен \(-t^2 b(1+b)-t^2 b(1-b)=t^2 b\). Итак,
+\[
+                     [p_i,n_i]=t^2b\,y .
+\]
+Так как \(b\ne0\), в базисе \(b^{-1}y,p_i,(t^2b^2)^{-1}n_i\) имеем стандартную таблицу \(\so\). Все вычисления одинаковы для двух \(m\).
+
+\sect{Где проявляется различие}
+Отображение по одноимённым базисным векторам отождествляет торы и таблицы каждого сечения с общим нулевым весом. Однако при \(m=0\) пространство \(U\) абелево, а при \(m=1\) скобка \(\Lambda^2U\to V\) есть изоморфизм по (1). В частности, скобки \(p_i,p_j\) при \(i\ne j\) различны. Отсутствие произвольного изоморфизма, в том числе меняющего тор, следует из с. 3.
+\src{Архивный шаг 8, с. 14–15. Общая таблица распознавания сечений при простоте исходной алгебры восстановлена в R60–R66.}
+\end{document}

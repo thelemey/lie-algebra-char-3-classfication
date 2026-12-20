@@ -1,0 +1,166 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R104}
+\newcommand{\running}{Шаг 7. Смена тора и внутренняя прямая}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Как перейти от одной прямой к двум}
+Работаем над алгебраически замкнутым полем \(k\) характеристики три. Пусть \(L\) конечномерна, \(U=\ad L,\ P=\env{U}\subseteq\Der L,\ \TR(L)=2\). Для двумерного тора \(T\subseteq P\) обозначим
+\[
+ H=C_L(T),\quad E=C_P(T),\quad F=\env{\ad H},\quad
+ W_T=T\cap F,\quad \rho(T)=\dim W_T .
+\]
+\boxnote{Если \(\rho(T)=1\), то на полиномиальном семействе торов, проходящем через \(T\), общее значение \(\rho\) равно двум. Поэтому \(\max\rho\in\{0,2\}\). В первой части простота не нужна.}
+
+\sect{Выбор двух образующих}
+Для любого однородного базиса \(\mathcal X\) пространства \(U\) выполняются
+\[
+ P=\spn_k\{X^{3^j}:X\in\mathcal X,\ j\ge0\},\qquad [P,P]\subseteq U .
+\]
+Действительно, \(U\) есть идеал в \(\Der L\), а \([X^3,Y]=[X,[X,[X,Y]]]\). Куб суммы отличается от суммы кубов на \([X,[X,Y]]+[Y,[Y,X]]\). По эквивариантности \(E\cap U=\ad H\), и \(F\) есть ограниченный идеал в \(E\).
+
+Положим \(q=3^m\ge\dim L,\ m\ge1\). При \(D\in E\) полупростой оператор \(D^q\) принадлежит \(T\) по максимальности. Для \(X\in U_b,\ b\ne0\) имеем \(X^3\in E\) и \(X^q\in\ker b\subseteq T\) по \([X^q,X]=0\) и полупростоте \(X^q\). Отсюда
+\[
+                T=W_T+\sum_{b\ne0,\ \exists X\in U_b:\ X^q\ne0}\ker b .
+\]
+В самом деле, в абелевом \(E/F\) остаются образы степеней ненулевых весов с \(j\ge1\). Выразим через них образ элемента \(T\) и возведём в степень \(q\). В факторе операция аддитивна, на \(T\) она сюръективна, а разность двух представителей в \(T\) принадлежит \(W_T\).
+
+При \(\rho(T)=1\) найдётся \(y\in H\) с \((\ad y)^q\ne0\), иначе по Энгелю \(F\) одновременно строго треугольна. Выбираем \(b,X\) в сумме с \(\ker b\ne W_T\). Обе прямые устойчивы относительно кубов. Масштабируем \(y,X\) так, чтобы
+\[
+ h=(\ad y)^q,\quad z=X^q,\quad h^3=h,\quad z^3=z,\quad b(h)=1 .
+\]
+\src{Архивный шаг 7, с. 1–2. Буква \(h\) здесь обозначает оператор, размерность нулевого веса указывается явно.}
+\newpage
+\hdr{Параметр и четыре исключения в плоскости}
+Для \(s\in k\) положим \(t=s^3-s\) и
+\[
+ h_s=h-\sum_{j=0}^{m-1}t^{3^j}X^{3^j}+s^q z,\qquad T_s=kh_s+kz .
+\]
+Поскольку \([h,X]=X\), имеем \((h-tX)^3=h-tX-t^3X^3\). Остальные степени \(X\) в сумме коммутируют с \(h,X,z\). Поэтому
+\[
+ h_s^3-h_s=-t^qX^q+(s^{3q}-s^q)z=0,\qquad h_{s+1}=h_s+z .
+\]
+Независимость образующих следует из \([h_s,X]=X,\ [z,X]=0\). Они коммутируют и диагонализируемы. Получили тор при каждом \(s\), причём \(T_0=T_1=T\).
+
+\sect{Проектор на новый нулевой вес}
+Положим \(y_s=(I-h_s^2)y\). Из \(zy=0\) следует \(zy_s=0\), а \(h_sy_s=0\) по кубу. Поэтому \(D_s=(\ad y_s)^q\in W_{T_s}\). В разложении
+\[
+                         D_s=A(s)h_s+B(s)z
+\]
+обе координаты полиномиальны. Коэффициент \(A\) читается по любому фиксированному ненулевому элементу матрицы \(X\) из равенства \([D_s,X]=A(s)X\), а \(B\) из разности \(D_s-A(s)h_s\). На концах \(y_0=y_1=y\), так что \(D_0=D_1=h\). Отсюда
+\[
+             (A(0),B(0))=(1,0),\qquad (A(1),B(1))=(1,-1).
+\]
+Определитель координат \(D_s,D_s^3\) равен
+\[
+                       AB^3-A^3B=AB(B-A)(B+A).
+\]
+Первое значение исключает тождественное обращение в нуль трёх множителей, второе исключает нулевой многочлен \(B\). Вне конечного множества обе степени порождают \(T_s\) и принадлежат \(W_{T_s}\). Это доказывает утверждение с. 1. \done
+
+\sect{Кратности при переходе}
+В базисе \(h_s,z\) проектор веса \((i,j)\) равен \((I-(h_s-iI)^2)(I-(z-jI)^2)\). Его ранг постоянен по минорам проектора и дополнения на аффинной прямой. При \(s=1\) метка меняется по правилу \((i,j)\mapsto(i+j,j)\), поэтому соответствующие исходные кратности равны.
+\src{Архивный шаг 7, с. 3–4. В R73 нулевой максимум уже отождествлён с ветвью I.}
+\newpage
+\hdr{Обратный переход в размерности девять}
+Теперь \(L\) проста неабелева, \(d_*=3,\ n=1,\ \dim H=1\). По R72 все девять пространств любого тора одномерны. Отождествляем \(L\) с \(\ad L\). Каждый \(D\in E\) действует по скаляру на каждом весе. Поэтому \(E\) состоит из совместно диагональных операторов и равно \(T\) по максимальности. По \([P,P]\subseteq L\) ненулевые веса \(P\) лежат в \(L\), откуда
+\[
+       H=L\cap T,\qquad \dim P=10,\qquad X^3\in\ker b\quad(X\in L_b,\ b\ne0).
+\]
+Докажем существование тора с \(\rho=1\). Если прямая \(H=ky\) устойчива относительно куба, всё доказано. Иначе \(y^3\notin L\), а \(b(y)\ne0\) при любом \(b\ne0\), так как \(\ker b\) устойчива относительно куба.
+
+\sect{Ненулевой куб}
+Если \(X\in L_b\) и \(X^3\ne0\), нормируем \(b(y)=1\). Тогда \(y^3-y\in\ker b=kX^3\). Берём \(c^3 X^3=y^3-y\) и получаем
+\[
+                    (y-cX)^3=y^3-cX-c^3X^3=y-cX.
+\]
+Новый тор \(k(y-cX)+\ker b\) содержит внутренний торальный элемент. Его нулевой вес одномерен, поэтому \(\rho=1\).
+
+\sect{Если все корневые кубы нулевые}
+Противоположные скобки порождают \(H\) по простоте, поскольку их сумма с ненулевыми весами есть идеал. Берём \([X,Y]=y\), \(X\in L_b,\ Y\in L_{-b}\), нормируя \(b(y)=1\). Для \(D=y-X\) имеем \(D^3-D=y^3-y\in\ker b\). На каждом собственном пространстве правой части оператор \(D\) удовлетворяет сепарабельному уравнению \(u^3-u=\lambda\). Значит, \(kD+\ker b\) есть тор. Относительно него \(Y+y+X\) имеет ненулевой вес по
+\[
+             [D,Y+y+X]=-Y-y-X,\qquad [\ker b,Y+y+X]=0 .
+\]
+Куб этого вектора по модулю \(L\) равен \(y^3\ne0\bmod L\). Теперь применим предыдущий случай, если новый нулевой вес ещё не торальная прямая.
+
+\boxnote{Выбираем найденный тор и \(h\in H,\ h^3=h\ne0\). По с. 1 существует вес \(b\) с \(b(h)=1\) после выбора знака и вектор \(X\in L_b\), для которого \(X^3=z\) торальный и независим от \(h\). Это исходные данные R105.}
+\src{Архивный шаг 7, с. 7–8. Условие на кратности здесь уже следует из восстановленного шага 11.}
+\end{document}
