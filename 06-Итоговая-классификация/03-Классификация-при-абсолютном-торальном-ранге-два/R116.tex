@@ -1,0 +1,180 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 06 \enspace / \enspace Итоговая классификация \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R116}
+\newcommand{\running}{Теорема о простых алгебрах торального ранга два}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Простые алгебры торального ранга два}
+\term{Теорема по результатам реконструкции.} Пусть \(k\) — алгебраически замкнутое поле характеристики три. Пусть \(L\) — конечномерная простая неабелева алгебра Ли над \(k\) абсолютного торального ранга два. Ограничиваемость не предполагается. С точностью до обычного изоморфизма список имеет следующий вид.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}cclll@{}}
+\hline
+\(\dim L\)&\((n,h)\)&Ветвь&Представители&Таблица и вывод\\ \hline
+8 & \((1,0)\)& I & \(\mathcal B_8\) & R80–R81\\
+9 & \((1,1)\)& II & \(\mathfrak L_{0,0},\ \mathfrak L_{1,1}\) & R104–R106\\
+10 & \((1,2)\)& II & \(L(\eps),\ M=L(-1,-1,0)\) & R110–R113\\
+18 & \((2,2)\)& II & \(W(2;\mathbf1),\ F(1)\) & R95–R103\\
+25 & \((3,1)\)& III & \(\mathcal L_\lambda,\ \lambda^2=-1\) & R11–R13\\
+26 & \((3,2)\)& III & \(B00,\ B01\) & R14–R17\\
+52 & \((6,4)\)& IV & \(S(3;\mathbf1)^{(1)}\) & R32–R36\\
+77 & \((9,5)\)& IV & \(\mathcal L\) из R25 & R18–R31\\
+79 & \((9,7)\)& IV & \(H(4;\mathbf1)^{(2)}\) & R37–R43\\ \hline
+\end{tabular}
+\endgroup
+
+Для семейства в размерности десять действует ровно одно отождествление параметров
+\[
+ L(\eps)\simeq L(\eps')\quad\Longleftrightarrow\quad
+ \eps'\in\{\eps,\eps^{-1}\},\qquad \eps,\eps'\in k^\times .
+\]
+В частности, \(L(-1)\simeq\mathfrak{sp}_4(k)\). В размерности 25 оба выбора \(\lambda\) представляют один класс. Иных повторений нет.
+
+\boxnote{Список состоит из одного семейства и двенадцати классов вне него. При любом двумерном торе нулевой вес имеет размерность \(h\), каждый из восьми ненулевых весов имеет размерность \(n\). В частности, \(n\le9,\ h\le7,\ \dim L\le79\). Все три границы достигаются в последней строке.}
+
+\sect{Как устроено доказательство}
+На с. 2 получаем единый список локальных факторов и выделяем четыре ветви. На с. 3–4 выводим все строки таблицы и проверяем различимость. Номера R отсылают к доказательствам отдельных лемм и явным таблицам. Обозначения \(B00,B01\) локальны для R17, символ \(\mathcal L\) в размерности 77 обозначает ровно скобку R25.
+\src{Результат касается указанного абсолютного торального ранга. Из одной лишь размерности произвольной простой алгебры в общем случае этот ранг не выводится. Особый результат для размерности 10 дан в R110.}
+\newpage
+\hdr{Единый выбор локальных данных}
+\sect{1. Сечение и его радикал}
+В \(P=\langle\ad L\rangle_3\subseteq\Der L\) отождествим \(L\) с \(\ad L\). Абсолютный торальный ранг есть максимальная размерность тора в \(P\). Для двумерного тора \(T\) выберем базис \(t_i^3=t_i\). Собственные значения лежат в \(\F\). Пишем
+\[
+ L=H\oplus\bigoplus_{a\in\F^2\setminus\{0\}}L_a,\qquad H=C_L(T),\qquad
+ M_a=H+L_a+L_{-a},\quad Q_a=M_a/\rad M_a .
+\]
+Везде \(\rad\) означает разрешимый радикал. При \(Q_a\ne0\) по R60 его абсолютный ранг равен единице. У него единственный минимальный идеал. Действительно, фактор по ненулевому идеалу нильпотентен по неравенству рангов, а другой минимальный идеал вкладывался бы в этот фактор. R61 применяет теорему Блока и затем теорему Скрябина к простому фактору этого идеала. R61–R64 исключают дополнительные переменные и доказывают треугольность действия \(H\) на \(L\).
+
+\sect{2. Как читается тип}
+Пусть \(\chi_a(w)=a(\sigma(w))\) — единственное собственное значение \(w\in H\) на \(L_a\), где \(\sigma\) определена в R64 через торальную часть. Для \(B_a(x,y)=\chi_a([x,y])\) на противоположных весах положим \(E_a=L_a/\leker B_a\). Результат R65–R66 даёт
+\[
+\begin{array}{c|c|c}
+ (\rank B_a,\dim\im(H\to\End E_a))& Q_a &\dim Q_a\\\hline
+ (0,0)&0&0\\
+ (1,1)&\so&3\\
+ (3,1)&\ps&7\\
+ (3,2)&(k[x,y]/(x^3,y^3))/k1&8 .
+\end{array}
+\]
+В последней строке скобка равна \(f_xg_y-f_yg_x\) по модулю констант. В ненулевых строках радикал восстанавливается из двух ядер \(B_a\) и ядра действия \(H\) на \(E_a\). В первой строке он равен \(M_a\).
+
+\sect{3. Переход от одной метки к четырём}
+Положим \(d_*=\max_{T,a}\dim Q_a\). Семейство отмеченных торов из R69 для I–III и R50 для IV представляет каждый тор хотя бы одним базисом. На неприводимой компоненте ранги весовых проекторов постоянны, поскольку ранги как проектора, так и его дополнения могут лишь падать при специализации.
+\newpage
+\hdr{Четыре направления и малые кратности}
+Вес \(a\ne0\) активен, если \(x^q\ne0\) для некоторого \(x\in L_a\) и степени тройки \(q\ge\dim L\) в \(\End L\). При наличии двух независимых активных направлений сдвиги действуют на метках транзитивно по R70 и R51. Случаи с недостатком направлений разобраны в R71–R72 и R51. В частности, при полном отсутствии сдвигов в I–III остаются ненулевые кратности \(1\) или \(3\), равные для всех меток. По открытости и неприводимости одновременно достигаются четыре максимума. Поэтому
+\[
+ \dim L=h+8n,\qquad
+ \max_T\sum_{[a]\in\mathbb P^1(\F)}\dim Q_a=4d_* .
+\]
+Первое равенство с одними \(h,n\) верно для всех \(T\). Второе позволяет выбрать тор с четырьмя факторами размерности \(d_*\). Никакого утверждения о сопряжённости всех торов не требуется.
+
+\sect{I. При \(d_*=0\)}
+По R73 применимо условие нулевого максимума шага 6. В R77–R79 подпространства \(N_a\) нильпотентных операторов в \(L_a\) при \(a\ne0\) имеют коразмерность не более единицы, а \(H+\sum N_a\) — собственный идеал. Простота даёт \(H=0,\ n=1\). В R80–R81 получена и проверена таблица
+\[
+ [e_a,e_b]=\det(a,b)e_{a+b},\quad a,b\ne0,\qquad e_0=0 .
+\]
+В частности, кубы \(\ad e_a\) действуют на \(e_b\) скалярами \(\det(a,b)\). Ранг модели проверен независимо от входного условия о ранге.
+
+\sect{II. При \(d_*=3\)}
+R85–R86 дают \(n\le4\), R87 исключает \(4\) делимостью, R88–R90 исключают \(3\) сменой тора. При \(n=1\) действие \(H\) скалярно на каждом ненулевом весе и нулевое на сумме противоположных скобок, равной \(H\). Поэтому \(\ad H\subseteq T\). Ненулевой фактор требует \(h\ge1\).
+
+При \(h=1\) в R104 найден тор с внутренним торальным элементом и корневым вектором с независимым кубом. По R105–R106 условие \(\alpha\beta=1\) в таблице \(\mathfrak L_{\alpha,\beta}\) даёт \(\mathfrak L_{1,1}\), а остальные значения дают \(\mathfrak L_{0,0}\). Обе таблицы просты и имеют ранг два. Пространство \(\{x:(\ad x)^3\in\ad L\}\) замкнуто под скобкой только в первом случае.
+
+При \(h=2\) по R110 можно перейти к шагам 1–2. R111–R113 дают семейство и \(M\), включая проверку простоты и ранга. Параметры разделяются по Кострикину, особый класс отделяется по рангу группы автоморфизмов в R112, с. 7.
+\newpage
+\hdr{Оставшиеся строки и различимость}
+\sect{II. Двумерные ненулевые веса}
+При \(n=2\) в R85 исчезают совместные ядра \(D_a\). R93 из этого выводит \(C_P(T)=T=\ad H\), а затем ограничиваемость \(L\). Действительно, \(P_e=L_e\) при \(e\ne0\), поэтому равенство нулевых частей достаточно. Итак, \(h=2\), и для одного направления \(L=M\oplus U\oplus V\) с размерностями \(6+6+6\). По простоте \([U,V]=M\).
+
+По R95–R98 остаются четыре пары модулей. Для \(\He,\Ab_{00},\Ab_{10},\Ab_{11}\) в этом порядке максимальные ранги смешанной скобки в системе Якоби равны \(6,0,3,6\) по R101. Остаются первая и четвёртая пары. Масштабирование устраняет два ненулевых коэффициента. R99–R103 проверяют модели Франк и Витта и отождествляют с ними обе таблицы. Только у Франк есть ненулевой \(z^{[3]}=z\), для которого \(C=C_L(z)\) имеет фактор \(\so\) по неабелеву радикалу. Это свойство сохраняется при обычном изоморфизме ввиду единственности \(3\)-операции.
+
+\sect{III. При \(d_*=7\)}
+По R74 и R115, с. 1–2, имеем \(n=3,\ h=1,2\). При \(h=1\) нормировка R12 даёт одну скобку, реализованную в R13. При \(h=2\) R14–R16 сводят задачу к пуассонову центральному расширению и конечному списку пар. По R17, с. 2–4, смена сечения даёт ровно два класса. Их различает минимум ранга кососимметрической формы \(f([x,y])\) по ненулевым \(f\in L^*\). Примеры проверены в R13 и R17, включая абсолютный ранг.
+
+\sect{IV. При \(d_*=8\)}
+По R52–R55 и R115, с. 3–4, возможны ровно две пары размерности простого подфактора радикала и коразмерности стабилизатора. Для \((3,2)\) по R18–R31 получаем единственную таблицу размерности \(77\). Для \((1,2)\) по R56–R59 возможны только \(G_{52},G_{79},G_{80}\). По R32–R49 после учёта простоты и ранга остаются \(G_{52}\) и \(G_{79}\).
+
+\boxnote{Все ветви исчерпаны. Классы разных размерностей различны. В размерностях \(9,10,18,26\) различимость проверена внутри соответствующей строки без фиксации тора. Вне семейства число классов равно \(1+2+1+2+1+2+1+1+1=12\). \done}
+\src{Утверждения о рангах \(3\) и \(4\) отдельных деформаций применяются только для их исключения. Классификация при абсолютном торальном ранге от трёх и выше здесь не получена.}
+\end{document}
