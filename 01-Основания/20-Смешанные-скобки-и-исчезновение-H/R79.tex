@@ -1,0 +1,183 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R79}
+\newcommand{\running}{Смешанные скобки и исчезновение нулевого веса}
+\newcommand{\Kb}{\mathfrak K}
+\newcommand{\bb}{\mathcal B_8}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Положение нового нулевого веса}
+В условиях R78 напомним, что \(U=\ad_L L\), \(E=C_P(T)\) и \(N_a=\{x\in U_a:x^q=0\}\). Ключевое включение имеет вид
+\[
+            [N_a,U_b]\subseteq N_{a+b}\qquad
+                  (a,b\text{ независимы}). \tag{1}
+\]
+Фиксируем \(x\in N_a\). Пусть \(a(u)=1,\ \ker a=kz\) в торальном базисе. В формуле R78 берём \(v=0\), поскольку \(x^q=0\). Итак,
+\[
+ u_t=u-\sum_{j=0}^{\nu-1}t^{3^j}x^{3^j},\quad
+ T_t=ku_t+kz,\quad E_t=C_P(T_t),\quad
+ Q_t=\id-(\ad_P u_t)^2\ \text{на }C_a .
+\]
+Здесь \(C_a=C_P(z)\), \(S_a=C_U(z)\). Для линейного отображения \(\sigma:P\to T\) из R77 имеем
+\[
+                   \sigma(u_t)=u,\qquad \sigma(z)=z .
+\]
+Действительно, \(\sigma(U)=0\), а старшие степени \(x\) нильпотентны и лежат в \(E\). Таким образом, \(\sigma|_{T_t}\) сохраняет координаты в указанных базисах.
+
+\sect{Постоянство ранга на факторе}
+Пусть \(I=I_a\) — идеал \(S_a\), порождённый \(U_0\). Он устойчив относительно \(E\), так как \(E\) сохраняет \(S_a\) и \(U_0\). Поэтому он идеал в \(C_a=E+S_a\), и \(Q_t\) сохраняет его. На \(S_a/I\) получаем полиномиальное семейство проекторов. При \(t=0\) индуцированный проектор нулевой, поскольку \(Q_0 S_a=U_0\subseteq I\).
+
+Ранг проектора локально постоянен. Для него и дополнительного проектора ненулевые миноры сохраняются в открытой окрестности, а сумма рангов постоянна. Аффинная прямая неприводима, поэтому ранг на факторе всюду равен нулю. Получаем для \term{каждого} \(t\in k\)
+\[
+                     E_t\cap U=Q_t S_a\subseteq I. \tag{2}
+\]
+Это позволяет работать сразу с тождеством по \(t\) без исключения параметров.
+\newpage
+\hdr{Степени по модулю идеала}
+Положим \(\widehat I=\env I\). Это ограниченный идеал в \(C_a\), поскольку коммутатор любого \(D\in C_a\) со степенью элемента \(I\) снова в \(I\) по (1) R77. По R78 и Энгелю \(I\) действует строго треугольно на \(L\), значит, так же действует \(\widehat I\). Он устойчив под \(T\), и его нулевая компонента состоит из нильпотентных элементов \(E\). Следовательно, \(\sigma(\widehat I)=0\).
+
+По (2) и \([P,P]\subseteq U\) имеем \([E_t,E_t]\subseteq I\). Образ \(E_t\) в \(C_a/\widehat I\) абелев. На этом образе операция степени \(q\) аддитивна. Фактор берётся по ограниченному идеалу, так что операция корректна по формуле куба R77.
+
+\sect{Два применения проектора}
+Для \(D\in E\) имеем \((\ad x)^3D\in U_0\subset I\) по весам и \([P,P]\subseteq U\). Равенства \([u,D]=0,\ [u,[x,D]]=[x,D]\) дают
+\[
+ Q_tD\equiv D+t[x,D]-t^2[x,[x,D]]\pmod I,\qquad Q_tD-D\in U. \tag{3}
+\]
+Действительно, в квадрате \(\ad u_t\) при действии на \(D\) по модулю \(I\) можно оставить только \(\ad u-t\ad x\). Старшие степени \(\ad x\) коммутируют с \(\ad u,\ad x\) и переводят \(D\) в \(I\).
+
+Для \(y\in U_b\) положим \(b_1=b(u),\ b_2=b(z)\) и
+\[
+    Y(t)=\bigl(\id-(\ad_P u_t-b_1 \id)^2\bigr)y=\sum_{i\ge0} t^i y_i .
+\]
+Вектор \(Y(t)\) лежит в \(U\) и имеет метку \(b\) в новом базисе, если ненулевой. Действительно, оператор проектирует на собственное значение \(b_1\) и коммутирует с \(\ad z\). В исходной градуировке
+\[
+          y_i\in U_{b+ia},\qquad y_0=y,\qquad y_1=[x,y]. \tag{4}
+\]
+Каждый коэффициент степени \(j\) в операторе до возведения в квадрат сдвигает вес на \(ja\). Для линейного члена используем \((\ad u-b_1 I)y=0\) и \((\ad u-b_1 I)[x,y]=[x,y]\).
+\newpage
+\hdr{Коэффициент при \(t^{3q}\)}
+Имеем \(Y(t)^3\in E_t\) и \(Y(t)^{3q}\in T_t\) по (2) R77. Последний оператор централизует \(Y(t)\). Поскольку \(\sigma\) возвращает исходные координаты на \(T_t\), получаем также при \(Y(t)=0\)
+\[
+                     b\bigl(\sigma(Y(t)^{3q})\bigr)=0 . \tag{5}
+\]
+Положим \(D_i=y_i^3\in E\) по однородности в (4). Формула куба и (3) дают
+\[
+             Y(t)^3-\sum_i t^{3i}Q_tD_i\in U\cap E_t\subseteq I .
+\]
+В самом деле, все смешанные члены куба лежат в \(U\), и замена \(D_i\) на \(Q_tD_i\) меняет результат на элемент \(U\). Теперь оба выражения лежат в \(E_t\).
+
+В абелевом образе \(E_t\) из с. 2 возводим последнее сравнение в степень \(q\). Только после этого заменяем представителей по (3). Получаем
+\[
+ Y(t)^{3q}\equiv
+ \sum_i t^{3iq}\bigl(D_i+t[x,D_i]-t^2[x,[x,D_i]]\bigr)^q
+                    \pmod{\widehat I}. \tag{6}
+\]
+Аддитивность степени \(q\) на всём \(C_a\) здесь не предполагается. Внутренние степени справа разрешено считать обычными матричными степенями, сохраняя порядок сомножителей.
+
+\sect{Разделение степеней}
+Применим к (6) линейный функционал \(b\circ\sigma\). По (5) и \(\sigma(\widehat I)=0\) справа получаем нулевой полином, поскольку равенство выполнено на бесконечном поле. Степени \(i\)-го слагаемого лежат в отрезке
+\[
+                          [3iq,\,3iq+2q].
+\]
+В степень \(3q\) вносит вклад только \(i=1\), причём требуется постоянный член внутренней степени. По (4) и (2) R77
+\[
+           0=b(\sigma(D_1^q))=b([x,y]^{3q}),\qquad
+                     [x,y]^{3q}\in\ker(a+b)\subseteq T .
+\]
+Так как \(b\) и \(a+b\) независимы, \([x,y]^{3q}=0\). Оператор нильпотентен на \(L\), откуда \([x,y]^q=0\) по \(q\ge\dim L\). Включение (1) доказано.
+\newpage
+\hdr{Собственный идеал и простота}
+Положим
+\[
+                    \Kb=U_0\oplus\bigoplus_{a\ne0}N_a\subset U.
+\]
+Для \([U_0,U_{\pm a}]\) применима локальная лемма R78. Скобка противоположных весов лежит в \(U_0\), а независимые веса разобраны в (1). Осталось проверить совпадающие ненулевые веса.
+
+Для \(x\in N_a,\ y\in U_a\) положим \(w=[x,y]\in U_{-a}\). При \(b\notin\F a\) по Якоби и двум применениям (1)
+\[
+          [w,U_b]\subseteq[x,U_{a+b}]+[y,N_{a+b}]
+                       \subseteq N_{b-a}.
+\]
+Если \(w^q\ne0\), то \(\ad_P w:U_b\to U_{b-a}\) — изоморфизм по R77, с. 2. Поэтому \(U_c=N_c\) при всех \(c\notin\F a\), так как \(b\mapsto b-a\) переставляет эти метки. Все активные веса оказались бы на одной прямой, что противоречит (3) R77 при \(\rho(T)=0\). Значит, \(w\in N_{-a}\).
+
+Таким образом, \(\Kb\) — идеал \(U\), собственный ввиду наличия активных весов. Он устойчив под \(P\), поскольку его сохраняют \(\ad_P U\) и все их последовательные кубы. Последнее наблюдение понадобится в R82.
+
+\sect{Теперь используем простоту}
+Для простой неабелевой \(L\) отображение \(\ad_L:L\to U\) есть изоморфизм. Поэтому \(\Kb=0\). Его нулевая компонента равна \(\ad_L H\), а \(Z(L)=0\), откуда \(H=0\). При каждом \(a\ne0\) имеем \(N_a=0\). По R77, с. 3–4, все восемь пространств ненулевые и каждое имеет размерность не выше единицы. Итак,
+\[
+                 \boxed{H=0,\qquad n=1,\qquad \dim L=8.}
+\]
+
+Теперь \(E=C_P(T)\) сохраняет восемь весовых прямых и действует на \(L\) диагонально. Оно замкнуто относительно кубов и содержит \(T\), поэтому \(E=T\). У каждого ненулевого \(x\in U_a\) куб \(x^3\in E\) ненулевой и централизует \(x\), значит, порождает \(\ker a\).
+
+\boxnote{При \(\mu(L)=0\) доказательство применимо к каждому двумерному тору. Для отдельного тора с \(H=0\) получены те же выводы без условий на остальные торы.}
+\src{Архивный шаг 6, с. 7–8. На с. 1 проекция на факторе даёт (2) для всех параметров. В (4) однородность коэффициентов позволяет взять \(D_i=y_i^3\) при каждом \(i\).}
+\end{document}

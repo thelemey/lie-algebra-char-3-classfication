@@ -1,0 +1,160 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R80}
+\newcommand{\running}{Нормировка скобки по аффинным прямым}
+\newcommand{\Kb}{\mathfrak K}
+\newcommand{\bb}{\mathcal B_8}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Куб фиксирует весовой вектор}
+Сформулируем нормировку для алгебры \(B\) с действием двумерного тора \(T\subseteq\Der B\). Условия таковы.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \(B_0=0\), а все восемь пространств \(B_a\) при \(a\in\G\setminus\{0\}\) одномерны.
+\item Для \(0\ne x\in B_a\) куб \((\ad_B x)^3\) порождает прямую \(\ker a\) в \(T\).
+\end{itemize}
+Для простой \(B=L\) в ветви I оба условия доказаны в R79. В R82 применим тот же расчёт к фактору. Куб берётся в \(\End B\), поэтому операция куба на самой \(B\) не требуется.
+
+Фиксируем упорядоченный торальный базис. Для \(a=(a_1,a_2)\ne0\) положим \(h_a=(-a_2,a_1)^{\mathsf T}\) в его координатах. Тогда \(b(h_a)=\det(a,b)\). На каждой прямой \(B_a\) существует ровно один вектор \(e_a\) с
+\[
+                       X_a^3=h_a,\qquad X_a=\ad_B e_a .
+\]
+Если для исходного вектора куб равен \(c h_a\), умножаем вектор на единственный корень уравнения \(\lambda^3=c^{-1}\). Здесь существенно, что Фробениус на \(k\) биективен.
+
+Скобки зависимых весов нулевые по одномерности и \(B_0=0\). Для независимых весов \(a,b\) действие \(X_a^3\) на \(B_b\) ненулевое, так что
+\[
+       [e_a,e_b]=d_{ab} z_{a,b}e_{a+b},\qquad
+       d_{ab}=\det(a,b),\quad z_{a,b}=z_{b,a}\in k^\times . \tag{1}
+\]
+Осталось установить, что все \(24\) коэффициента \(z_{a,b}\) равны единице.
+
+\sect{Первое соотношение}
+Так как \([e_a,e_{-a}]=0\), операторы \(X_a,X_{-a}\) коммутируют. На \(B_b\) произведение \(X_{-a}X_a\) действует скаляром. Его куб равен \(b(h_{-a})b(h_a)=-1\), значит, сам скаляр равен \(-1\). С другой стороны, (1) даёт скаляр \(-z_{a,b}z_{-a,a+b}\). Следовательно,
+\[
+                         z_{a,b}z_{-a,a+b}=1. \tag{2}
+\]
+\newpage
+\hdr{Восемь прямых и четыре числа}
+Три последовательные скобки с \(e_a\) проводят \(e_b\) через веса \(b+a,b-a,b\). Определитель с \(a\) на всём цикле равен \(d_{ab}\), а \(d_{ab}^3=d_{ab}\). Сравнение с \(X_a^3 e_b=d_{ab}e_b\) даёт второе соотношение
+\[
+                 z_{a,b}z_{a,a+b}z_{a,b-a}=1 . \tag{3}
+\]
+
+\sect{Почему значение зависит только от прямой}
+Из (2) для \((a,b)\) и \((b,a)\) имеем \(z_{a+b,-a}=z_{a+b,-b}\). Полагая \(s=a+b,\ t=-a\), получаем для любых независимых \(s,t\)
+\[
+                 z_{s,t}=z_{s,-s-t}=z_{t,-s-t}.
+\]
+Последнее равенство следует при перестановке \(s,t\). Точки \(s,t,-s-t\) образуют аффинную прямую в \(\F^2\), поскольку третья точка равна \(s+2(t-s)\). Прямая не проходит через нуль по независимости. Обратно, любые две различные точки прямой вне нуля независимы. Итак, на всех трёх парах одной такой прямой коэффициент один и тот же.
+
+Точки \(-a,a+b\) лежат на прямой, противоположной прямой через \(a,b\). Поэтому по (2) значения на двух противоположных прямых взаимно обратны.
+
+\sect{Как читается произведение}
+Возьмём упорядоченное множество представителей направлений
+\[
+               \mathcal D=((1,0),(0,1),(1,1),(1,-1)).
+\]
+Для \(i\in\mathcal D\) обозначим значение на прямой \(\det(i,s)=1\) через \(w_i\). На прямой \(\det(i,s)=-1\) оно равно \(w_i^{-1}\). Этим исчерпываются восемь прямых вне нуля.
+
+Три пары в (3) задают прямые из \(a\) к точкам \(b,a+b,b-a\). Их направления порождены \(b-a,b,b+a\). Они различны по независимости \(a,b\) и дают все три направления, отличные от направления \(a\). Следовательно, (3) содержит по одному множителю для каждого \(i\) с \(\det(i,a)\ne0\). Его показатель равен \(1\) или \(-1\) по тому, на какой из двух прямых лежит \(a\).
+\newpage
+\hdr{Целочисленные показатели}
+Пусть \(N_{ia}\) — представитель \(\det(i,a)\in\F\) из множества целых чисел \(\{0,1,-1\}\). Для четырёх \(a\in\mathcal D\) соотношения (3) принимают вид
+\[
+        \prod_{i\in\mathcal D}w_i^{N_{ia}}=1,\qquad
+        N=\begin{pmatrix}
+               0&1&1&-1\\
+               -1&0&-1&-1\\
+               -1&1&0&1\\
+               1&1&-1&0
+           \end{pmatrix}.
+\]
+Например, для \(a=(1,0)\) имеем \(w_{(0,1)}^{-1}w_{(1,1)}^{-1}w_{(1,-1)}=1\). Прямое умножение строк над \(\mathbb Z\) даёт
+\[
+                         NN^{\mathsf T}=3I_4.
+\]
+Фиксируем \(j\). Возводим каждое из четырёх соотношений в степень \(N_{ja}\) и перемножаем по \(a\). Отрицательные степени законны, так как коэффициенты ненулевые. Получаем
+\[
+  1=\prod_{a\in\mathcal D}\left(\prod_i w_i^{N_{ia}}\right)^{N_{ja}}
+   =\prod_i w_i^{\sum_a N_{ia}N_{ja}}=w_j^3.
+\]
+Только теперь используем характеристику поля. Равенство \(X^3-1=(X-1)^3\) даёт \(w_j=1\). Все восемь значений на прямых равны единице, значит, то же верно для всех \(z_{a,b}\). Деления на три в этом аргументе нет.
+
+\sect{Нормальная форма}
+При соглашении \(e_0=0\) доказано
+\[
+                 \boxed{[e_a,e_b]=\det(a,b)e_{a+b}.}
+\]
+Изоморфизм с моделью получается сопоставлением одноимённых векторов. При фиксированном торальном базисе все восемь этих векторов определены однозначно уже своими кубами. \done
+
+\boxnote{Результат выведен над произвольным алгебраически замкнутым полем характеристики три. В R84 приведена отдельная проверка исходных 96 соотношений (2)–(3) на 24 неизвестных с помощью нормальной формы Смита над \(\mathbb Z\).}
+\src{Архивный шаг 6, с. 9. Условия существования модели, её простота и точный абсолютный торальный ранг проверяются в R81.}
+\end{document}

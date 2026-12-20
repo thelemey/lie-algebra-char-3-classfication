@@ -1,0 +1,142 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R81}
+\newcommand{\running}{Единственность восьмимерной алгебры в ветви I}
+\newcommand{\Kb}{\mathfrak K}
+\newcommand{\bb}{\mathcal B_8}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Единственный класс ветви I}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). Среди конечномерных простых неабелевых алгебр Ли абсолютного торального ранга два с разрешимыми однокорневыми сечениями при всех двумерных торах имеется ровно один класс изоморфизма. Его представитель при \(\G=\F^2\) имеет вид
+\[
+  \boxed{\quad \bb=\bigoplus_{a\in\G\setminus\{0\}}ke_a,\qquad
+          [e_a,e_b]=\det(a,b)e_{a+b},\qquad e_0=0.\quad}
+\]
+Символ \(e_0\) обозначает нуль. Условие ветви относится к торам в минимальной \(3\)-оболочке \(P=\env{\ad L}\subseteq\Der L\). Для каждого такого тора \(T\) размерности два имеем \(H=C_L(T)=0\), а все восемь ненулевых весовых пространств одномерны. Сами сечения двумерны и абелевы.
+
+\sect{Необходимость}
+В обозначениях R77 ветвь I задаётся равенством \(d_*=0\). По R73 это равносильно \(\mu(L)=0\). Зафиксируем произвольный двумерный тор. По R77, с. 3–4, в \(U=\ad L\) есть два независимых активных веса и подпространства \(N_a\subseteq U_a\) нильпотентных операторов коразмерности не выше единицы.
+
+R78 даёт \([U_0,U_a]\subseteq N_a\). В R79 из смены тора следует \([N_a,U_b]\subseteq N_{a+b}\) для независимых весов. Якоби и обратимость активного сдвига дают \([N_a,U_a]\subseteq N_{-a}\). Поэтому \(U_0\oplus\bigoplus_{a\ne0}N_a\) — собственный идеал. По простоте \(U\simeq L\) он нулевой, что доказывает \(H=0,\ n=1\). В R80 нормировка кубов устраняет все параметры скобки. Та же аргументация с R78 применима, если изначально дан хотя бы один двумерный тор с \(H=0\).
+
+\sect{Обратное направление}
+Проверим свойства выписанной модели напрямую. Этим исключим логическую зависимость проверки её торального ранга от теоремы, требующей этот ранг в гипотезах.
+\src{Архивный шаг 6, с. 1–10. Основные доказательства собраны в R77–R80. Прямые расчёты ниже дополняют пример R75, с. 1–3.}
+\newpage
+\hdr{Якоби, простота и оболочка}
+Положим \(d_{ab}=\det(a,b)\). Скобка знакопеременна. Коэффициент в тождестве Якоби равен
+\[
+       d_{ab}(d_{ac}+d_{bc})+
+       d_{bc}(d_{ba}+d_{ca})+
+       d_{ca}(d_{cb}+d_{ab})=0
+\]
+по кососимметрии определителя. Если промежуточный индекс нулевой, соответствующий множитель равен нулю. Формула корректна и при \(a+b+c=0\).
+
+Для \(X_a=\ad e_a\) имеем
+\[
+             D_a=X_a^3,\qquad D_a e_b=d_{ab}e_b,\qquad D_a^3=D_a .
+\]
+При трёх последовательных сдвигах определитель сохраняется и \(d_{ab}^3=d_{ab}\). Если веса зависимы, обе стороны нулевые. Для \(d_1=(1,0),d_2=(0,1)\) отсюда
+\[
+       D_a=a_1D_{d_1}+a_2D_{d_2},\qquad T_0=kD_{d_1}+kD_{d_2}.
+\]
+Это двумерный тор по невырожденности определителя. Совместные веса на восьми базисных прямых различны и ненулевые.
+
+\sect{Простота}
+Каждый идеал устойчив под \(X_a\) и потому под \(D_a\). Он раскладывается по указанным прямым, так как проекторы на них полиномиальны по двум диагональным операторам. Ненулевой идеал содержит некоторый \(e_b\). Если \(c\notin\F b\), то
+\[
+                         [e_{c-b},e_b]=d_{cb} e_c\ne0.
+\]
+Следовательно, идеал содержит все такие \(e_c\), а через любой из них и \(e_{-b}\). Он совпадает с \(\bb\).
+
+\sect{Размерность минимальной оболочки}
+По (1) R77 и вычисленным кубам
+\[
+                    P_{\bb}=\ad\bb\oplus T_0,\qquad \dim P_{\bb}=10 .
+\]
+Сумма прямая, поскольку \(X_a\) имеют ненулевые веса относительно \(T_0\), а \(T_0\) лежит в нулевом весе. В частности, \(\bb\) не допускает совместимой \(3\)-операции. Для такой операции каждый \(X_a^3\) был бы внутренним, тогда как \(0\ne D_a\in T_0\).
+\newpage
+\hdr{Точный ранг и все торы}
+Для всех \(D,F\in P_{\bb}\) имеем \(\tr D=\tr(DF)=0\) на \(\bb\). У сдвига ненулевого веса нет диагональных элементов. Это проверяет и произведения, суммарный вес которых ненулевой. Для \(X_a X_{-a}\) шесть диагональных элементов равны \(-1\), два равны нулю. На торе \(\tr D_a=0\) по противоположности весов и \(\tr(D_a^2)=6=0\) в \(k\). Поляризация для \(D_{d_1},D_{d_2}\) использует \(D_{d_1}+D_{d_2}=D_{d_1+d_2}\) и \(2\ne0\).
+
+Пусть \(0\ne t=t^3\in P_{\bb}\). Оба собственных значения \(1,-1\) встречаются. Иначе пространство единственного ненулевого собственного значения было бы абелевым идеалом, так как сумма двух его весов есть отсутствующий вес. Из следов \(t,t^2\) следует, что кратности \(m_+,m_-\) удовлетворяют \(m_+-m_-=m_++m_-=0\) в \(k\). Обе делятся на три и в размерности восемь равны трём.
+
+Рассмотрим произвольный тор \(S\) размерности \(r\ge2\) и положим \(h_S=\dim C_{\bb}(S)\). Торальные элементы образуют \(\F^r\) в торальном базисе. Суммируем кратность значения \(1\) по ним. Каждый ненулевой совместный вес принимает значение \(1\) ровно \(3^{r-1}\) раз. В целых числах
+\[
+       3^{r-1}(8-h_S)=3(3^r-1),\qquad
+       3^{r-1}(1+h_S)=3 .
+\]
+Значит, \(r=2,\ h_S=0\). Существование \(T_0\) даёт \(\TR(\bb)=2\). Для любого двумерного тора теперь применимы R77–R80 по условию \(H=0\). В каждом сечении остаются две противоположные прямые с нулевой скобкой. Тем самым \(d_*=0\), и все импликации R77 доказаны. \done
+
+\sect{Следствие о выборе базиса тора}
+Для двух упорядоченных торальных базисов, в том числе в разных торах, сопоставим одноимённые векторы нормировки R80. Получается автоморфизм \(\bb\), сопрягающий первую пару операторов со второй по их весам. Он единственен, поскольку сохраняет кубы и тем самым нормированные векторы. Следовательно, на уровне \(k\)-точек все двумерные торы сопряжены, их централизаторы в \(\Aut(\bb)\) тривиальны, а нормализатор каждого из них изоморфен \(\GL_2(\F)\). Действительно, матрицы смены торального базиса — в точности элементы этой группы.
+\src{Проверки на всех упорядоченных тройках, а также на 48 заменах торального базиса даны в R84.}
+\end{document}

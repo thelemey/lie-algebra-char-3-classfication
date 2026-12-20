@@ -1,0 +1,173 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R77}
+\newcommand{\running}{Шаг 6. Нулевая ветвь и ядра кубов}
+\newcommand{\Kb}{\mathfrak K}
+\newcommand{\bb}{\mathcal B_8}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Классификация ветви I}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char}k=3\). Пусть \(L\) — конечномерная алгебра Ли. Обозначим через \(\env{\cdot}\) замыкание относительно линейных операций, скобок и кубов в \(\End L\). Положим
+\[
+  U=\ad_L L,\qquad P=\env{U}\subseteq\Der L,\qquad \TR(L)=2.
+\]
+Последнее условие означает, что наибольшая размерность тора в \(P\) равна двум. Тор — коммутативная подалгебра полупростых операторов, замкнутая относительно кубов. Ограничиваемость \(L\) не предполагается.
+
+Для каждого двумерного тора \(T\subset P\) пишем
+\[
+ H=C_L(T),\qquad F_T=\env{\ad_L H},\qquad
+ \rho(T)=\dim(T\cap F_T),\qquad \mu(L)=\max_T\rho(T).
+\]
+В торальном базисе метки весов принадлежат \(\G=\F^2\). Для \(a\ne0\) положим \(M_a=H\oplus L_a\oplus L_{-a}\), \(Q_a=M_a/\rad M_a\), где радикал разрешимый. Через \(d_*\) обозначаем максимум \(\dim Q_a\) по всем торам и направлениям.
+
+\sect{Теорема R77–R81}
+Если \(L\) проста и неабелева, то следующие условия равносильны.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \(d_*=0\), то есть \(L\) относится к ветви I.
+\item \(\mu(L)=0\).
+\item Существует двумерный тор \(T\) с \(C_L(T)=0\).
+\item \(L\simeq\bb\), где
+\[
+ \bb=\bigoplus_{a\in\G\setminus\{0\}}ke_a,\qquad
+ [e_a,e_b]=\det(a,b)e_{a+b},\qquad e_0=0 .
+\]
+\end{enumerate}
+В этой ветви для \term{каждого} двумерного тора \(H=0\) и \(\dim L_a=1\) при \(a\ne0\). В частности, \(\dim L=8\).
+
+\boxnote{Переход между первыми двумя условиями доказан в R73. Здесь выводим структуру из второго или третьего условия. До применения простоты в R79 работаем с \(U\) внутри \(P\), чтобы сохранить доказательство и при ненулевом центре \(L\).}
+\src{Архивный шаг 6, с. 1–4. В R82–R83 отдельно разобраны следствия для расширений.}
+\newpage
+\hdr{Однородные степени и сдвиги}
+Для \(D\in\Der L\) имеем \([D,\ad_L x]=\ad_L(Dx)\). В характеристике три куб дифференцирования есть дифференцирование, и
+\[
+ [X^3,Y]=(\ad X)^3Y,\quad
+ (X+Y)^3=X^3+Y^3+[X,[X,Y]]+[Y,[Y,X]] . \tag{1}
+\]
+Поэтому для любого базиса \(v_i\) пространства \(U\)
+\[
+       P=\spn_k\{v_i^{3^j}:j\ge0\},\qquad [P,P]\subseteq U .
+\]
+Действительно, коммутатор каждой степени с \(P\) лежит в \(U\), поскольку \(U\) — идеал. Второе тождество даёт замкнутость указанной оболочки относительно кубов.
+
+В общей диагонализации \(T\) выберем две независимые диагональные координаты. Двойственный базис \(u,z\) удовлетворяет \(u^3=u,\ z^3=z\). Метку \(a\in\G\) читаем как линейную форму на \(T\). При \(E=C_P(T)\) получаем
+\[
+ P=E\oplus\bigoplus_{a\ne0}U_a,\qquad
+ U_0=\ad_L H,\qquad U_a=\ad_L L_a\simeq L_a\quad(a\ne0).
+\]
+Ненулевые веса \(P\) лежат в \([P,P]\). Отображение \(\ad_L:L\to U\) эквивариантно относительно \(P\), а его ядро \(Z(L)\) аннулируется порождающими \(P\) и их степенями. Это даёт последние равенства.
+
+\sect{Высокая степень}
+Фиксируем \(q=3^\nu\ge\dim L,\ \nu\ge1\). Для \(D\in E,\ x\in U_a,\ a\ne0\),
+\[
+                   D^q\in T,\qquad x^q\in\ker a\subset T. \tag{2}
+\]
+Степени диагонализируемы по жордановой форме и централизуют \(T\), поскольку \(x^3\in E\) по (1). Присоединение коммутирующего полупростого элемента со всеми кубами даёт тор. Поэтому степени лежат в \(T\) по максимальности. Для \(x\ne0\) уточнение следует из \([x^q,x]=0\).
+
+Назовём \(a\) активным, если некоторый \(x\in U_a\) имеет \(x^q\ne0\). На сумме \(\bigoplus_{i\in\F}U_{b+ia}\) при независимых \(a,b\) оператор \(\ad_P x\) тогда обратим, поскольку его степень \(q\) равна \(b(x^q)I\). Он циклически переводит каждое слагаемое изоморфно на следующее.
+\newpage
+\hdr{Два независимых направления}
+Для множества активных весов \(A\) при фиксированном \(T\) имеем
+\[
+              T=(T\cap F_T)+\sum_{a\in A}\ker a. \tag{3}
+\]
+Действительно, \([E,E]\subseteq U_0\) и \(F_T\subseteq E\), так что \(E/F_T\) абелев и имеет корректную операцию куба по (1). Выберем однородный базис \(U\) в формуле для \(P\). В факторе остаются лишь степени \(x^{3^j}\) при \(j\ge1\) для векторов ненулевых весов. Выразим через них класс \(t\in T,\ t^3=t\) и возведём в степень \(q\). В абелевом факторе эта операция аддитивна. По (2) справа остаются классы элементов \(\ker a\) активных весов, так как эти прямые замкнуты относительно кубов. Разность в \(T\) лежит в \(F_T\). Применим это к торальному базису.
+
+Если \(\rho(T)=0\), формула (3) даёт два независимых активных веса \(a,b\). По с. 2 кратности постоянны вдоль каждой прямой, параллельной \(a\) или \(b\) и не содержащей нуль. В координатах по \(a,b\) это две ненулевые строки и два ненулевых столбца. Строки пересекаются со столбцами и покрывают вместе с ними все восемь ненулевых меток. Итак,
+\[
+                     \dim L_c=\dim U_c=n\ge1\qquad(c\ne0).
+\]
+
+\sect{Граница редукции по \(\rho\)}
+Для полноты восстановим также вывод шага 6 при \(r=\rho(T)>0\). Положим \(T_H=T\cap F_T,\ S=C_L(T_H)\). Если \(r=2\), то \(S=H\). Если \(r=1\), прямая \(T_H\) устойчива под кубом и имеет вид \(\ker a\) для \(a\ne0\), откуда \(S=M_a\). В обоих случаях \(S\) нильпотентна. Степени \(q\) присоединённых операторов её однородных элементов лежат в \(T_H\) по (2) и убивают \(S\), применима градуированная лемма Энгеля R60, с. 4.
+
+Если \(y\) нормализует \(S\), то \(\env{\ad_L S}y\subseteq S\), в частности \(T_H y\subseteq S\). По весам \(y\in S\), так что \(S\) — подалгебра Картана. Любой тор в \(\env{\ad_L S}\) убивает \(S\) по строгой треугольности на \(S\) и потому централен в этой оболочке. Для его торального элемента \(v\) имеем \([v,T]=[v^3,T]=(\ad v)^3 T=0\), так как \(T\) нормализует оболочку. Значит, тор лежит в \(T\). Если \(S=H\), он лежит в \(T_H\) по определению. Иначе он убивает присутствующий вес \(\pm a\) в \(S\) и лежит в \(\ker a=T_H\). Сам \(T_H\) содержится в оболочке, поэтому наибольшая размерность такого тора равна \(r\).
+
+Если \(L\) проста и \(r=1\), по (3) существует активный вес \(b\) с \(\ker b\ne T_H=\ker a\). В каждой из двух троек \(\pm a+\F b\) кратности равны по с. 2. Обе тройки присутствуют. Иначе при отсутствии обеих \(\ker b\) убивало бы \(L\), а при отсутствии одной сумма пространств другой тройки была бы ненулевым абелевым идеалом. Действительно, прибавление \(0,\pm b\) сохраняет эту тройку, а сумма двух её весов попадает в отсутствующую. При \(r=2\) сдвигов из (3) уже не следует.
+\newpage
+\hdr{Ядро на каждом весе}
+Далее фиксируем тор с \(\rho(T)=0\). По (2) все элементы \(U_0\) нильпотентны на \(L\), так как их степени \(q\) лежат в \(T\cap F_T\). Обратно, нильпотентность всех элементов \(U_0\) даёт строгую треугольность по Энгелю. Она сохраняется при переходе к \(F_T\), откуда \(\rho(T)=0\).
+
+\sect{Линейное отображение из централизатора}
+Алгебра \(E\) действует треугольно на \(L\). Действительно, \(U_0\) — идеал в \(E\) и \([E,E]\subseteq U_0\). На каждом ненулевом факторе по \(E\)-подмодулю общее ядро \(U_0\) ненулевое по Энгелю и устойчиво под \(E\). На нём действует коммутативная алгебра \(E/U_0\), у которой есть общая собственная прямая. Повторяем на факторах.
+
+Для \(D\in E\) определим \(\sigma(D)\in T\) по \(\sigma(D)^q=D^q\). Операция степени \(q\) на \(T\) биективна по координатам торального базиса. В треугольном базисе диагонали \(D\) и \(\sigma(D)\) совпадают, а диагональ на \(T\) инъективна по полупростоте. Поэтому \(\sigma:E\to T\) линейно, тождественно на \(T\), и его ядро состоит ровно из нильпотентных операторов в \(E\). Продолжим \(\sigma\) нулём на ненулевые веса \(P\). В частности, \(\sigma(U)=0\).
+
+\sect{Полулинейность куба}
+Для каждого \(a\ne0\) определим
+\[
+ \psi_a:U_a\to\ker a,\quad x\longmapsto\sigma(x^3),\qquad
+ N_a=\ker\psi_a=\{x\in U_a:x^q=0\}.
+\]
+Действительно, \(\sigma(x^3)^q=(x^q)^3\in\ker a\) по (2), а степень \(q\) биективна и на этой прямой. По (1) смешанные члены куба лежат в \(U\), поэтому \(\psi_a\) аддитивно и \(\psi_a(cx)=c^3\psi_a(x)\). После выбора координаты на прямой и извлечения кубического корня получаем линейную форму. Следовательно, \(N_a\) — подпространство коразмерности не выше единицы.
+
+\boxnote{Положим \(\Kb=U_0\oplus\bigoplus_{a\ne0} N_a\). Это собственное подпространство \(U\) по (3). В R78–R79 докажем, что при \(\mu(L)=0\) или \(H=0\) оно является идеалом. Здесь \(N_a\) определяется кубами, а ядро спаривания из R74 в ветви I совпадает со всем весовым пространством.}
+\end{document}

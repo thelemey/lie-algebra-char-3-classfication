@@ -1,0 +1,145 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R78}
+\newcommand{\running}{Смена тора и идеал нулевого веса}
+\newcommand{\Kb}{\mathfrak K}
+\newcommand{\bb}{\mathcal B_8}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Локальная лемма шага 6}
+Работаем в обозначениях R77. Предполагаем либо \(\mu(L)=0\), либо \(C_L(T)=0\) для выбранного двумерного тора \(T\). В обоих случаях \(\rho(T)=0\). Для \(a\ne0\) положим
+\[
+  S_a=U_0\oplus U_a\oplus U_{-a},\qquad C_a=E\oplus U_a\oplus U_{-a}.
+\]
+При торальном базисе \(u,z\) с \(a(u)=1,\ \ker a=kz\) эти алгебры равны \(C_U(z)\) и \(C_P(z)\). Алгебра \(S_a\) нильпотентна. Для \(x\in U_{\pm a}\) оператор \(x^q\in kz\) централизует \(S_a\), а для \(x\in U_0\) имеем \(x^q=0\). Поэтому однородные элементы нильпотентны в присоединённом действии на \(S_a\). Применим градуированную лемму Энгеля R60, с. 4, с последовательным переходом к факторам.
+
+\boxnote{Пусть \(I_a\) — идеал \(S_a\), порождённый \(U_0\). Тогда каждый элемент \(I_a\) действует нильпотентно на всей \(L\). В частности, \([U_0,U_{\pm a}]\subseteq N_{\pm a}\).}
+При \(H=0\) идеал \(I_a\) нулевой. Далее рассматриваем \(\mu(L)=0\).
+
+\sect{Проектор при смене тора}
+Для \(x\in U_a\) положим \(x^q=\lambda z\), где \(q=3^\nu\) как в R77. Для каждого \(t\in k\) выберем \(v\in k\) с \(v^3-v=t^q\lambda\) и положим
+\[
+       u_t=u-\sum_{j=0}^{\nu-1}t^{3^j}x^{3^j}+vz,\qquad
+       T_t=ku_t+kz. \tag{1}
+\]
+По \([u,x]=x\) и (1) R77 имеем \((u-tx)^3=u-tx-t^3x^3\). Старшие степени \(x\) коммутируют с \(u,x,z\). Поэтому \(u_t^3-u_t=-t^qx^q+(v^3-v)z=0\). Базис независим по \([u_t,x]=x\) при \(x\ne0\), а при \(x=0\) это очевидно. Итак, \(T_t\) — двумерный тор.
+
+На \(C_a\) определим \(Q_t=I-(\ad_P u_t)^2\). Это проектор на \(C_P(T_t)\). На \(S_a\) его образ равен \(\ad_L C_L(T_t)\) по эквивариантности из R77. Так как \(z\) централизует \(C_a\), проектор полиномиален по \(t\) независимо от выбора корня \(v\). При \(-a\) достаточно заменить \(u\) на \(-u\).
+\newpage
+\hdr{Переход к простым слоям}
+Пусть \(S=S_a\). Возьмём композиционный ряд \(L\) как модуля для \(T+S\subseteq\Der L\). На прямой сумме \(V\) его простых слоёв положим
+\[
+       J=\ker(S\longrightarrow\End V),\qquad B=S/J\subseteq\End V.
+\]
+Идеал \(J\) градуирован по \(T\). Для \(w\in S\) обозначим его образ через \(\bar w\). По блочной треугольности \(w\) нильпотентен на \(L\) тогда и только тогда, когда \(\bar w\) нильпотентен на \(V\). Поэтому в каждой однородной компоненте \(B\) нильпотентные операторы образуют подпространство. Для ненулевой степени это образ \(N_{\pm a}\) по R77, а в нулевой степени — всё \(B_0\).
+
+В \(B\) нет ненулевого градуированного идеала, все однородные элементы которого нильпотентны на \(V\). В самом деле, сам идеал нильпотентен как подалгебра нильпотентной \(B\). По градуированной лемме Энгеля на каждом простом слое его общее ядро ненулевое. Оно устойчиво под \(T+S\) по градуировке и идеальности. Поэтому идеал убивает весь слой и по точности на \(V\) равен нулю.
+
+\sect{Первое появление нулевого веса}
+Предположим \(B_0\ne0\). Верхний центральный ряд \(Z_0=0,\ Z_{i+1}=\{w:[B,w]\subseteq Z_i\}\) градуирован и достигает \(B\). Выберем наименьшее \(s\) с \(B_0\cap Z_s\ne0\) и \(0\ne d\in B_0\cap Z_s\). Тогда \([B_0,d]=0\), и \(s>1\), иначе \(kd\) — запрещённый идеал.
+
+Пусть \(w\in B_a\) или \(B_{-a}\). Ориентируем вес так, чтобы \(w\) имел значение \(1\) на \(u\). Выберем однородные подъёмы \(x,\tilde d\) в \(S\). Проектор \(Q_t\) сохраняет \(J\), так как на \(S\) выражен через исходную градуировку и степени \(\ad_S x\). В \(B\) имеем \((\ad w)^3d\in B_0\cap Z_{s-1}=0\). Поэтому при вычислении квадрата в проекторе все степени от третьей исчезают, а
+\[
+           \overline{Q_t\tilde d}=d+t[w,d]-t^2[w,[w,d]]. \tag{2}
+\]
+Действительно, \(u\) убивает \(d\) и действует единицей на \([w,d]\). По с. 1 левая часть нильпотентна на \(V\) для всех \(t\), поскольку \(\rho(T_t)=0\). Именно здесь нужна гипотеза о всех торах.
+\newpage
+\hdr{Поляризация и нижний ряд}
+Возводим (2) как оператор в степень \(q\). Левая часть обращается в нуль, так как \(\dim V=\dim L\le q\). Поле бесконечно, значит, коэффициент при \(t^{2q}\) равен нулю. Итак,
+\[
+                 z_w=[w,[w,d]]\quad\text{нильпотентен на }V
+                 \qquad(w\in B_a\text{ или }B_{-a}). \tag{3}
+\]
+Это извлечение старшего коэффициента не требует коммутативности слагаемых.
+
+Пусть \(\gamma_1=B,\ \gamma_{j+1}=[B,\gamma_j]\). Возьмём наибольшее \(j\) с \([\gamma_j,d]\ne0\). Такой индекс есть, так как \(d\) не централен. Возьмём однородный \(w\in\gamma_j\) с \(y=[w,d]\ne0\). Поскольку \([B_0,d]=0\), после выбора знака \(w,y\in B_a\). Имеем
+\[
+ [B_0,y]=0,\qquad [B_{-a},y]=0 .
+\]
+Первое равенство следует из Якоби, \([B,w]\subseteq\gamma_{j+1}\) и \([B_0,d]=0\). Для второго используем \(y\in Z_{s-1}\), так что \([B_{-a},y]\subseteq B_0\cap Z_{s-1}=0\).
+
+Для \(v\in B_a\) имеем \([[w,v],d]=0\) по выбору \(j\). Раскрывая (3), получаем
+\[
+             z_{w+v}-z_w-z_v=2[v,y]+[[w,v],d]=2[v,y].
+\]
+Все три слагаемых слева лежат в одной компоненте \(B_{-a}\), в которой нильпотентные операторы образуют подпространство. Так как \(2\ne0\), всё \(W=[B_a,y]\) действует нильпотентно.
+
+По Якоби и уже доказанным равенствам
+\[
+ [B_0,W]\subseteq W,\qquad
+ [B_a,W]\subseteq B_0\cap Z_{s-1}=0,\qquad
+ [B_{-a},W]\subseteq [B_0,y]+[B_a,[B_{-a},y]]=0 .
+\]
+Следовательно, \(W\) — градуированный идеал. По с. 2 он нулевой. Теперь \(y\) централен, а (2) для \(w\) принимает вид \(d+ty\). Коэффициент при \(t^q\) в его степени \(q\) даёт \(y^q=0\). Центральная прямая \(ky\) вновь противоречит с. 2.
+
+\boxnote{Получено \(B_0=0\). Значит, \(U_0\subseteq J\), откуда \(I_a\subseteq J\). Все элементы \(J\) понижают исходный композиционный ряд \(L\), что доказывает локальную лемму.}
+\src{Архивный шаг 6, с. 5–6. Для редукции использовано ядро действия на простых слоях, как в R70, с. 2.}
+\end{document}

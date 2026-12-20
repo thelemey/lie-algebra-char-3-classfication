@@ -1,0 +1,175 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R82}
+\newcommand{\running}{Шаг 6. Радикал и ранг расширения}
+\newcommand{\Kb}{\mathfrak K}
+\newcommand{\bb}{\mathcal B_8}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Если простота не предполагается}
+Здесь и в R83 восстанавливаем вторую часть шага 6. Пусть \(L\) — произвольная конечномерная алгебра Ли над алгебраически замкнутым полем характеристики три. Пишем \(N=\rad L\), \(P=\env{\ad_L L}\), а при \(\TR(L)=2\) положим
+\[
+             \mu(L)=\max_{\dim T=2}\dim(T\cap\env{\ad_L C_L(T)}).
+\]
+Докажем при \(\TR(L)=2\) эквивалентность
+\[
+        \boxed{\quad\mu(L)=0\quad\Longleftrightarrow\quad
+           N\text{ нильпотентен и }L/N\simeq\bb.\quad} \tag{1}
+\]
+Условие слева задаётся на оболочке. Связь с \(d_*\) в R73 использовала простоту и здесь не нужна.
+
+\sect{Необходимость}
+Пусть \(\mu(L)=0\). По R77–R79 при фиксированном двумерном торе в \(U=\ad_L L\) имеем градуированный идеал \(\Kb=U_0\oplus\bigoplus_{a\ne0}N_a\), устойчивый под \(P\). Все однородные элементы \(x\) идеала нильпотентны на \(L\). В присоединённом действии на \(\Kb\) они тоже нильпотентны по \((\ad x)^q=\ad(x^q)\). Градуированная лемма Энгеля R60, с. 4, даёт строгую треугольность действия \(\Kb\) на \(L\). Поэтому \(N_0=\ad_L^{-1}(\Kb)\) — нильпотентный идеал по Энгелю.
+
+В \(B=U/\Kb\simeq L/N_0\) нет нулевого веса. Ненулевые компоненты имеют размерность не выше единицы. В двух независимых направлениях имеются \(x\in U_a\) с \(x^q\ne0\) по R77, с. 3. На классах вне \(\F a\) оператор \(\ad x\) по-прежнему обратим, поскольку его степень \(q\) есть действие \(x^q\in T\), скалярное и ненулевое на каждом таком классе. По аргументу со строками и столбцами R77 все восемь компонент одномерны. В частности, \(T\) действует точно на \(B\).
+
+Для \(0\ne\bar x\in B_a\) берём подъём \(x\in U_a\). Оператор \((\ad_B\bar x)^3\) сохраняет все весовые прямые и диагонален. Его степень \(q/3\) равна действию \(x^q\in\ker a\setminus\{0\}\). Поскольку эта степень биективна на диагоналях и на прямой \(\ker a\), сам куб порождает эту прямую. По R80 \(B\simeq\bb\). Простота R81 и нильпотентность \(N_0\) дают \(N=N_0\).
+\newpage
+\hdr{Тор над простым фактором}
+Пусть теперь \(N\lhd L\) нильпотентен и \(L/N\simeq\bb\). Пока не фиксируем ранг \(L\). Каждый элемент \(P\) сохраняет \(N\), поскольку \(P\) порождена внутренними дифференцированиями относительно скобок и кубов. Действие на факторе даёт сюръекцию ограниченных алгебр
+\[
+                  \pi:P\longrightarrow P_{\bb},\qquad J=\ker\pi.
+\]
+Действительно, образ есть ограниченная оболочка всех внутренних дифференцирований фактора. Докажем
+\[
+ \TR(L)=2\quad\Longleftrightarrow\quad
+       \text{все элементы }J\text{ нильпотентны на }L. \tag{2}
+\]
+
+\sect{Подъём двух независимых элементов}
+Обозначим через \(D_1,D_2\) два базисных торальных оператора \(D_{d_i}\) из R81, с. 2. Для \(\lambda\notin\F\) выберем подъём \(X\) элемента \(D=D_1+\lambda D_2\). При \(q=3^\nu\ge\dim L\) элемент \(X^q\) полупрост. Он порождает вместе с последующими кубами тор с образом, содержащим независимые \(D^q,D^{3q}\). Итак, \(\TR(L)\ge2\).
+
+Если в \(J\) только нильпотентные операторы, каждый тор инъективно отображается в \(P_{\bb}\), и по R81 его размерность не выше двух. Обратно, пусть \(Y\in J\) не нильпотентен. Тогда \(Y^q\) порождает со своими кубами ненулевой тор \(T'\subseteq J\). Все ненулевые веса действия \(T'\) на \(P\) лежат в \(J\) по идеальности. Поэтому нулевая компонента \(X\) относительно \(T'\) всё ещё поднимает \(D\). Заменив \(X\) этой компонентой, получаем коммутирующие торы \(T'\) и \(\env{X^q}\). Размерность суммы не ниже трёх по размерностям образа и ядра. Это доказывает (2).
+
+\sect{Достаточность в (1)}
+При ранге два любой двумерный тор \(T\) изоморфно отображается на двумерный тор фактора. По R81 централизатор этого тора в факторе нулевой, откуда \(C_L(T)\subseteq N\). Для каждого \(w\in N\) оператор \(\ad_L w\) переводит \(L\) в \(N\) и нильпотентен на \(N\). Значит, по Энгелю \(\env{\ad_L C_L(T)}\) состоит из нильпотентных операторов и пересекает \(T\) тривиально. Это верно для всех \(T\), поэтому \(\mu(L)=0\). \done
+\newpage
+\hdr{Восемь проверок на абелианизации}
+Положим \(V=N/[N,N]\). Присоединённые действия подъёмов \(e_a\) из \(\bb\) индуцируют на \(V\) операторы \(A_a\), не зависящие от подъёмов. Для \(d_1=(1,0),d_2=(0,1)\) положим
+\[
+ F_a=A_a^3-a_1 A_{d_1}^3-a_2 A_{d_2}^3,\qquad
+ G_i=A_{d_i}^9-A_{d_i}^3\quad(i=1,2).
+\]
+\boxnote{Расширение имеет абсолютный торальный ранг два тогда и только тогда, когда все \(F_a,G_i\) нильпотентны на \(V\). Достаточно шести \(F_a\) и двух \(G_i\), так как \(F_{d_i}=0\).}
+
+Обозначим внутренние дифференцирования выбранных подъёмов через \(X_a\). Те же выражения на \(X_a\) лежат в \(J\) по таблице кубов R81, что даёт необходимость по (2).
+
+\sect{Достаточность}
+Для \(Y\in J,\ x\in L\) имеем \([Y,\ad_L x]=\ad_L(Yx)\in\ad_L N\). На \(V\) правая часть нулевая. Поэтому образ \(J\) на \(V\) коммутирует со всем образом \(P\). Линейная оболочка \(W\) операторов \(F_a,G_i\) и всех их последовательных кубов состоит из коммутирующих нильпотентных операторов. Кроме того, \(A_{d_1}^3,A_{d_2}^3\) коммутируют, так как
+\[
+ [X_{d_1}^3,X_{d_2}^3]\in\ad_L L\cap J=\ad_L N
+\]
+по (1) R77 и нулевому центру \(\bb\). Следовательно, на \(V\)
+\[
+      A_a^{3^j}\equiv a_1 A_{d_1}^3+a_2 A_{d_2}^3\pmod W\quad(j\ge1)
+\]
+по индукции с использованием \(G_i\). Степени внутренних операторов из \(N\) на \(V\) нулевые. В разложении \(Y\in J\) по R77, с. 2, остаются по модулю \(W\) восемь \(A_a\) и два базисных куба. Их коэффициенты нулевые, поскольку та же редукция на факторе точна и десять операторов независимы по R81. Значит, \(Y\) нильпотентен на \(V\).
+
+Некоторая степень \(Y^{3^j}\) переводит \(N\) в \([N,N]\). Будучи дифференцированием, она переводит \(\gamma_i(N)\) в \(\gamma_{i+1}(N)\) по правилу Лейбница. По нильпотентности \(N\) и \(Y(L)\subseteq N\) сам \(Y\) нильпотентен на \(L\). Применим (2). \done
+\newpage
+\hdr{Данные и изоморфизмы расширений}
+Возьмём нильпотентную алгебру \(N\), включая \(N=0\). Линейное сечение проекции на \(\bb\) задаёт линейные отображения
+\[
+        \delta:\bb\to\Der N,\qquad f:\bigwedge^2\bb\to N .
+\]
+Здесь \(\delta_x\) — действие подъёма на \(N\), а \(f(x,y)\) — разность скобки подъёмов и подъёма скобки. На \(\bb\oplus N\) имеем
+\[
+ [(x,u),(y,v)]=([x,y],\, [u,v]+\delta_x v-\delta_y u+f(x,y)).
+\]
+Для двух входов из \(\bb\) и одного из \(N\), затем для трёх из \(\bb\), тождество Якоби даёт
+\[
+ \begin{aligned}
+ {}[\delta_x,\delta_y]-\delta_{[x,y]}&=\ad_N f(x,y),\\
+ \sum_{\cyc}\big(\delta_x f(y,z)-f([x,y],z)\big)&=0 .
+ \end{aligned} \tag{3}
+\]
+Остальные тройки используют правило дифференцирования и Якоби в \(N\). Поэтому (3) достаточно. Из этих данных берём те, для которых выполнен критерий с. 3 при \(A_a\), индуцированных \(\delta_{e_a}\).
+
+\sect{Отношение эквивалентности}
+Радикал любого такого расширения равен \(N\) по простоте неабелева фактора. Поэтому изоморфизм двух расширений имеет вид
+\[
+             (x,u)\longmapsto(\alpha x,\beta u+g(x)),
+\]
+где \(\alpha\in\Aut\bb\), \(\beta:N\to N'\) — изоморфизм алгебр Ли и \(g:\bb\to N'\) линейно. Сравнение скобок с одним аргументом из \(N\), затем с двумя из \(\bb\), даёт необходимые и достаточные равенства
+\[
+ \begin{aligned}
+ \beta\delta_x\beta^{-1}
+    &=\delta'_{\alpha x}+\ad_{N'}g(x),\\
+ \beta f(x,y)+g([x,y])
+    &=f'(\alpha x,\alpha y)+[g(x),g(y)]\\
+    &\quad+\delta'_{\alpha x}g(y)-\delta'_{\alpha y}g(x).
+ \end{aligned} \tag{4}
+\]
+Обратимость следует из обратимости диагональных блоков. Это даёт точное описание через данные с отношением эквивалентности. Явные представители при произвольном \(N\) здесь не выбираются.
+
+\boxnote{Уже прямые суммы \(\bb\oplus N\) различаются по типу радикала и удовлетворяют критерию ранга. При \(N=0\) остаётся ровно одна алгебра, что согласуется с R81.}
+\src{Архивный шаг 6, с. 11–14, 17. Центральный случай и его орбиты разобраны в R83.}
+\end{document}

@@ -1,0 +1,143 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R83}
+\newcommand{\running}{Центральные расширения восьмимерной алгебры}
+\newcommand{\Kb}{\mathfrak K}
+\newcommand{\bb}{\mathcal B_8}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Центральные расширения \(\bb\)}
+Пусть \(N\) — центральный идеал в \(L\) и \(L/N\simeq\bb\) над алгебраически замкнутым полем \(k\) характеристики три. По R82 радикал равен \(N\), критерий ранга выполнен при \(A_a=0\). Значит, \(\TR(L)=2,\ \mu(L)=0\). Нулевой центр фактора даёт \(Z(L)=N\).
+
+\sect{Когда центральность следует из размерности}
+Пусть сначала \(\TR(L)=2,\ \mu(L)=0,\ \dim L<16\), а \(N=\rad L\). По R82 он нильпотентен, и каждый двумерный тор \(T\subset P\) отображается изоморфно на тор фактора \(\bb\). По R77, с. 3, все восемь кратностей положительны и равны, значит, они равны единице. На факторе они также равны единице по R81. Разложение по \(T\) точно по одновременной диагонализации, поэтому \(N=H=C_L(T)\).
+
+Для \(a\ne0\) отсюда \([N,L_a]\subseteq N\cap L_a=0\). Если \(N\) абелев, то он централен. Это верно в частности при \(\dim L\le10\), так как нильпотентная алгебра размерности не выше двух абелева. В размерности два у неё есть центральная прямая, и достаточно дополнить её одним вектором.
+
+\sect{Фиксированные ядро и фактор}
+Возвращаемся к центральному \(N\) произвольной размерности. При линейном сечении имеем \(L=\bb\oplus N\) как пространство и
+\[
+ [(x,u),(y,v)]=([x,y],f(x,y)),\qquad
+ \sum_{\cyc} f([x,y],z)=0 .
+\]
+Здесь \(f:\bigwedge^2\bb\to N\) — коцикл, а смена сечения добавляет кограницу \(g([x,y])\), где \(g:\bb\to N\) линейно. Знак поглощён в \(g\).
+
+\boxnote{Каждый класс коциклов имеет единственного представителя, поддержанного на парах \(e_a,e_{-a}\). Он определяется двумя произвольными векторами \(r_1,r_2\in N\) по правилу \(f(e_a,e_{-a})=a_1r_1+a_2r_2\).}
+\newpage
+\hdr{Когомологии и противоположные веса}
+Для \(D\in\Der\bb\) положим
+\[
+                 (B_D f)(x,y)=f(Dx,y)+f(x,Dy).
+\]
+Кограница \(g([x,y])\) переходит в \(g(D[x,y])\), снова кограницу. Если \(D=\ad u\), то из тождества коцикла
+\[
+       (B_{\ad u} f)(x,y)=f([u,x],y)+f(x,[u,y])=f(u,[x,y]).
+\]
+Таким образом, \(B_{\ad u} f\) — кограница для любого коцикла. Действия на двух аргументах коммутируют на пространстве билинейных форм, поэтому \(B_D^3=B_{D^3}\). По R81 для \(D_a=(\ad e_a)^3\) получаем, что \(B_{D_a} f\) — кограница.
+
+Разложим \(f\) по сумме индексов двух входов \(s\in\G\). Кограницы распадаются по тем же суммам. При \(s\ne0\) их компоненту задаёт ограничение \(g\) на \(ke_s\), а при \(s=0\) компонента нулевая. На компоненте \(s\) оператор \(B_{D_a}\) умножает на \(\det(a,s)\). Для \(s\ne0\) выбираем ненулевой определитель. Значит, эта компонента \(f\) сама есть кограница.
+
+\sect{Оставшиеся уравнения}
+Пишем \(r(a)=f(e_a,e_{-a})\), \(r(0)=0\). Имеем \(r(-a)=-r(a)\). После устранения всех ненулевых сумм остаются тройки \(a+b+c=0\). При независимых \(a,b\) три циклических определителя равны и ненулевые. Получаем
+\[
+               r(a+b)+r(-a)+r(-b)=0.
+\]
+Для зависимых пар аддитивность следует из нечётности и \(2=-1\). Обратно, аддитивность обеспечивает тождество коцикла. Каждое \(\F\)-линейное отображение \(\F^2\to N\) продолжается единственным образом до \(k\)-линейного \(r:k^2\to N\). Кограницы не меняют его, что даёт единственность формы с. 1. В частности,
+\[
+               H^2(\bb,N)\simeq\Hom_k(k^2,N),\qquad
+               \dim H^2(\bb,k)=2
+\]
+для тривиального действия и обычных когомологий Ли. Для скалярных значений \(\dim B^2=8\) по совершенности \(\bb\) и \(\dim Z^2=10\).
+\newpage
+\hdr{Разделение классов изоморфизма}
+Отождествим \(e_{(i,j)}\) с мономом \(X^iY^j\) в \(R=k[X,Y]/(X^3-1,Y^3-1)\) для \((i,j)\ne0\). Скобка, заданная равенством \(\{X,Y\}=XY\) и правилом Лейбница, корректна на факторе. Действительно, производные кубов нулевые. Имеем
+\[
+         \{X^iY^j,X^uY^v\}=(iv-ju)X^{i+u}Y^{j+v}.
+\]
+Поэтому восемь мономов образуют подалгебру Ли \(\bb\), а единица центральна.
+
+Для \(t\in k\) и \(F(X)=1-t+tX\) подстановка \(\phi_t(X)=X,\ \phi_t(Y)=YF(X)\) обратима по \(F^3=1\). Она сохраняет скобку по \(\{X,YF(X)\}=XYF(X)\) и правилу Лейбница. Подпространство \(\bb\) сохраняется, поскольку показатель \(Y\) не меняется, а мономы с нулевым показателем \(Y\) фиксированы.
+
+При действии на коцикле \(f_r\) первая координата \(r_1\) сохраняется. Вторая равна
+\[
+ f_r(YF,Y^2 F^2)=(1-t)^3r_2+t^3(r_1+r_2)=r_2+t^3r_1 .
+\]
+Из \(F^2\) дают вклад только постоянный член и член при \(X^2\), спаренные с \(1\) и \(X\) из первого множителя. Кограницы на противоположных парах нулевые. Аналогичная подстановка \(X\mapsto X(1-t+tY)\) при фиксированном \(Y\) даёт \((r_1+t^3r_2,r_2)\).
+
+\sect{Полный список при центральном радикале}
+Положим \(m=\dim N\) и выберем базис \(z_1,\dots,z_m\). При ранге один сначала делаем \(r_1\ne0\) второй подстановкой, если требуется. Пишем \(r_2=c r_1\) и выбираем \(t^3=-c\) в первой подстановке. Остаётся изменить базис \(N\). При ранге два достаточно сразу изменить этот базис. В итоге возможны
+\[
+              (0,0),\qquad(z_1,0)\ (m\ge1),\qquad
+              (z_1,z_2)\ (m\ge2).
+\]
+Скобки независимых весов порождают все \(e_a\), противоположных — образ \(r\). Поэтому \(\dim[L,L]=8+\rank r\), и при данном \(m\) получены ровно \(1+\min(2,m)\) классов. В размерности десять по с. 1 список исчерпывает все алгебры ранга два с \(\mu=0\). Размерности их коммутантов равны \(8,9,10\). Ни одна из них не проста.
+\src{Архивный шаг 6, с. 15–17. Проверка матриц кограниц и двух семейств автоморфизмов приведена в R84.}
+\end{document}
