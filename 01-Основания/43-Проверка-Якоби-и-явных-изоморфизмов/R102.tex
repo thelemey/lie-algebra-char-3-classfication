@@ -1,0 +1,246 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R102}
+\newcommand{\running}{Якоби и явные изоморфизмы двух моделей}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Таблица полей Витта}
+Этот листинг выполняется после R101 в том же пространстве имён. Формулы взяты из R99. В порядке \(i,j=0,1,2,\ r=0,1\) используем базис \(D_{(i,j)}(\epsilon_r)\), где \(\epsilon_0=(1,0),\ \epsilon_1=(0,1)\). Базисный вектор получает номер \(6i+2j+r\). При построении скобки вектор результата записывается двумя слагаемыми, которые могут относиться к одной координате.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def witt():
+    T=blank(18)
+    def ind(i,j,r): return 6*(i%3)+2*(j%3)+r
+    weights=[]
+    powers=[]
+    for i,j,r in product(range(3),range(3),range(2)):
+        a=(i,j)
+        weights.append(a)
+        powers.append(None if a[r] else r)
+        for k,l,t in product(range(3),range(3),range(2)):
+            b=(k,l)
+            T[ind(i,j,r),ind(k,l,t)]=vec(
+                (ind(i+k,j+l,t),b[r]),(ind(i+k,j+l,r),-a[t]))
+    def w(i,j,r,t):
+        return vec((ind(i,j,0),r),(ind(i,j,1),t))
+    M=[w(0,0,1,0),w(1,0,1,1),w(-1,0,1,-1),
+       w(1,0,0,1),w(-1,0,0,1),w(0,0,0,1)]
+    U,V=[],[]
+    for i in range(3):
+        U.extend([w(i,1,0,1),w(i,1,1,1-i)])
+        V.extend([w(-i,-1,-1,1+i),w(-i,-1,0,-1)])
+    return T,weights,powers,0,1,M+U+V
+\end{verbatim}
+}
+\sect{Что передаётся на проверку}
+Функция возвращает таблицу скобки, список весов, список кубов, два индекса торальных элементов и восемнадцать столбцов согласованного базиса R99. Запись \texttt{None} означает нулевой куб. Число \(r\) в списке кубов указывает на поле \(D_0(\epsilon_r)\).
+
+Списки \(M,U,V\) пока без дополнительных знаков. В частности, \(V\) двойствен к \(U\) относительно естественной для модели координаты при \(h\). Переход от нормированной таблицы R98 требует сменить знак у \(V\). Эту операцию выполняет \texttt{match} на с. 4.
+\src{Программа не использует архивные матрицы перехода. Все сравнения проводятся над \(\F\) и сохраняются при расширении до \(k\).}
+\newpage
+\hdr{Таблица алгебры Франк}
+Используем три шестёрки \(h_i,e_i,f_i,u_i,v_i,z_i\) для \(i=0,1,2\). Для токов и их действия на \(P\) берём коэффициенты при индексе нуль. К скобке двух векторов \(P\) прибавляем член с \((j-i)\phi\). Действие полей пересчитывается при всех индексах по формулам R100.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def frank():
+    T=blank(18)
+    M=blank()
+    for j,c in enumerate((0,1,-1,1,-1)):
+        if c: put(M,0,j,vec((j,c)))
+    put(M,1,2,unit(0))
+    put(M,1,3,unit(4))
+    put(M,2,4,vec((3,-1)))
+    put(M,3,4,unit(5))
+    weights=[]
+    powers=[]
+    for r in L:
+        i,a=divmod(r,6)
+        weights.append(([0,1,2,1,2,0][a],i))
+        powers.append(0 if a==0 else (5 if r==5 else None))
+        for t in L:
+            j,b=divmod(t,6)
+            v=M[a,b].copy()
+            if a==5:
+                c=j-i if b==5 else (j if b<=2 else i+j)
+                v=vec((b,c))
+            elif b==5:
+                v=vec((a,-i if a<=2 else -i-j))
+            elif min(a,b)>=3:
+                if a==b: bump(v,5-a,j-i)
+                else: bump(v,0,i-j)
+            T[r,t]=offset(v,6*((i+j)%3))
+    cols=[unit(i) for i in I]
+    for i in (1,2):
+        h,e,f,u,v,z=range(6*i,6*i+6)
+        cols.extend([vec((z,i),(h,-1)),unit(f),unit(v),unit(u),
+                     vec((e,i)),vec((h,-i),(z,-1))])
+    return T,weights,powers,0,5,cols
+\end{verbatim}
+}
+\sect{Коэффициенты}
+Для входов с номерами \(3,4\) внутри шестёрки векторы \(u,v\) дают \(\phi(u,u)=f,\ \phi(v,v)=e,\ \phi(u,v)=-h\). Член при \(z\) уже содержится в таблице сечения. Сдвиг выхода выполняется только после сложения коэффициентов.
+
+Последние двенадцать столбцов \texttt{cols} имеют порядок R100, с. 3. Смена знака у первой поперечной шестёрки выполняется на с. 4.
+\src{Значение \texttt{powers[r]} равно индексу \(h_0\) для всех \(h_i\), индексу \(z_0\) для \(z_0\) и пустому значению для прочих базисных элементов.}
+\newpage
+\hdr{Свойства исходных моделей}
+Проверяем Якоби, куб каждого базисного присоединённого оператора, веса и обе части условия (1) R95. Для каждой пары противоположных весов матрица \(B\) задаёт форму \(B_c\), матрица \(R\) размера \(2\times4\) объединяет обе координаты скобки. Её ранг два проверяет отсутствие общего левого ядра.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def verify(name,T,weights,powers,h,z,cols):
+    print(name,"Jacobi",jacobi(T))
+    for i,j in product(L,repeat=2):
+        cube=ev(T,unit(i),ev(T,unit(i),T[i,j]))
+        p=powers[i]
+        assert cube==({} if p is None else T[p,j])
+    for i,(r,s) in enumerate(weights):
+        assert T[h,i]==vec((i,r)) and T[z,i]==vec((i,s))
+    found=[]
+    for a,b in product(range(3),repeat=2):
+        pos=[i for i in L if weights[i]==(a,b)]
+        neg=[j for j in L if weights[j]==(-a%3,-b%3)]
+        assert len(pos)==len(neg)==2
+        if not (a or b):
+            assert pos==[h,z]
+            continue
+        def row(i,c,d):
+            return vec(*[(t,c*T[i,j].get(h,0)+d*T[i,j].get(z,0))
+                          for t,j in enumerate(neg)])
+        B=[row(i,a,b) for i in pos]
+        assert rank(B,2)==1
+        R=[mix((1,row(i,1,0)),(1,offset(row(i,0,1),2))) for i in pos]
+        assert rank(R,4)==2
+        BT=[{j:B[j][t] for j in range(2) if t in B[j]} for t in range(2)]
+        x=next(kernel(BT,2))
+        y=next(kernel(B,2))
+        if ev(T,{pos[i]:c for i,c in x.items()},
+                {neg[j]:c for j,c in y.items()}):
+            found.append((a,b))
+    assert found==([(a,b) for a in (1,2) for b in range(3)]
+                   if name=="Frank" else [])
+    print("Nonabelian",found)
+    assert rank(cols,18)==18
+    return T,cols
+\end{verbatim}
+}
+\src{Список \texttt{found} состоит из ориентированных весов \(c\), для которых \([K_c,K_{-c}]\ne0\). У Франк это шесть весов, задающих три прямые, у Витта список пуст. Сравнение этих списков для выбранных торов само по себе ещё не доказывает неизоморфность. См. R103.}
+\newpage
+\hdr{Проверка всех пар}
+Для таблицы \(R\) из R101 и исходной модели с таблицей \(T\) проверяем
+\[
+           [B_i,B_j]_T=\sum_l R_{ij}^{\,l} B_l,\qquad 0\le i,j<18.
+\]
+Столбцы перехода \(B_i\) получаем из двух списков на с. 1–2. Первые шесть оставляем, следующие шесть умножаем на \(u\), последние шесть на \(v\).
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def match(name,R,data,u,v):
+    T,C=verify(name,*data)
+    B=[mix(([1,u,v][i//6],C[i])) for i in L]
+    assert rank(B,18)==18
+    for i,j in product(L,repeat=2):
+        rhs=mix(*[(c,B[t]) for t,c in R[i,j].items()])
+        assert ev(T,B[i],B[j])==rhs
+    print(name,"isomorphism",u,v,"pairs",18**2)
+
+def translate():
+    M=section(True)
+    h,e,f,x,y,z=I
+    for r,s in product(range(3),repeat=2):
+        B=[vec((h,1),(y,-r),(x,-s),(z,-r*s)),
+           vec((e,1),(y,-s),(z,s*s)),
+           vec((f,1),(x,-r),(z,r*r)),
+           vec((x,1),(z,r)),vec((y,1),(z,s)),unit(z)]
+        for i,j in W:
+            rhs=mix(*[(c,B[t]) for t,c in M[i,j].items()])
+            assert ev(M,B[i],B[j])==rhs
+    print("Translation OK")
+
+translate()
+match("Frank",H0,frank(),2,1)
+match("Witt",A0,witt(),1,2)
+\end{verbatim}
+}
+\sect{Почему проверка сдвига точна над \(k\)}
+В \texttt{translate} проверяем (2) R96 на девяти точках. Разность двух частей тождества скобки имеет степень не выше двух по каждой из переменных \(r,s\). Все квадратичные слагаемые образов центральны и в скобке исчезают. Последовательная интерполяция по двум переменным доказывает тождество над \(k\). Обратимость следует из треугольности.
+
+\boxnote{Оба перехода имеют ранг \(18\). Проверены \(324\) упорядоченные пары на каждый переход. На каждой исходной таблице получено \(816\) нулевых выражений Якоби. Полный вывод дан в PLAN.md.}
+\end{document}

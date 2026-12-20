@@ -1,0 +1,161 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R103}
+\newcommand{\running}{Шаг 14. Два класса в размерности 18}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Шаг 14. Два класса в размерности 18}
+\boxnote{\term{Теорема.} Пусть \(L\) — конечномерная простая неабелева алгебра Ли над алгебраически замкнутым полем характеристики три, \(\TR(L)=2\). В ветви II при \(d_*=3,\ n=2\) с точностью до обычного изоморфизма получаются ровно
+\[
+                        \Wi\qquad\text{и}\qquad \Fr .
+\]
+Обе алгебры ограничены, \(\dim L=18\). Для каждого двумерного тора \(T\) имеем \(C_L(T)=T\) после отождествления с присоединённым образом.}
+
+\sect{Полнота}
+Параметр \(d_*\) есть максимум размерности фактора сечения по разрешимому радикалу среди всех двумерных торов и направлений. По R72 число \(n\) — общая кратность восьми ненулевых весов. По R85 и R93 для общего тора выполняется (1) R95, а \(L\) отождествляется с минимальной \(3\)-оболочкой. Разложение по одному торальному элементу \(z\) даёт три шестимерных пространства, причём \(M=C_L(z)=[U,V]\) по простоте.
+
+Если для какого-либо веса скобка ядер противоположной формы ненулевая, выбираем это направление. Тогда R96 оставляет одну пару модулей \(\He\). Если все четыре скобки нулевые, R97 оставляет три пары \(\Ab_{rs}\). По R98 и точному исключению над \(\F\) в R101 получена таблица
+\[
+ \begin{array}{c|c|c|l}
+ \text{пара}&\dim\ker J&\max\rank C& \text{следствие}\\\hline
+ \He&1&6&\Fr\ \text{по R100}\\
+ \Ab_{00}&0&0&[U,V]=0\\
+ \Ab_{10}&1&3&[U,V]\ne M\\
+ \Ab_{11}&1&6&\Wi\ \text{по R99}
+ \end{array}
+\]
+Здесь \(J\) — объединённая линейная система смешанных троек, а максимум берётся на её ядре для \(C:U\otimes V\to M\). В оставшихся строках все допустимые скобки равны \((rP_1,sQ_1,rsC_*)\) при \(rs\ne0\). Оба параметра снимаются заменой базиса по R98.
+
+В R101–R102 проверены Якоби для двух нормированных таблиц и двух исходных моделей и равенство скобок при явных переходах R99–R100. Простота моделей доказана там же в R99–R100 по весам. Осталось проверить параметры ветви для примеров и различить их без выбранного тора.
+\src{Вычисление рангов в R101 использует все коэффициенты эквивариантных отображений. Переход к \(k\) обоснован в R98. Перебор скаляров или торов над конечным полем для полноты не нужен.}
+\newpage
+\hdr{Проверка параметров обеих моделей}
+В R99–R100 для каждой модели установлена замкнутость \(\ad L\) относительно кубов. Поэтому её минимальная \(3\)-оболочка равна \(\ad L\). На явно указанном торе все девять весовых пространств двумерны. Для элемента \(l\) тора вне ядер восьми ненулевых весов имеем \(\dim C_L(l)=2\).
+
+\sect{Абсолютный торальный ранг}
+Условие \(\dim C_L(l)\le2\) задаёт непустое открытое множество в \(L\) по минорам \(D=\ad l\). Если бы имелся тор размерности хотя бы три, нашлось бы и непустое открытое множество, где независимы
+\[
+                              D,\ D^3,\ D^9 .
+\]
+Действительно, в торальном базисе достаточно взять три координаты, линейно независимые над \(\F\), и остальные нулевые. Тогда зависимость дала бы ненулевой аддитивный многочлен \(aX+bX^3+cX^9\), обращающийся в нуль на всех \(27\) линейных комбинациях трёх координат над \(\F\), что невозможно.
+
+Два непустых открытых множества в векторном пространстве пересекаются. В точке пересечения три независимых внутренних дифференцирования коммутируют с \(D\). По нулевому центру их прообразы лежат в \(C_L(l)\), противореча оценке размерности. Значит, \(\TR(L)=2\).
+
+\sect{Все двумерные торы}
+По R69, с. 2–3, существует неприводимое семейство отмеченных торов, представляющее каждый двумерный тор хотя бы с одним торальным базисом \(t_1,t_2\). Эта часть R69 использует только ранг два. Ранг каждого весового проектора
+\[
+            \prod_{j=1}^2\big(I-(t_j-c_jI)^2\big),\qquad c\in\F^2 ,
+\]
+постоянен на этом семействе по минорам проектора и его дополнения. На исходном торе при любой отметке все девять рангов равны двум. Поэтому это верно на любом торе. В частности, \(H=T\) и каждое сечение шестимерно.
+
+По R66, с. 3, размерность фактора сечения может быть только \(0,3,7,8\). Две последние исключены по размерности сечения. На исходном торе обеих моделей имеется сечение с фактором \(\so\) по R99, (2), и R100, (3). Таким образом,
+\[
+                     \boxed{d_*=3,\qquad n=2,\qquad \dim H=2.}
+\]
+\src{Для этой проверки не требуется, чтобы все торы были сопряжены, или чтобы для каждого достигался максимум по всем направлениям.}
+\newpage
+\hdr{Инвариант обычного изоморфизма}
+В алгебре с нулевым центром куб \(l^{[3]}\) однозначно задан равенством \(\ad(l^{[3]})=(\ad l)^3\). Поэтому любой изоморфизм переносит торальные элементы, их централизаторы и радикалы. Рассмотрим свойство
+\[
+ \exists Z\ne0:\quad Z^{[3]}=Z,\quad C=C_L(Z),\quad
+           C/\rad C\simeq\so,\quad [\rad C,\rad C]\ne0 . \tag{*}
+\]
+У Франк подходит \(Z=z_0\) из R100. Для Витта исключим (*) для всех \(Z\).
+
+\sect{Координаты торального поля}
+В \(A=k[x_1,x_2]/(x_1^3,x_2^3)\) обозначим максимальный идеал через \(\mm\). Любые \(x,y\in\mm\) с независимыми линейными частями задают координаты. Их кубы нулевые, а произведения порождают последовательные \(\mm^j/\mm^{j+1}\). Получаем сюръективный, значит, обратимый эндоморфизм \(A\).
+
+Пусть \(Z^3=Z\ne0\) на \(A\), так что \(Z\) диагонализируем со спектром в \(\F\). Если \(Z\mm\not\subseteq\mm\), найдётся собственная функция \(q\) веса \(\alpha\ne0\) с \(q(0)=1\) по разложению в собственном базисе. У \(x=q-1\) линейная часть ненулевая, так как \(Z(\mm^2)\subseteq\mm\). Выбираем собственную функцию \(r\) веса \(\beta\) с независимой линейной частью. Для \(0\le j\le2\) с \(j\alpha+\beta=0\) берём \(y=q^j r-r(0)\). Линейная часть \(r\) изменилась на кратное линейной части \(x\), а \(Zy=0\). Значит, \(Z=\alpha(1+x)\partial_x\).
+
+Если \(Z\mm\subseteq\mm\), спектральными проекторами поднимаем собственный базис \(\mm/\mm^2\) до собственных координат. Тогда \(Z=\alpha x\partial_x+\beta y\partial_y\). После перестановки и деления на ненулевой скаляр остаются следующие случаи.
+
+\sect{Централизаторы}
+\term{Поле \((x+\epsilon)\partial_x,\ \epsilon=0,1\).} По весам в базисе \((x+\epsilon)^i y^j\) получаем
+\[
+ C=O_y\partial_y\ltimes O_y Z,\qquad O_y=k[y]/(y^3).
+\]
+Второе слагаемое абелево, первое изоморфно \(\so\) по базису \(\partial_y,y\partial_y,y^2\partial_y\). Поэтому радикал абелев.
+
+\term{Поле \(x\partial_x+y\partial_y\).} В коэффициентах коммутирующего поля разрешены степени \(1,4\). Линейные поля дают \(\mathfrak{gl}_2\), старшие \(x^2y^2\partial_x,x^2y^2\partial_y\) образуют абелев идеал. Скалярное поле \(Z\) на нём действует числом \(4-1=0\) в \(k\). Сумма \(kZ\) и идеала абелева и есть радикал, поскольку фактор равен \(\so\).
+
+\term{Поле \(x\partial_x-y\partial_y\).} Свободных членов нет, линейные части диагональны. Ядро перехода к линейной части нильпотентно, так как его поля повышают степень. Весь централизатор разрешим. Свойство (*) исключено во всех случаях, значит, \(\Wi\not\simeq\Fr\). Это завершает доказательство. \done
+\end{document}

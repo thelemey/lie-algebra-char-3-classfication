@@ -1,0 +1,192 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R100}
+\newcommand{\running}{Модель Франк и согласованный базис}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Модель Франк в характеристике три}
+Пусть \(O=k[t]/(t^3),\ \partial=d/dt\). При высоте один разделённые степени \(t^{(j)}\) отождествляются с \(t^j/j!\) для \(0\le j\le2\). На плоскости \(P=ku+kv\) зададим знакопеременную форму \(\lambda(u,v)=1\) и положим
+\[
+  \phi(p,q)r=\lambda(p,r)q+\lambda(q,r)p,\qquad
+  \Fr=(\mathfrak{sl}(P)\otimes O)\oplus(P\otimes O)\oplus O\partial .
+\]
+Размерность равна \(9+6+3=18\). На токах \(\mathfrak{sl}(P)\otimes O\) берём матричную скобку с умножением коэффициентов. Их действие на \(P\otimes O\) естественное, с тем же умножением. Поля коммутируют по правилу \([g\partial,l\partial]=(gl'-lg')\partial\) и действуют на коэффициенты токов и векторов соответственно по формулам
+\[
+                l\longmapsto gl',\qquad l\longmapsto (gl)' .
+\]
+Скобка двух векторов задаётся равенством
+\[
+     [p\otimes g,q\otimes l]
+     =\phi(p,q)\otimes(gl'-lg')+\lambda(p,q)gl\partial . \tag{1}
+\]
+Она кососимметрична в силу симметрии \(\phi\) и кососимметрии \(\lambda\).
+
+\sect{Три шестёрки}
+Пусть \(h=\diag(1,-1),\ e=E_{21},\ f=-E_{12}\) в базисе \(u,v\). Тогда \(\phi(u,u)=f,\ \phi(v,v)=e,\ \phi(u,v)=-h\). Положив \(\tau=1+t\), введём для \(i\in\F\)
+\[
+ A_i=A\otimes\tau^i,\qquad p_i=p\otimes\tau^{i-1},\qquad
+ z_i=\tau^{i+1}\partial
+\]
+при \(A\in\mathfrak{sl}(P),\ p\in P\). Отсюда по \(\tau^3=1\)
+\[
+ \begin{aligned}
+ {}[A_i,B_j]&=[A,B]_{i+j},& [A_i,p_j]&=(Ap)_{i+j},\\
+ [z_i,A_j]&=jA_{i+j},& [z_i,p_j]&=(i+j)p_{i+j},\\
+ [z_i,z_j]&=(j-i)z_{i+j},&
+ [p_i,q_j]&=(j-i)\phi(p,q)_{i+j}+\lambda(p,q)z_{i+j}.
+ \end{aligned} \tag{2}
+\]
+Индексная запись следует, например, из \((\tau^{i+1}\tau^{j-1})'=(i+j)\tau^{i+j-1}\). В порядке \(h_i,e_i,f_i,u_i,v_i,z_i\) для \(i=0,1,-1\) формула (2) задаёт всю таблицу. Прямая проверка R102, с. 2–3, даёт нуль на всех \(816\) тройках различных базисных векторов. Якоби следует по знакопеременности и полилинейности.
+
+\src{Конструкция (1) приведена в M. Smet, \emph{Semisimplifying Frank Lie algebras}, arXiv:2602.15577 (2026), §\,1.3, с. 3. Сравнение с восстановленной таблицей дано на с. 3 настоящей записи.}
+\newpage
+\hdr{Сечение, простота и кубы}
+Действия \(h_0,z_0\) диагональны. Второй вес шестёрки равен \(i\), первые веса в выбранном порядке равны \(0,1,-1,1,-1,0\). Нулевое пространство есть \(T=kh_0+kz_0\), а все восемь остальных двумерны. Централизатор \(z_0\) имеет базис
+\[
+             h_0,\ e_0,\ f_0,\ u_0,\ v_0,\ z_0 . \tag{3}
+\]
+По (2) это таблица (1) R96. В частности, \(R=ku_0+kv_0+kz_0\) — радикал Гейзенберга, \([u_0,v_0]=z_0\), а фактор изоморфен \(\so\).
+
+\sect{Четыре направления}
+Противоположные скобки в направлении \(c=(1,i)\) и в направлении \(c=(0,1)\) имеют следующие матрицы со значениями в \(T\)
+\[
+\begin{array}{c|cc}
+     & f_{-i}&v_{-i}\\\hline
+ e_i &h_0&0\\
+ u_i &0&z_0-i h_0
+\end{array}
+\qquad\qquad
+\begin{array}{c|cc}
+     & h_{-1}&z_{-1}\\\hline
+ h_1 &0&-h_0\\
+ z_1 &-h_0&z_0 .
+\end{array}
+\]
+Применение \(c\) даёт ранг один в обоих случаях. Ни у одной матрицы со значениями в \(T\) нет левого или правого ядра. Это все требования (1) R95. В первых трёх направлениях \([K_c,K_{-c}]=k(z_0-i h_0)\), а в последнем эта скобка равна нулю. Здесь выбран тор, удобный для вычислений. Он не является общим в смысле R85, но удовлетворяет всем условиям (1) R95, нужным после редукции.
+
+\sect{Простота}
+Ненулевой идеал содержит ненулевой весовой вектор и потому пересекает \(T\) нетривиально по таблицам выше. Для \(Ah_0+Bz_0\) из идеала при \(A\ne0\) получаем скобками \(e_0,f_0,u_0,v_0\), а из них \(h_0,z_0\). При \(A=0,\ B\ne0\) в идеал входят обе шестёрки индексов \(1,-1\), откуда по второй таблице снова \(h_0,z_0\). Действие \(T\) даёт все остальные пространства.
+
+\sect{Ограниченная структура}
+По (2) на всём пространстве получаем следующую таблицу кубов, где \(\widehat w=\ad w\)
+\[
+ \widehat h_i^{\,3}=\widehat h_0,\quad
+ \widehat z_i^{\,3}=(1-i^2)\widehat z_0,\quad
+ \widehat e_i^{\,3}=\widehat f_i^{\,3}=\widehat u_i^{\,3}=\widehat v_i^{\,3}=0 .
+\]
+В R102 проверены все \(18^2\) применения этих формул. Для произвольной суммы используем \((A+B)^3=A^3+B^3+[A,[A,B]]+[B,[B,A]]\). Поэтому \(\ad\Fr\) замкнута относительно кубов. По простоте кубы однозначно задают \(3\)-операцию на \(\Fr\), для которой \(h_0,z_0\) торальны.
+\newpage
+\hdr{Переход от \(\He\) к модели Франк}
+Отождествим \(h,e,f,x,y,z\) из R96 с шестёркой (3). В пространстве индекса \(i=1,-1\) положим \(X=\ad u_0,\ Y=\ad v_0\). Центральный элемент сечения действует как \(iI\). Для каждого знака берём
+\[
+                     p_1=i z_i-h_i,\qquad p_2=f_i .
+\]
+По (2) имеем \(Xp_1=Xp_2=0\). Действительно, \([u_0,z_i]=-i u_i,\ [u_0,h_i]=-u_i,\ [u_0,f_i]=0\). Далее
+\[
+ \begin{array}{c|cc}
+           &p_1&p_2\\\hline
+       Y   &v_i&u_i\\
+       Y^2 &i e_i&-i h_i-z_i .
+ \end{array}
+\]
+Получили упорядоченный базис в порядке степеней \(Y\) из R96
+\[
+             \mathcal W_i=(i z_i-h_i,\ f_i,\ v_i,\ u_i,\ i e_i,\ -i h_i-z_i). \tag{4}
+\]
+Два столбца в плоскости \(h_i,z_i\) независимы, так как их определитель равен \(1+i^2=2\). Остальные столбцы независимы явно.
+
+\sect{Остаточное действие}
+В обозначениях R96 на \(\ker X\) остаточные операторы равны \(E_0=E-iY^2\) и \(F_0=F|_{\ker X}\), где \(E=\ad e_0,\ F=\ad f_0\). Получаем
+\[
+ E_0p_1=0,\qquad E_0p_2=p_1,\qquad F_0p_1=-p_2,\qquad F_0p_2=0 .
+\]
+Например, \(E_0p_2=h_i-i(-i h_i-z_i)=i z_i-h_i\). Это в точности матрицы R96, с. 3, при обоих знаках. Их действие на всей шестёрке определено формулой (3) R96.
+
+\sect{Скобки между шестёрками}
+Пусть \(a_j,b_j\) обозначают столбцы \(\mathcal W_1,\mathcal W_{-1}\) соответственно, начиная с \(j=1\). В исходной модели по (2)
+\[
+               [a_1,a_2]=-b_2,\qquad [b_1,b_2]=-a_2,\qquad [a_1,b_1]=-z_0 .
+\]
+В нормированной таблице R101 соответствующие значения равны \(-b_2,a_2,z_0\) в координатах этих списков. Поэтому в (4) R98 получаются \(r=1,\ s=-1\), что задаёт все три скобки.
+
+\boxnote{Изоморфизм из нормированной таблицы \(\He\) в \(\Fr\) задаётся на \(M\) списком (3), на \(U\) списком \(-\mathcal W_1\), на \(V\) списком \(\mathcal W_{-1}\). Прямое сравнение всех пар выполнено в R102.}
+\end{document}

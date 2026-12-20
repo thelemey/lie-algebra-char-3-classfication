@@ -1,0 +1,183 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R98}
+\newcommand{\running}{Эквивариантные скобки и их нормировка}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{От четырёх пар к трём отображениям}
+Фиксируем одну из пар модулей \(\He,\Ab_{00},\Ab_{10},\Ab_{11}\) из R96–R97. Таблица \(M\) и действия на \(U,V\) уже заданы. Пространства для оставшихся скобок из R95 суть
+\[
+ \Pc=\Hom_M(\Lambda^2U,V),\qquad \Qc=\Hom_M(\Lambda^2V,U),
+ \qquad \Cc=\Hom_M(U\otimes V,M).
+\]
+В последнем пространстве \(M\) действует на себе присоединённо. Во всех трёх случаях это ровно уравнения Якоби с одним входом из \(M\). Возьмём базисы \(P_i,Q_j,C_l\) в таком порядке и положим
+\[
+               P=\sum_i p_i P_i,\qquad Q=\sum_j q_j Q_j,\qquad
+               C=\sum_l c_l C_l.
+\]
+
+\sect{Все уравнения эквивариантности}
+Пусть \(A_m,B_m,D_m\) — матрицы действия \(m\in M\) на первом входе, втором входе и на выходе. Для коэффициентов \(t^k_{ij}\) одной карты берём уравнения
+\[
+        \sum_r\big((A_m)_{ri}t^k_{rj}+(B_m)_{rj}t^k_{ir}
+                         -(D_m)_{kr}t^r_{ij}\big)=0 . \tag{1}
+\]
+В R101 используются все шесть базисных \(m\). Для первых двух карт оставляем \(i<j\), полагая \(t^k_{ji}=-t^k_{ij}\) и \(t^k_{ii}=0\). Получаем \(90,90,216\) неизвестных соответственно. Ранги полных систем таковы
+\[
+ \begin{array}{c|rrr|ccc}
+ &\multicolumn{3}{c|}{\text{ранги (1)}}&\dim\Pc&\dim\Qc&\dim\Cc\\\hline
+ \He&89&89&214&1&1&2\\
+ \Ab_{00}&90&90&212&0&0&4\\
+ \Ab_{10}&88&88&212&2&2&4\\
+ \Ab_{11}&89&89&214&1&1&2
+ \end{array}
+\]
+Над \(k\) ранги те же, что над \(\F\), поскольку матрицы всех четырёх вариантов определены над \(\F\) и ранг определяется ненулевыми минорами. Базисы ядер над \(\F\) остаются базисами после расширения скаляров.
+\src{Архивный шаг 14, с. 10–11. В архиве диагональное уравнение для \(h\) сразу сокращает системы до \(30,30,72\) столбцов. В R101 вычисление повторено без такого сокращения.}
+\newpage
+\hdr{Две системы смешанных троек}
+Для \(u,u'\in U,\ v\in V\) раскроем
+\(
+ [[u,u'],v]+[[u',v],u]+[[v,u],u']=0.
+\)
+Вводя переменные \(w_{ij}=p_iq_j\), имеем
+\[
+ \begin{aligned}
+ 0={}&\sum_l c_l\big(C_l(u',v)\cdot u-C_l(u,v)\cdot u'\big)\\
+     &+\sum_{i,j}w_{ij}\,Q_j(P_i(u,u'),v).
+ \end{aligned} \tag{2}
+\]
+Для \(v,v'\in V,\ u\in U\) перестановка \(U,V\) требует знака минус у скобки \(V\times U\to M\). Получаем
+\[
+ \begin{aligned}
+ 0={}&\sum_l c_l\big(-C_l(u,v')\cdot v+C_l(u,v)\cdot v'\big)\\
+     &+\sum_{i,j}w_{ij}\,P_i(Q_j(v,v'),u).
+ \end{aligned} \tag{3}
+\]
+У каждой системы \(\binom62\cdot6\cdot6=540\) строк. Столбцы идут в порядке \(c_l\), затем \(w_{ij}\) лексикографически. Пока допускаем независимые \(w_{ij}\), поэтому ядро даёт необходимое условие. Обозначим матрицу (2) через \(J_1\), объединение (2) и (3) через \(J\). Для образующего общего ядра укажем ранг \(C\) и ранг её скалярной координаты \(\Gamma\) при \(h\).
+\[
+ \begin{array}{c|c|cc|c|cc}
+     &\text{столбцы}&\rank J_1&\rank J&\dim\ker J&\rank C&\rank\Gamma\\\hline
+ \He&3&2&2&1&6&6\\
+ \Ab_{00}&4&4&4&0&\text{---}&\text{---}\\
+ \Ab_{10}&8&7&7&1&3&0\\
+ \Ab_{11}&3&2&2&1&6&6
+ \end{array}
+\]
+В базисах R101 ненулевые ядра порождены векторами
+\[
+ \begin{array}{c|c}
+ \He,\Ab_{11}&(-1,-1\mid 1)\\
+ \Ab_{10}&(0,1,0,0\mid 0,0,0,1).
+ \end{array}
+\]
+Разделитель отделяет координаты произведений от координат \(C\).
+
+\boxnote{В \(\Ab_{00}\) имеем \(C=0\). В \(\Ab_{10}\) образ \(C\) имеет размерность не выше трёх. Оба случая исключены по \([U,V]=M\) из R95, ещё до учёта нелинейных связей между \(w_{ij}\).}
+\newpage
+\hdr{Классификация допустимых скобок}
+В обеих оставшихся строках пространства \(\Pc,\Qc\) одномерны. Нормируем образующий ядра условием \(w_{11}=1\). В базисах R101 оно даёт \(C_*=-C_1-C_2\). Таким образом, при фиксированных действиях и условии \([U,V]=M\) все возможные скобки имеют вид
+\[
+ \boxed{
+ \begin{aligned}
+      {}[u,u']&=rP_1(u,u'),\\
+      [v,v']&=sQ_1(v,v'),\\
+      [u,v]&=rsC_*(u,v),\qquad r,s\in k^\times .
+ \end{aligned}} \tag{4}
+\]
+Здесь \(r,s\) — масштабы двух скобок. Индексы в обозначении \(\Ab_{11}\) уже фиксированы. При \(rs=0\) из ядра следовало бы \(C=0\), что невозможно.
+
+\sect{Снятие обоих параметров}
+Умножим базис \(U\) на \(\alpha\), базис \(V\) на \(\beta\), оставив \(M\) без изменений. Действия \(M\) сохраняются, а три коэффициента становятся равными
+\[
+              r\alpha^2/\beta,\qquad s\beta^2/\alpha,\qquad rs\alpha\beta .
+\]
+Берём \(\alpha^3=(r^2s)^{-1},\ \beta=r\alpha^2\). Кубический корень существует в \(k\) и единственен по Фробениусу. Все три коэффициента становятся единицами. Поэтому каждая строка даёт не более одного класса.
+
+\sect{Достаточность}
+Для нормированной таблицы \(P_1,Q_1,C_*\) отдельно проверено полное тождество Якоби на \(\binom{18}3=816\) тройках различных базисных векторов в каждой строке, включая \(UUU\) и \(VVV\). Алгоритм R101, с. 5, проверяет также кососимметрию, поэтому этих троек достаточно по полилинейности и знакопеременности выражения Якоби. По смене базиса это доказывает Якоби для всех \(r,s\ne0\).
+
+В R99–R100 даны явные изоморфизмы с моделями Витта и Франк. Проверка R102 использует исходные скобки этих моделей независимо от нахождения ядер. Отсюда следует и простота обеих нормированных таблиц.
+
+\boxnote{Формула (4) классифицирует все скобки при условиях R95. Вопрос о различии двух строк при произвольной смене сечения решается отдельно в R103.}
+\src{Для воспроизведения точных матриц и базисов карт достаточно блоков R101. Проверка двух изоморфизмов требует также R102. Команда дана в PLAN.md.}
+\end{document}

@@ -1,0 +1,171 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R96}
+\newcommand{\running}{Случай с радикалом Гейзенберга}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Устранение центральных слагаемых}
+В случае \(\He\) из R95 выбрано направление с \([K_a,K_{-a}]\ne0\). Сохраним порядок \(h,e,f,x,y,z\) в \(M\). В (3) R95 имеем \(\kappa\ne0\). Меняя \(x,y\) на \(l x,m y\) при \(lm\kappa=1\), одновременно меняем \(e,f\) на \((m/l)e,(l/m)f\). Средняя строка таблицы сохраняется, а \([x,y]=z\).
+
+Пусть теперь \([e,y]=u z,\ [f,x]=v z\) с новыми коэффициентами. Берём \(e-u x,\ f+v y\) и заново определяем \(h\) как их скобку. Она изменилась лишь на кратное \(z\), а действия на \(x,y\) дают таблицу
+\[
+ \begin{aligned}
+ {}[h,e]&=e,&[h,f]&=-f,&[e,f]&=h,\\
+ [h,x]&=x,&[h,y]&=-y,&[e,x]&=y,\qquad [f,y]=-x,\\
+ [e,y]&=0,&[f,x]&=0,&[x,y]&=z .
+ \end{aligned} \tag{1}
+\]
+Элемент \(z\) остаётся центральным в \(M\).
+
+\sect{Нормировка кубов}
+Для \(r,s\in k\) введём новый базис
+\[
+ \begin{aligned}
+ x'&=x+rz,& y'&=y+sz,\\
+ e'&=e-sy+s^2z,& f'&=f-rx+r^2z,\\
+ h'&=h-ry-sx-rsz,& z'&=z .
+ \end{aligned} \tag{2}
+\]
+Матрица перехода унитреугольна. Подстановка даёт \([e',f']=h'\), \([e',x']=y'\), \([f',y']=-x'\). Например, \([h',e']=e+2sy+s^2z=e'\). Остальные равенства (1) проверяются той же подстановкой. В R102, с. 4, проверены все пары полиномиально.
+
+По R95 \(x^{[3]},y^{[3]}\in kz\), а \(z^{[3]}=z\). Поэтому \((x')^{[3]}=x^{[3]}+r^3z\), аналогично для \(y'\). Выбор кубических корней даёт после снятия штрихов
+\[
+                              x^{[3]}=y^{[3]}=0 .
+\]
+Из (2) сохраняется \(z\), значит, не меняются \(U,V\). В дальнейшем \(x,y\) могут уже не лежать в исходных весовых пространствах тора.
+\newpage
+\hdr{Действие радикала}
+Рассмотрим один из модулей \(U,V\) и обозначим его через \(W_\epsilon\), где \(z\) действует как \(\epsilon I\), \(\epsilon=1,-1\) соответственно. Для действий \(x,y\) получаем
+\[
+                  [X,Y]=\epsilon I,\qquad X^3=Y^3=0 .
+\]
+Положим \(P_\epsilon=\ker X\). Из \(X^3=0\) и \(\dim W_\epsilon=6\) следует \(\dim P_\epsilon\ge2\). Для \(p\in P_\epsilon\) имеем \(XYp=\epsilon p,\ XY^2p=2\epsilon Yp,\ X^2Y^2p=2p\). Применив к равенству
+\[
+                    p_0+Yp_1+Y^2p_2=0,\qquad p_i\in P_\epsilon
+\]
+сначала \(X^2\), затем \(X\), получаем \(p_2=p_1=p_0=0\). Значит, \(\dim P_\epsilon=2\), и три слагаемых исчерпывают модуль.
+
+\sect{Тензорная запись}
+Пусть \(O=k[t]/(t^3),\ m(g)=tg,\ \partial(g)=g'\). Отображение \(t^i\otimes p\mapsto Y^i p\) отождествляет \(W_\epsilon\) с \(O\otimes P_\epsilon\). При этом
+\[
+             X=\epsilon\partial\otimes I,\qquad Y=m\otimes I.
+\]
+Коммутант этих операторов есть \(I\otimes\End P_\epsilon\). Действительно, коммутирование с \(X\) сохраняет ядро \(P_\epsilon\), а коммутирование с \(Y\) продолжает действие с ядра на весь модуль единственным образом.
+
+На \(O\) положим
+\[
+ E_*=\epsilon m^2,\quad F_*=\epsilon\partial^2,\quad
+ D_*=[E_*,F_*]=\diag(1,0,-1)
+\]
+в базисе \(1,t,t^2\). По \([\partial,m]=I\) имеем \([E_*,\epsilon\partial]=m\), \([F_*,m]=-\epsilon\partial\), а \([E_*,m]=[F_*,\epsilon\partial]=0\). По диагонали \(D_*\) получаем \([D_*,E_*]=E_*,\ [D_*,F_*]=-F_*\). Вычитая известные действия из \(E,F\), получаем элементы коммутанта. Из \([E,F]=D\) следует
+\[
+ \begin{aligned}
+ E&=E_*\otimes I+I\otimes E_0,\qquad F=F_*\otimes I+I\otimes F_0,\\
+ D&=D_*\otimes I+I\otimes D_0,\qquad D_0=[E_0,F_0].
+ \end{aligned} \tag{3}
+\]
+По (1) остаточные матрицы образуют представление \(\so\) на \(P_\epsilon\).
+\newpage
+\hdr{Почему оба действия нетривиальны}
+По (4) R95 скобка даёт сюръекцию \(U\otimes V\to M/R\) модулей для \(M\). Двойственное отображение даёт вложение
+\[
+                   (M/R)^*\hookrightarrow (U^*\otimes V^*)^R .
+\]
+Слева простой трёхмерный модуль по простоте присоединённого модуля \(\so\). Справа на \(R\)-инвариантах действует \(M/R\).
+
+Зафиксируем по одному вектору из \(P_+,P_-\) и рассмотрим полученную билинейную форму \(\eta\) на двух экземплярах \(O\). Инвариантность относительно \(x,y\) означает
+\[
+         \eta(\partial u,v)=\eta(u,\partial v),\qquad
+         \eta(mu,v)=-\eta(u,mv).
+\]
+Условие для \(z\) выполнено автоматически по противоположности знаков. Квадраты \(\partial,m\) переносятся без знака, поэтому в (3) первые части \(E,F\) действуют на таких формах тривиально из-за противоположных \(\epsilon\). Это верно и для их коммутатора.
+
+Таким образом, пространство справа есть тензорное произведение пространства форм \(\eta\) с \(P_+^*\otimes P_-^*\), где первый множитель тривиален. Это видно при разложении по двум базисам \(P_\pm\). Если хотя бы одно остаточное действие тривиально, справа прямая сумма модулей размерности два. Проекция вложения на какое-либо слагаемое была бы ненулевой и потому инъективной по простоте источника. Противоречие.
+
+\sect{Единственная пара}
+Оба двумерных представления точны по простоте \(\so\) и бесследны по её совершенности. Из \([D_0,E_0]=E_0\ne0\) следует, что у \(D_0\) два разных собственных значения с разностью \(1\), так как спектр коммутатора с матрицей состоит из разностей её собственных значений. Нулевой след даёт в подходящем порядке \(-1,1\). В собственном базисе \(E_0\) кратна \(E_{12}\), а \(F_0\) кратна \(E_{21}\). Масштаб и равенство \([E_0,F_0]=D_0\) дают
+\[
+             \boxed{D_0=\diag(-1,1),\qquad E_0=E_{12},\qquad F_0=-E_{21}.}
+\]
+Итак, пара задана формулой (3) для обоих знаков без свободных параметров. В каждом модуле используем базис \(1,t,t^2\) с двумя векторами \(P_\epsilon\) при каждой степени.
+\src{Архивный шаг 14, с. 4–5. Здесь не используется полная приводимость модулей для \(\so\) в положительной характеристике.}
+\end{document}

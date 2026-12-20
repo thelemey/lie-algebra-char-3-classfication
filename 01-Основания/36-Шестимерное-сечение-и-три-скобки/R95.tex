@@ -1,0 +1,178 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R95}
+\newcommand{\running}{Шаг 14. Шестимерное сечение и три скобки}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Ветвь II при кратности два}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два. Для двумерного тора \(T\) в минимальной \(3\)-оболочке \(\p=\env{\ad L}\) положим
+\[
+  H=C_L(T),\qquad M_a=C_L(\ker a),\qquad
+  d_*=\max_{T,\,a\ne0}\dim(M_a/\rad M_a).
+\]
+Радикал разрешимый. В торальном базисе индексы весов принадлежат \(\G=\F^2\). При \(d_*=3\) общая кратность \(n=\dim L_a\) ненулевых весов определена по R72.
+
+\boxnote{\term{Теорема R95–R103.} При \(d_*=3,\ n=2\) имеются ровно два класса обычного изоморфизма
+\[
+                        \Wi\qquad\text{и}\qquad \Fr .
+\]
+Обе алгебры имеют размерность \(18\). В каждой имеется единственная совместимая \(3\)-операция. Классы различает существование ненулевого торального элемента, централизатор которого имеет фактор \(\so\) по неабелеву разрешимому радикалу.}
+
+\sect{Выбор тора}
+По R93 \(\p=\ad L,\ \ad H=T,\ \dim L=18\). Отождествляем \(L\) с \(\ad L\). Выберем общий тор по R74 и R85. Для него \(\sigma|_H=\id\), поэтому при каждом \(c\ne0\)
+\[
+ \begin{gathered}
+    H=T,\quad \dim L_c=2,\qquad
+    B_c(u,v)=c([u,v])\quad(u\in L_c,\ v\in L_{-c}),\\
+    \rank B_c=1,\qquad
+    \{u\in L_c:[u,L_{-c}]=0\}=0 . \tag{1}
+ \end{gathered}
+\]
+В самом деле, четыре максимальных фактора дают ранги по R66. Последнее равенство есть \(D_c=0\) из R85. Все дальнейшие условия на начальный тор перечислены в (1).
+
+\sect{Два случая}
+Пусть \(K_c=\leker B_c\). Это прямая, правое ядро равно \(K_{-c}\). Если \([K_a,K_{-a}]\ne0\) хотя бы для одного \(a\), выбираем такое \(a\) и обозначаем случай через \(\He\). Если все эти скобки нулевые, выбираем любое \(a\ne0\) и пишем \(\Ab\).
+\src{Архивный шаг 14, с. 1–2. Требования (1) относятся к одному тору. Для разделения классов в R103 будут рассмотрены все ненулевые торальные элементы алгебры Витта.}
+\newpage
+\hdr{Таблица шестимерного сечения}
+Для \(b\notin\F a\) выберем в \(T\) двойственный к \(a,b\) торальный базис \(d,z\). Таким образом, \(a(d)=b(z)=1,\ a(z)=b(d)=0\), и
+\[
+               M=M_a=C_L(z)=T\oplus L_a\oplus L_{-a}.
+\]
+Элемент \(z\) централен в \(M\). Для \(p,q\in L_a,\ v\in L_{-a}\) по Якоби
+\[
+              [[p,q],v]=B_a(p,v)q-B_a(q,v)p . \tag{2}
+\]
+Взяв базис \(p,q\) и подставив \(v=[p,q]\), получаем \([L_a,L_a]\subseteq K_{-a}\). Симметрично \([L_{-a},L_{-a}]\subseteq K_a\).
+
+\sect{Выбор шести векторов}
+Берём \(e\in L_a,\ f\in L_{-a}\) с \(B_a(e,f)=1\) и кладём \(h=[e,f]=d+\theta z\). Здесь \(h\) обозначает вектор. Пусть \(K_a=kx,\ K_{-a}=ky\). Тогда \([f,x],[e,y],[x,y]\in kz\) по определению ядер. Напишем \([e,x]=\alpha y,\ [f,y]=\beta x\). Из
+\[
+              x=[h,x]=[e,[f,x]]-[f,[e,x]]=-\alpha\beta x
+\]
+следует \(\alpha\beta=-1\). Заменив \(e,f\) на \(\alpha^{-1}e,\alpha f\), получаем в порядке \(h,e,f,x,y,z\)
+\[
+ \begin{aligned}
+ {}[h,e]&=e,&[h,f]&=-f,&[e,f]&=h,\\
+ [h,x]&=x,&[h,y]&=-y,&[e,x]&=y,\qquad [f,y]=-x,\\
+ [e,y]&=u z,&[f,x]&=v z,&[x,y]&=\kappa z .
+ \end{aligned} \tag{3}
+\]
+Все неперечисленные скобки определены кососимметрией и центральностью \(z\). Подпространство \(R=kx+ky+kz\) есть нильпотентный идеал, \(M/R\simeq\so\) по первой строке. Так как \(\so\) проста в характеристике три, \(R=\rad M\). При \(\kappa\ne0\) это алгебра Гейзенберга, при \(\kappa=0\) радикал абелев.
+
+\sect{Кубы}
+Для \(w\in L_{\pm a}\) имеем \(w^{[3]}\in kz\). Действительно, \((\ad w)^3\) централизует \(T\) по весам, откуда \(w^{[3]}\in H=T\). При \(w\ne0\) равенство \([w^{[3]},w]=0\) даёт принадлежность \(\ker a\). В частности, это верно для \(e,f,x,y\) из (3).
+\newpage
+\hdr{Где остаются параметры}
+Разложим \(L\) по собственным значениям \(0,1,-1\) оператора \(\ad z\)
+\[
+ \begin{aligned}
+ L&=M\oplus U\oplus V,\\
+ U&=\bigoplus_{i\in\F}U_i,\quad U_i=L_{b+ia},&
+ V&=\bigoplus_{i\in\F}V_i,\quad V_i=L_{-b-ia}.
+ \end{aligned}
+\]
+Каждое из трёх пространств \(M,U,V\) имеет размерность шесть. По весам \(U,V\) — модули для \(M\), а \([U,U]\subseteq V,\ [V,V]\subseteq U,\ [U,V]\subseteq M\).
+
+\sect{Условие простоты}
+Пространство \(U+V+[U,V]\) устойчиво под \(M\) по Якоби. Оно устойчиво под \(U,V\) в силу указанных включений. Это ненулевой идеал \(L\), поэтому
+\[
+                         \boxed{[U,V]=M.} \tag{4}
+\]
+Здесь слева линейная оболочка всех значений скобки. В частности, проекция скобки на \(M/R\) сюръективна как отображение тензорного произведения.
+
+\sect{Задача о трёх отображениях}
+После определения таблицы \(M\) и её действий на \(U,V\) остаются
+\[
+ \begin{aligned}
+   P&:\ \Lambda^2U\longrightarrow V,&
+   Q&:\ \Lambda^2V\longrightarrow U,&
+   C&:\ U\otimes V\longrightarrow M .
+ \end{aligned}
+\]
+Они задают \([u,u'],[v,v'],[u,v]\) в таком порядке. Тройки Якоби с одним входом из \(M\) требуют эквивариантности этих карт. Тройки с двумя входами из \(M\) требуют, чтобы действия были представлениями. Для трёх входов из \(U+V\) остаются типы \(UUU,\ UUV,\ UVV,\ VVV\).
+
+В R96–R97 обозначаем действия \(h,e,f,x,y\) через \(D,E,F,X,Y\) на указанном модуле. На \(U\) элемент \(z\) действует единицей, на \(V\) — минус единицей. В случае \(\He\) при смене базиса \(M\) сохраняется разложение по \(z\), даже если изменяются другие базисные векторы тора.
+
+\boxnote{В R98 сначала используем необходимые условия на тройках \(UUV\). Для каждой оставшейся нормальной формы все четыре типа троек проверяются в R101–R102. Тем самым условие (4) используется до отождествления с конкретными простыми моделями.}
+\src{Архивный шаг 14, с. 3, 10. Через \(\He,\Ab\) обозначены случаи, а \(H\) по-прежнему обозначает централизатор тора.}
+\end{document}

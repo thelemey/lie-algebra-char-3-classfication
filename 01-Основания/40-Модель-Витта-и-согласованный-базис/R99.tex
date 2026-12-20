@@ -1,0 +1,146 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R99}
+\newcommand{\running}{Модель Витта и согласованный базис}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Поля в двух переменных}
+Пусть \(A=k[x_1,x_2]/(x_1^3,x_2^3)\) и \(t_i=1+x_i\). Для \(\alpha\in\F^2,\ v\in k^2\) положим
+\[
+  D_\alpha(v)=t_1^{\alpha_1}t_2^{\alpha_2}
+                (v_1t_1\partial_{x_1}+v_2t_2\partial_{x_2}).
+\]
+Показатели берутся по модулю три, поскольку \(t_i^3=1\). Девять мономов \(t^\alpha\) образуют базис \(A\) по треугольности перехода от степеней \(x_i\). Дифференцирование свободно задаётся значениями на \(x_1,x_2\), поэтому
+\[
+  \Wi=\Der A=\bigoplus_{\alpha\in\F^2}D_\alpha(k^2),\qquad \dim\Wi=18 .
+\]
+Поле действует на \(t^\gamma\) по правилу \(D_\alpha(v)t^\gamma=\gamma(v)t^{\alpha+\gamma}\). Отсюда
+\[
+ [D_\alpha(v),D_\beta(w)]
+      =D_{\alpha+\beta}\big(\beta(v)w-\alpha(w)v\big). \tag{1}
+\]
+Якоби следует из коммутатора в \(\End A\). Куб дифференцирования есть дифференцирование по формуле Лейбница. Для координатного вектора \(\epsilon_r\) куб поля \(D_\alpha(\epsilon_r)\) равен \((1-\alpha_r^2)D_0(\epsilon_r)\), так как произведение трёх коэффициентов на \(t^\gamma\) равно \(\gamma_r^3-\alpha_r^2\gamma_r\).
+
+\sect{Противоположные веса и простота}
+Тор \(T=D_0(k^2)\) действует с указанными весами. Для \(\alpha\ne0\)
+\[
+ \begin{aligned}
+ {}[D_\alpha(v),D_{-\alpha}(w)]&=-D_0(\alpha(v)w+\alpha(w)v),\\
+ B_\alpha(D_\alpha(v),D_{-\alpha}(w))&=\alpha(v)\alpha(w).
+ \end{aligned}
+\]
+Ядра \(K_{\pm\alpha}=D_{\pm\alpha}(\ker\alpha)\) коммутируют. При фиксированном \(w\) с \(\alpha(w)=1\) первое равенство задаёт изоморфизм по \(v\). На \(\ker\alpha\) он действует как \(-I\), на \(kw\) как \(-2I=I\) в координатах \(D_0\). Это доказывает (1) R95 и даёт всю плоскость \(T\) в образе скобки.
+
+Ненулевой идеал содержит ненулевой однородный вектор, поскольку устойчив под диагонализируемым действием \(T\). По предыдущему абзацу он пересекает \(T\) нетривиально. Скобка с ненулевым \(D_0(v)\) из идеала даёт всё пространство веса \(\alpha\) при \(\alpha(v)\ne0\). Теперь противоположные скобки дают весь \(T\), а с ним все веса. Получена простая алгебра случая \(\Ab\).
+\src{Архивный шаг 14, с. 12. Принадлежность ветви II с учётом всех двумерных торов доказана в R103.}
+\newpage
+\hdr{Переход от \(\Ab_{11}\) к полям}
+Сократим \(D_\alpha((s,t))\) до \(D_\alpha(s,t)\). Положим \(a=(1,0),\ b=(0,1)\). Сечение \(M=C_L(z)\) имеет следующий упорядоченный базис
+\[
+ \begin{aligned}
+ h&=D_0(1,0), &e&=D_a(1,1), &f&=D_{-a}(1,-1),\\
+ x&=D_a(0,1), &y&=D_{-a}(0,1), &z&=D_0(0,1).
+ \end{aligned} \tag{2}
+\]
+Из (1) получаются \([e,f]=h,\ [e,x]=y,\ [f,y]=-x,\ [e,y]=-z,\ [f,x]=z,\ [x,y]=0\). Действие \(h\) читается по первому индексу. Для \(i=0,1,-1\) введём пары
+\[
+ \begin{aligned}
+  \mathcal U_i&=\big(D_{(i,1)}(0,1),\ D_{(i,1)}(1,1-i)\big),\\
+  \mathcal V_i&=\big(D_{(-i,-1)}(-1,1+i),\ D_{(-i,-1)}(0,-1)\big).
+ \end{aligned} \tag{3}
+\]
+Оператор \(X=\ad x\) сдвигает \(i\) на единицу, меняя аргумент поля из \((s,t)\) в \((s,t-s)\) на \(U\). Поэтому матрица сдвига в (3) единичная. Для \(Y\) получаем обратный сдвиг. По (1) матрицы \(E,F\) из \(U_i\) в \(U_{i+1},U_{i-1}\) равны
+\[
+       E_i=\begin{pmatrix}i+1&0\\0&i\end{pmatrix},\qquad
+       F_i=\begin{pmatrix}i-1&1\\0&i\end{pmatrix}.
+\]
+Это \(\Ab_{11}\) из R97. Координата при \(h\) для противоположной пары с аргументами \(v,w\) равна \(-(iv_1+v_2)w_1-(iw_1+w_2)v_1\). Её матрица на \(\mathcal U_i,\mathcal V_i\) единичная, так что действие на \(V\) совпадает с R97, с. 4.
+
+\sect{Знак нормировки}
+Обозначим первые два вектора из списка \(\mathcal U\) через \(u_1,u_2\), аналогично для \(\mathcal V\). Формула (1) даёт
+\[
+    [u_1,u_2]=-v_1-v_2,\qquad [v_1,v_2]=u_2-u_1,\qquad [u_1,v_1]=h+z .
+\]
+В нормированной таблице R101 у первой и третьей скобок противоположные знаки. Поскольку пространства первых двух карт одномерны по R98, эти значения фиксируют их масштабы \(r=-1,\ s=1\), а значит, и масштаб \(rs\) третьей карты.
+
+\boxnote{Изоморфизм из нормированной таблицы \(\Ab_{11}\) в \(\Wi\) задаётся на \(M\) списком (2), на \(U\) списком \(\mathcal U_i\), на \(V\) списком \(-\mathcal V_i\). Все \(324\) пары проверяются в R102.}
+\end{document}

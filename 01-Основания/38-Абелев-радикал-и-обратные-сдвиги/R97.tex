@@ -1,0 +1,195 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R97}
+\newcommand{\running}{Абелев радикал и обратные сдвиги}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Два следа на двумерном ядре}
+В случае \(\Ab\) из R95 имеем \([K_c,K_{-c}]=0\) для каждого \(c\ne0\). В (3) R95 это означает \(\kappa=0\). Оба числа \(u,v\) в \([e,y]=uz,\ [f,x]=vz\) ненулевые. Иначе \(y\) или \(x\) имел бы нулевую скобку со всем противоположным пространством вопреки (1) R95. Если \(h=d+\theta z\), меняем \(e\) на \(e+(\theta/v)x\). Теперь \(h=[e,f]=d\), остальные равенства таблицы сохраняются.
+
+На \(U=\bigoplus_i U_i\) действия \(h,e,f,x,y\) обозначим через \(D,E,F,X,Y\). В частности, \(D|_{U_i}=iI\). По R95, с. 2, имеем \(X^3=p^3I,\ Y^3=q^3I\) для \(p,q\in k\). Поскольку \([F,X]=vI\), в жордановом базисе \(X-pI\) на каждой диагональной клетке коммутатор соответствующих блоков равен \(vI\). След даёт делимость размера на три. Куб \(X-pI\) нулевой, поэтому обе клетки имеют размер три и \(\dim\ker(X-pI)=2\).
+
+Операторы \(Y\) и \(G=E-v^{-1}YF,\ J=D-v^{-1}XF\) коммутируют с \(X\) по таблице сечения. Кроме того,
+\[
+           [G,Y]=uI+v^{-1}YX,\qquad
+           [J,Y]=-Y+v^{-1}X^2 .
+\]
+Ограничим равенства на \(\ker(X-pI)\). На этом пространстве \(X=pI\), а у \(Y\) единственное собственное значение \(q\). Оба следа слева нулевые. Поскольку \(2\ne0\), получаем
+\[
+                         pq=-uv,\qquad vq=p^2 .
+\]
+В частности, \(p,q\ne0\). Заменив \(x,y,e,f\) соответственно на \(x/p,y/q,pe/q,qf/p\), имеем \(pu/q^2=-1,\ qv/p^2=1\). Получили
+\[
+              [e,y]=-z,\quad [f,x]=z,\quad [x,y]=0,\quad X^3=Y^3=I . \tag{1}
+\]
+
+\boxnote{Направление \(a\) было произвольным. По обратимости \(X\) для любых независимых \(c,l\) получаем \([K_c,L_l]=L_{c+l}\), выбирая \(a=c,\ b=l\). Это свойство используем на с. 3 с переставленными весами.}
+\newpage
+\hdr{Невырожденная форма и сдвиги}
+Пусть \(\Gamma,B_e,B_f,Z\) обозначают координаты скобки \(U\times V\to M\) при \(h,e,f,z\) в базисе R95 с нормировкой (1). Первые три формы \(R\)-инвариантны по Якоби, поскольку они читаются в \(M/R\). На \(U_i\times V_i\) при \(c=b+ia\)
+\[
+                 \Gamma(u',v')=a([u',v']),\quad Z(u',v')=b([u',v']).
+\]
+При разных индексах обе формы нулевые. Первая форма невырождена по R85. Можно увидеть это прямо из (1) R95. В базисах, начинающихся с образующих \(K_c,K_{-c}\), левый верхний элемент матрицы \(\Gamma\) нулевой по случаю \(\Ab\). Обе перекрёстные скобки ненулевые, лежат в \(\ker c\), а \(a\) не обращается тождественно в нуль на этой прямой. Значит, обе внедиагональные записи ненулевые.
+
+Введём операторы \(C_e,C_f,P\in\End U\) по равенствам
+\[
+ B_j(u',v')=\Gamma(C_j u',v')\quad(j=e,f),\qquad
+ \Gamma(Pu',v')=Z(u',v')+\Gamma(Du',v').
+\]
+По инвариантности \(C_e,C_f\) коммутируют с \(X,Y\). По весам они имеют степени \(-1,1\) соответственно. Оператор \(P\) сохраняет блоки. На блоке \(i\) его форма есть \(B_c\) ранга один. Значит, \(\ker(P|_{U_i})=K_c\), а образ равен аннулятору \(K_{-c}\) по \(\Gamma\), то есть тоже \(K_c\). В частности, \(P^2=0\).
+
+\sect{Три следствия Якоби}
+Для билинейной формы \(B\) положим \((\delta_l B)(u',v')=B([l,u'],v')+B(u',[l,v'])\). Имеем
+\[
+           [P,X]=X-C_f,\qquad [P,Y]=-Y+C_e,\qquad
+           [E,C_f]=C_f^2 . \tag{2}
+\]
+Действительно, \(\delta_x Z=-B_f,\ \delta_y Z=B_e\) по (1). Применив \(\delta_x,\delta_y\) к формуле для \(P\), получаем первые два равенства по \([D,X]=X,\ [D,Y]=-Y\). Наконец, \(\delta_e\Gamma=B_f,\ \delta_e B_f=0\) по \([e,f]=h\). Подстановка в определение \(C_f\) даёт \(\Gamma((C_f^2-[E,C_f])u',v')=0\).
+\src{В R98 символ \(P\) будет обозначать уже карту \(\Lambda^2U\to V\). Оператор этой страницы нужен только для исключения нильпотентной части сдвигов.}
+\newpage
+\hdr{Почему \(Y=X^{-1}\)}
+Отождествим \(U_i=X^iU_0\) по (1), обозначая через \(p_i\) блоки \(P\) на одном двумерном пространстве. Положим
+\[
+        S=X^{-1}[P,X]=I-X^{-1}C_f,\qquad N=XY-I .
+\]
+Оба оператора имеют степень нуль и коммутируют с \(X,Y\), а значит, друг с другом. У каждого три одинаковых блока, которые обозначим через \(S_0,N_0\). Имеем \(p_{i+1}-p_i=S_0\), откуда \(p_i=p_0+i S_0\). Из \(p_i^2=0\) при \(i=0,1,-1\) получаем
+\[
+          S_0^2=0,\qquad p_0S_0+S_0p_0=0 .
+\]
+В самом деле, складываем и вычитаем два равенства при \(i=\pm1\), используя \(2\ne0\). По (1) также \(N^3=0\), а значит, \(N_0^2=0\) по размерности два.
+
+\sect{Если \(S_0\ne0\)}
+В базисе с \(S_0=E_{12}\) антикоммутирование заставляет \(p_0\) иметь вид \(\left(\begin{smallmatrix}r&s\\0&-r\end{smallmatrix}\right)\), а нулевой квадрат даёт \(r=0\). Таким образом, все \(p_i\) кратны \(S_0\) и ненулевые по рангу один. Нильпотентный \(N_0\) из централизатора \(kI+kS_0\) также кратен \(S_0\). Получаем
+\[
+                     \ker S=\bigoplus_i K_{b+ia},\qquad N\ker S=0 .
+\]
+Используя \(C_f=X(I-S)\) в последнем равенстве (2), имеем
+\[
+ \begin{aligned}
+           Y(I-S)-X[E,S]&=X^2(I-S)^2,\\
+                        [E,S]&=X(N+S)(I-S),
+ \end{aligned}
+\]
+поскольку \(Y=X^2(I+N)\). Правая часть убивает \(\ker S\), следовательно, \(E\) сохраняет \(\ker S\). Оператор \(X\) тоже его сохраняет. Так как \(L_a=ke+kx\), получаем \([L_a,K_b]\subseteq K_{a+b}\), хотя по с. 1 эта скобка равна \(L_{a+b}\).
+
+\sect{Заключение}
+Итак, \(S=0\), откуда \(C_f=X\). По (2) и таблице \(M\) имеем \(Y=[E,X]=X^2\). Теперь \(P\) коммутирует с \(X,Y\) и второе равенство (2) даёт
+\[
+               \boxed{Y=X^{-1},\qquad C_e=Y,\qquad C_f=X.} \tag{3}
+\]
+\newpage
+\hdr{Три пары модулей}
+В выбранных координатах \(X\) сдвигает блоки на \(1\), а \(Y\) на \(-1\), оба с единичной матрицей. Обозначим блоки \(E:U_i\to U_{i+1}\) и \(F:U_i\to U_{i-1}\) через \(E_i,F_i\). Из \([E,X]=Y,\ [F,X]=I\) следует
+\[
+             E_{i+1}-E_i=F_{i+1}-F_i=I,\qquad
+             E_i=A+iI,\quad F_i=B+iI .
+\]
+Равенство \([E,F]=D\) на \(U_i\) записывается как
+\[
+       (A+(i-1)I)(B+iI)-(B+(i+1)I)(A+iI)=iI .
+\]
+Оно эквивалентно \([A,B]=A+B\) в характеристике три. Положим \(J_0=A+B\). Куб \(E^3\) скалярен по R95, поэтому
+\[
+                        [A,J_0]=J_0,\qquad A^3-A=\gamma I
+\]
+для некоторого \(\gamma\). Действительно, произведение трёх последовательных блоков \(E\) равно \(A(A+I)(A-I)\).
+
+\sect{Снятие скаляра}
+Многочлен \(t^3-t-\gamma\) имеет производную \(-1\). Поэтому \(A\) диагонализируема, а разности её собственных значений принадлежат \(\F\). Замена
+\[
+                       e\mapsto e+\lambda x,\qquad f\mapsto f-\lambda y
+\]
+сохраняет таблицу сечения, поскольку \([x,f]=[e,y]=-z\). Она прибавляет \(\lambda I\) к \(A\) и вычитает его из \(B\). При скалярной \(A\) получаем \(A=J_0=0\). В противном случае выбор порядка и сдвиг дают \(A=\diag(1,0)\), тогда \(J_0\in k E_{12}\). Ненулевой коэффициент нормируем диагональной заменой в \(U_0\). Остались
+\[
+  \boxed{\Ab_{rs}:\quad A=\diag(r,0),\quad B=s E_{12}-A,\quad
+          (r,s)=(0,0),(1,0),(1,1).} \tag{4}
+\]
+
+\sect{Второй модуль}
+Берём в \(V\) двойственный базис по \(\Gamma\). Из \(\delta_e\Gamma=B_f,\ \delta_f\Gamma=-B_e\), инвариантности относительно \(h,R\) и (3) получаем в порядке \(h,e,f,x,y,z\)
+\[
+        -D\trp,\quad(X-E)\trp,\quad(-Y-F)\trp,\quad -X\trp,\quad -Y\trp,\quad -I.
+\]
+Например, \(E\trp+E_V=X\trp\) следует из \(\Gamma(u',v')=(u')\trp v'\). Так определены оба модуля для каждой строки (4).
+\src{Архивный шаг 14, с. 6–9. Случай \(\Ab\) требует нулевой скобки противоположных ядер сразу во всех направлениях.}
+\end{document}
