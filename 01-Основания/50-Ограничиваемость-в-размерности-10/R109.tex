@@ -1,0 +1,275 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R109}
+\newcommand{\running}{Шаг 5. Ограничиваемость в размерности десять}
+\usepackage{booktabs}
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\colorlet{accent}{sea}
+\colorlet{sky}{mint}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\co}{\mathcal C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\disc}{\mathcal J}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\kp}{\kappa}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\gw}{\mathrm{SL}}
+\newcommand{\LL}{\mathfrak L}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\pslie}{\mathfrak{psl}}
+\newcommand{\spie}{\mathfrak{sp}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\xx}{\mathcal X}
+\begin{document}
+\start
+\hdr{Ограничиваемость в размерности \(10\)}
+\term{Условия.} Пусть \(k=\overline k\), \(\operatorname{char} k=3\). Пусть \(L\) — простая алгебра Ли над \(k\) размерности \(10\). Простота означает отсутствие нетривиальных идеалов обычной алгебры Ли. Изначально операция \(x\mapsto x^{[3]}\) на \(L\) не задана.
+
+\sect{Теорема}
+\boxnote{Алгебра \(L\) допускает единственную \(3\)-операцию. При отождествлении \(L\) с \(\ad L\) её минимальная \(3\)-оболочка удовлетворяет равенству
+\[
+  \boxed{P:=\langle\ad L\rangle_3=\ad L\subseteq\Der L.}
+\]
+В частности, для любого двумерного тора \(T\subset P\) имеем \(\dim(T\cap\ad L)=2\).}
+
+\sect{Идея}
+При \(P\ne L\) следовая форма на \(P\) нулевая. Для каждого ненулевого \(h\in P\) с \(h^3=h\) это оставляет только два распределения кратностей с точностью до замены \(h\) на \(-h\). Ключевой случай — \((1,3,6)\). Его исключает действие кубов внутренних дифференцирований на специально выбранном подпространстве. После этого подсчёт кратностей на торе даёт \(\dim C_L(T)=2\). Из структуры скобки выводим \(C_P(T)=T\), откуда \(T\subseteq L\).
+
+\term{Зависимости.} Для нижней оценки \(\TR(L)\ge2\) достаточно теоремы Скрябина [1–3]. За её пределами доказательство ограничиваемости на страницах \(1\)–\(4\) не использует классификацию алгебр размерности \(10\) или их деформаций.
+
+\sect{Строгое доказательство. Переход к операторам}
+Поскольку \(Z(L)=0\), далее пишем \(L\) вместо \(\ad L\). Для \(D\in\Der L\) равенство \([D,\ad x]=\ad(Dx)\) показывает, что \(L\) — идеал в \(\Der L\). Все степени операторов берутся в \(\End_k L\). В характеристике \(3\) куб дифференцирования является дифференцированием по формуле Лейбница. Для операторов \(X,Y\) раскрытие скобок в характеристике \(3\) даёт
+\[
+ [X^3,Y]=[X,[X,[X,Y]]],
+\]
+\[
+ (X+Y)^3=X^3+Y^3+[X,[X,Y]]+[Y,[Y,X]]. \tag{1}
+\]
+Следовательно, равенство \(P=L\) позволяет перенести куб с \(P\) на \(L\). Единственность вытекает из инъективности \(\ad\) и условия \(\ad(x^{[3]})=(\ad x)^3\).
+
+\src{Основа этой записи — рукопись шага 5 из архива проекта. Сохранены порядок страниц, локальная нумерация формул и обозначения автора. Связи с другими доказательствами указаны в R110.}
+\newpage
+\hdr{Следовая форма на \(3\)-оболочке}
+\sect{Лемма 1. Порождающие операторы}
+Для любого базиса \(\xx\) пространства внутренних дифференцирований
+\[
+ P=\operatorname{span}_k\{X^{3^j}:X\in\xx,\ j\ge0\},\qquad [P,P]\subseteq L. \tag{2}
+\]
+Действительно, если \(D\in\Der L\), то \([X^{3^j},D]=(\ad X)^{3^j}D\in L\), поскольку уже первая скобка лежит в \(L\). Линейная оболочка из (2) замкнута относительно скобки. Куб каждой из её образующих входит в тот же список, а куб суммы остаётся в ней по (1). Тем самым она совпадает с \(P\).
+
+\sect{Лемма 2. При \(P\ne L\) имеем \(\tr_L(AB)=0\) для всех \(A,B\in P\)}
+Пусть \(b(A,B)=\tr_L(AB)\). По цикличности следа форма инвариантна, её ограничение на \(L\) есть форма Киллинга. Радикал этого ограничения — идеал в \(L\).
+
+Если \(b|_L\ne0\), то \(b|_L\) невырожденна. Отсюда \(P=L\oplus L^\perp\), где ортогональное дополнение берётся внутри \(P\). Для \(D\in L^\perp\) имеем \([D,L]\subseteq L\cap L^\perp=0\). По \([D,\ad x]=\ad(Dx)\) и \(Z(L)=0\) это означает \(D=0\). В таком случае \(P=L\).
+
+Пусть далее \(P\ne L\). Тогда \(b(L,L)=0\). В силу \(L=[L,L]\) и \([L,P]\subseteq L\)
+\[
+ b(L,P)=b([L,L],P)=b(L,[L,P])=0.
+\]
+Для \(A,B\in P\) разность \((A+B)^3-A^3-B^3\) принадлежит \(L\) по (1), (2). Поэтому
+\[
+ \tr_L((A+B)^6)=\tr_L\!\big((A^3+B^3)^2\big).
+\]
+Для любого оператора \(S\) имеем \(\tr_L(S^3)=(\tr_L S)^3\), что следует из треугольного вида \(S\). Сравнивая обе части, получаем
+\[
+ (b(A,A)+2b(A,B)+b(B,B))^3
+ =b(A,A)^3+2b(A^3,B^3)+b(B,B)^3 .
+\]
+Так как \(2^3=2\ne0\) в \(k\), имеем \(b(A^3,B^3)=b(A,B)^3\). Для двух образующих из (2) последовательно уменьшаем оба показателя \(j\) на единицу, пока один из операторов не окажется в \(L\). Получаем \(b(P,P)=0\).
+
+Кроме того, \(\tr_L P=0\), поскольку \(\tr_L L=0\) по совершенности, а взятие куба сохраняет нулевой след. \done
+\newpage
+\hdr{Одномерный централизатор}
+\sect{Лемма 3. Равенство противоположных кратностей}
+Пусть \(h\in P\), \(h^3=h\ne0\). Положим
+\[
+ C=\ker h,\quad U=\ker(h-I),\quad V=\ker(h+I),\quad E=C_P(h).
+\]
+Оператор \(h\) диагонализируем, так что \(L=C\oplus U\oplus V\). Скобка складывает веса в \(\F\). Оба пространства \(U,V\) ненулевые. Если одно из них нулевое, то второе — ненулевой абелев идеал, что невозможно.
+
+\boxnote{Если \(\dim C=1\), то \(\dim U=\dim V\). Для этой леммы достаточно простоты, конечномерности и характеристики \(3\). Принадлежность \(h\) самой алгебре \(L\) не предполагается.}
+
+\term{Куб однородного оператора.} Пусть \(z\in U\) или \(z\in V\), \(X=\ad z\). В первом случае \(X\) переводит \(C\) в \(U\), \(U\) в \(V\), \(V\) в \(C\). Во втором случае \(U,V\) меняются ролями. Обозначим последовательные блоки по циклу из \(C\) через \(A,B,F\). Ограничения \(R=X^3\) на три слагаемых равны
+\[
+ FBA,\qquad AFB,\qquad BAF .
+\]
+Все они имеют ранг не выше \(1\), поскольку каждое произведение проходит через \(C\). Их следы равны одному скаляру \(q\) по цикличности следа для прямоугольных матриц. Для матрицы \(M=uv\), где \(u\) — столбец, \(v\) — строка, имеем \(M^2=(vu)M\). Следовательно, \(R^2=qR\).
+
+Если \(q\ne0\), то \(D=q^{-1}R\) — ненулевое идемпотентное дифференцирование. В разложении \(L=\ker D\oplus\im D\) образ — абелев идеал, поскольку \(1+1=2\) не является собственным значением \(D\). Противоречие. Итак, \(X^6=0\).
+
+\term{Действие \(E\).} Пусть \(r=\dim U<s=\dim V\), что достигается заменой \(h\) на \(-h\) при неравных размерностях. Так как \(C=[U,V]\) по \(L=[L,L]\) и \(\dim C=1\), берём \(c=[x,y]\ne0\), \(x\in U,\ y\in V\). По Якоби
+\[
+ [c,V]\subseteq[x,U]+[y,C],\qquad \dim[c,V]\le(r-1)+1=r.
+\]
+Значит, \(W=\ker(\ad c|_V)\) имеет размерность не менее \(s-r>0\). Оно устойчиво относительно \(E\), так как \([E,c]\subseteq C=kc\). На \(W\) элементы \(E\) коммутируют ввиду \([E,E]\subseteq C\).
+
+Применим (2) к базису из \(c\) и базисов \(U,V\). Если \([h,X]=\pm X\), то \([h,X^3]=\pm3X^3=0\). Поэтому \(E\) порождено как пространство степенями \((\ad c)^{3^j}\), \(j\ge0\), и степенями \(X^{3^j}\), \(j\ge1\), указанных выше \(X\). Первые убивают \(W\), а у вторых куб нулевой, поскольку \(X^6=0\). На \(W\) куб суммы равен сумме кубов по коммутативности. Поэтому \(D^3|_W=0\) для всех \(D\in E\). Но \(h\in E\) и \(h^3|_W=-I_W\). Противоречие. \done
+\newpage
+\hdr{Восстановление тора внутри \(L\)}
+\sect{Кратности на торе максимальной размерности}
+Продолжаем при предположении \(P\ne L\). Возьмём тор \(T\subset P\) максимальной размерности \(m=\TR(L)\). Имеем \(m\ge2\). Действительно, по Энгелю некоторый \(X=\ad x\) не нильпотентен, и тогда \(X^{27}\ne0\) диагонализируем по жордановой форме. Его последовательные кубы вместе с ним порождают ненулевой тор. Ранг \(1\) исключён теоремой Скрябина [1–3]. Возможны были бы только \(\slie_2\) и \(\pslie_3\) размерностей \(3\) и \(7\).
+
+Выберем общий диагональный базис для операторов из \(T\). На пространстве их диагоналей существуют \(m\) координат, проекция на которые является изоморфизмом с \(k^m\). Прообразы стандартных векторов дают базис \(h_i^3=h_i\), так как \(T\) замкнут относительно кубов и проекция инъективна. Пишем \(L=\bigoplus_{a\in\F^m}L_a\), \(n_a=\dim L_a\).
+
+Для \(h=\sum_i u_ih_i\), \(0\ne u\in\F^m\), положим \((d,r,s)=(\dim C,\dim U,\dim V)\) в обозначениях леммы \(3\). По лемме \(2\)
+\[
+ 0=\tr_L h=r-s,\qquad 0=\tr_L(h^2)=r+s\quad\text{в }k.
+\]
+Значит, \(r,s\) — положительные кратные \(3\). Из \(d+r+s=10\) следуют варианты \((4,3,3),(1,3,6),(1,6,3)\). Последние два запрещены леммой \(3\).
+
+Подсчитаем над \(\mathbb Z\) суммы кратностей для \(u\T a=1\). При каждом ненулевом \(u\) сумма равна \(3\), а каждый \(a\ne0\) учтён \(3^{m-1}\) раз. Поэтому
+\[
+ 3^{m-1}(10-n_0)=3(3^m-1).
+\]
+Правая часть не делится на \(9\). Отсюда \(m=2,\ n_0=2\). На каждой прямой через нуль сумма кратностей равна \(4\), на прочих прямых равна \(3\). Через \(a\ne0\) проходят четыре прямые, и каждая другая точка лежит на одной из них. Следовательно, \(10+3n_a=4+3\cdot3=13\), то есть \(n_a=1\).
+
+\sect{Централизатор в оболочке}
+Пусть \(E_T=C_P(T)\). На каждом \(L_a=ke_a\), \(a\ne0\), элементы \(E_T\) действуют скалярами. Нулевое пространство порождено \([e_a,e_{-a}]\). Действительно, сумма ненулевых весовых пространств и линейной оболочки этих скобок устойчива относительно \(L_0\) по Якоби, а относительно \(L_a\) при \(a\ne0\) по сложению весов. Полученный идеал совпадает с \(L\).
+
+Ненулевые скобки \([e_a,e_{-a}]\) — общие собственные векторы \(E_T\) по правилу Лейбница. Значит, \(E_T\) одновременно диагонализируем и замкнут относительно кубов. Это тор, содержащий \(T\), откуда \(E_T=T\). Но \(L_0=L\cap E_T\) и \(\dim L_0=2=\dim T\). Поэтому \(T\subseteq L\). Если \(D\in P\) имеет вес \(a\ne0\), то \(D=a_i^{-1}[h_i,D]\in [P,P]\subseteq L\) при \(a_i\ne0\). Получили \(P=L\), противоречие. \done
+\newpage
+\hdr{Граница применимости}
+\sect{Пересечение тора с алгеброй}
+Равенство \(\dim C_L(T)=2\) само по себе не доказывает \(T\subseteq L\). Существен переход к централизатору в \(P\). После доказательства \(C_P(T)=T\) одновременно исключены обе возможности
+\[
+ \dim(T\cap L)=0,\qquad\dim(T\cap L)=1.
+\]
+Замкнутость пересечения относительно куба в доказательстве не использовалась.
+
+\sect{Контрольный пример в размерности \(8\)}
+Пусть \(A=\F^2\), \(H=\bigoplus_{0\ne a\in A} ke_a\). При соглашении \(e_0=0\) положим
+\[
+ [e_a,e_b]=\det(a,b)e_{a+b}.
+\]
+Коэффициент в сумме Якоби равен
+\[
+ \det(a,b)\det(a+b,c)+\det(b,c)\det(b+c,a)
+ +\det(c,a)\det(c+a,b)=0
+\]
+по билинейности и кососимметрии определителя. Соглашение о \(e_0\) допустимо, поскольку при \(a+b=0\) уже первый определитель нулевой.
+
+Вычисляя три последовательные скобки, получаем
+\[
+ D_a(e_b):=(\ad e_a)^3(e_b)
+ =\det(a,b)^3e_{b+3a}=\det(a,b)e_b.
+\]
+Здесь используется принадлежность \(\det(a,b)\) простому полю. Пространство \(T_H=\langle D_a:a\ne0\rangle_k\) — двумерный тор. Каждый идеал \(H\) устойчив относительно всех \(D_a\). Их совместные веса различны, поэтому ненулевой идеал содержит некоторый \(e_b\).
+
+Для каждого \(c\), независимого с \(b\), скобка \([e_b,e_{c-b}]\) даёт ненулевое кратное \(e_c\). Переход через такой \(c\) даёт и \(e_{-b}\), поскольку \([e_c,e_{-b-c}]\ne0\). Значит, \(H\) проста.
+
+В базисе \(e_b\) все внутренние дифференцирования имеют нулевую диагональ, а \(T_H\) состоит из диагональных операторов. По (2), поскольку \(D_a^3=D_a\), имеем
+\[
+ \langle\ad H\rangle_3=\ad H\oplus T_H\quad\text{как пространства},\qquad
+ \dim\langle\ad H\rangle_3=10.
+\]
+\boxnote{В этом примере \(\dim H=8\), \(\dim C_H(T_H)=0\), \(T_H\cap\ad H=0\). Равенство размерности оболочки числу \(10\) не означает, что сама простая алгебра имеет эту размерность.}
+\newpage
+\hdr{Проверка и следствие}
+\sect{Воспроизводимая проверка}
+Программа \texttt{restrictability\_dim10\_p3.py} проверяет в SymPy формулы (1), поляризацию из леммы \(2\) и тождество \(X^6=qX^3\) на циклических блоках размеров \((1,3,6)\) и \((1,6,3)\) над \(\mathbb Z\) с \(27\) независимыми переменными в каждом случае.
+
+Перебраны все функции \(n:\F^2\to\mathbb Z_{\ge0}\) с суммой \(10\), включая \(n_0=0\) и \(n_0=1\). Проверки для четырёх направлений проводятся одновременно.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Последовательное условие & Число функций\\
+\midrule
+Все слабые композиции \(10\) на \(9\) частей & \(43\,758\)\\
+\(r,s>0\) & \(25\,281\)\\
+\(r-s\equiv0\pmod3\) & \(2\,833\)\\
+\(r+s\equiv0\pmod3\) & \(33\)\\
+При \(d=1\) выполняется \(r=s\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+До последней проверки \(\GL_2(\F)\) имеет три орбиты мощностей \(24,8,1\) при \(n_0=\dim C_L(T)=0,1,2\) соответственно. Здесь \(d=\dim C_L(h)\) относится к одному элементу тора. Для примера со страницы \(5\) проверены Якоби, кубы и размерности.
+
+\sect{Следствие для классификации}
+По равенству \(P=L\) и шагам \(1\)–\(4\) все простые алгебры размерности \(10\) над \(k\) исчерпываются списком
+\[
+ \{L(\ep):\ep\in k^\times\}/(\ep\sim\ep^{-1})
+ \quad\sqcup\quad\{M=L(-1,-1,0)\}.
+\]
+Изоморфизм сохраняет единственную \(3\)-операцию. Критерий для семейства \(L(\ep)\) и отделение \(M\) доказаны в R112 с использованием [4, 5]. Доказательство ограничиваемости от этого списка не зависит.
+
+\sect{Литература}
+\fontsize{10.1}{11.7}\selectfont\setlength{\parskip}{3pt}
+[1] S. Skryabin. Toral Rank One Simple Lie Algebras of Low Characteristics. Journal of Algebra 200 (1998), 650–700. Теорема 6.5 по ссылке в [3].
+
+[2] G. Benitez, C. R. Payares Guevara, E. O. Quintero Vanegas. Equivalence of categories of simple Lie algebras in positive characteristic. Proyecciones 42 (2023), 815–831, с. 816–817.
+
+[3] P. Páez-Guillán, S. Siciliano, D. A. Towers. On the subalgebra lattice of a restricted Lie algebra. Linear Algebra and its Applications 660 (2023), 47–65, доказательство теоремы 3.6.
+
+[4] А. И. Кострикин. Параметрическое семейство простых алгебр Ли. Изв. АН СССР. Сер. матем., 34 (1970), № 4, 744–756.
+
+[5] И. С. Кириллов, М. И. Кузнецов. Группа автоморфизмов алгебры Ли \(M\). Вестник Нижегородского университета им. Н. И. Лобачевского, 2008, № 2, 131–137.
+\end{document}

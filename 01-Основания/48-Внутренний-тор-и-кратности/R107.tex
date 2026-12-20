@@ -1,0 +1,216 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R107}
+\newcommand{\running}{Шаг 3. Внутренний тор и кратности}
+\usepackage{booktabs}
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\colorlet{accent}{sea}
+\colorlet{sky}{mint}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\co}{\mathcal C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\disc}{\mathcal J}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\kp}{\kappa}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\gw}{\mathrm{SL}}
+\newcommand{\LL}{\mathfrak L}
+\begin{document}
+\start
+\hdr{Кратности корней в размерности \(10\)}
+\term{Постановка.} Пусть \(\operatorname{char} k=3\). Пусть \(L\) — простая алгебра Ли размерности \(10\) над \(k\). В \(L\) даны два линейно независимых элемента \(h_1,h_2\), удовлетворяющих условиям
+\[
+ [h_1,h_2]=0,\qquad (\ad h_i)^3=\ad h_i\quad(i=1,2).
+\]
+В частности, условия выполнены для торального базиса двумерного тора ограниченной алгебры над алгебраически замкнутым полем.
+
+Положим \(T=kh_1+kh_2\), \(V=\F^2\). Для каждого \(a=(a_1,a_2)\in V\) обозначим
+\[
+ L_a=\{x\in L:[h_i,x]=a_ix,\ i=1,2\},\qquad n_a=\dim L_a .
+\]
+Многочлен \(X^3-X\) имеет три различных корня в \(\F\). Поэтому операторы \(\ad h_i\) одновременно диагонализируемы. Из тождества Якоби получаем
+\[
+ L=\bigoplus_{a\in V}L_a,\qquad [L_a,L_b]\subseteq L_{a+b},
+ \qquad C:=L_0=C_L(T)\supseteq T.
+\]
+
+\sect{Теорема}
+\boxnote{Для каждой такой пары элементов выполняются равенства
+\[
+ \boxed{C_L(T)=T,\qquad n_a=1\quad (a\ne0).}
+\]
+Форма Киллинга \(B(x,y)=\tr_L(\ad x\,\ad y)\) тождественно равна нулю.}
+
+\sect{Идея}
+Кратности задают целочисленную функцию на аффинной плоскости \(V\). При \(B=0\) первые два следа определяют суммы этой функции на прямых, не проходящих через начало координат. Подсчёт инцидентностей восстанавливает все кратности.
+
+В случае \(B\ne0\) простота даёт невырожденное спаривание противоположных пространств. Последнюю возможность с корнем кратности \(2\) исключает тождество Якоби на тройке весов \((a,a,-a)\).
+
+\term{Границы.} Максимальность тора и равенство \(C=T\) не предполагаются. Доказательство использует принадлежность \(h_1,h_2\) самой алгебре \(L\). Алгебраическая замкнутость при указанных условиях на \(h_i\) не требуется.
+
+\src{Основа этой записи — рукопись шага 3 из архива проекта. Сохранены порядок страниц, локальная нумерация формул и обозначения автора. Связи с другими доказательствами указаны в R110.}
+\newpage
+\hdr{Восстановление кратностей по следам}
+\sect{Строгое доказательство. Случай \(B=0\)}
+Пусть \(u=(u_1,u_2)\in V\setminus\{0\}\), \(h=u_1h_1+u_2h_2\). Положим
+\[
+ U_j=\bigoplus_{u\T a=j} L_a,\qquad r_j=\dim U_j,\qquad j=0,1,-1.
+\]
+Поскольку \(Z(L)=0\) и \(h\ne0\), хотя бы одно из \(U_1,U_{-1}\) ненулевое. Если \(U_{-1}=0\), то \([U_1,U_1]\subseteq U_{-1}=0\) и \([U_0,U_1]\subseteq U_1\). Получаем ненулевой абелев идеал \(U_1\), собственный ввиду \(T\subseteq U_0\). Замена \(u\) на \(-u\) исключает \(U_1=0\). Следовательно, \(r_1,r_{-1}>0\).
+
+Простота даёт \(L=[L,L]\). След коммутатора равен нулю, поэтому
+\[
+ 0=\tr(\ad h)=r_1-r_{-1},\qquad
+ 0=B(h,h)=r_1+r_{-1}\qquad\text{в } k .
+\]
+Число \(2\) обратимо в \(k\). Значит, обе размерности делятся на \(3\). Как целые числа они удовлетворяют \(r_1+r_{-1}\le10-\dim T=8\). Отсюда
+\[
+ \boxed{r_1=r_{-1}=3,\qquad r_0=4.} \tag{1}
+\]
+
+\sect{Подсчёт инцидентностей над целыми числами}
+Для аффинной прямой \(\ell\subset V\) положим \(s(\ell)=\sum_{b\in\ell}n_b\). В силу (1) имеем \(s(\ell)=4\) при \(0\in\ell\) и \(s(\ell)=3\) при \(0\notin\ell\). Через каждую точку проходят четыре прямые. Каждая другая точка лежит ровно на одной из них. Следовательно,
+\[
+ \sum_{\ell\ni a}s(\ell)=4n_a+\sum_{b\ne a}n_b=10+3n_a .
+\]
+При \(a=0\) левая часть равна \(4\cdot4=16\). При \(a\ne0\) ровно одна из четырёх прямых проходит через нуль, так что сумма равна \(4+3\cdot3=13\). Итак,
+\[
+ 10+3n_0=16,\qquad 10+3n_a=13\quad(a\ne0).
+\]
+Эти равенства относятся к \(\mathbb Z\). Получаем \(n_0=2\), \(n_a=1\), а из \(T\subseteq C\) следует \(C=T\). Деления на \(3\) в поле \(k\) нет.
+\newpage
+\hdr{Исключение невырожденной формы}
+\sect{Строгое доказательство. Случай \(B\ne0\)}
+По цикличности следа \(B\) инвариантна, её радикал — идеал. Значит, \(B\) невырожденна. Из \((a_i+b_i)B(L_a,L_b)=0\) следует, что \(B|_C\) невырожденна, а \(L_a,L_{-a}\) взаимно двойственны. Для направления \(i=\{a,-a\}\), \(a\ne0\), пишем \(m_i=n_a=n_{-a}\). Имеем
+\[
+ 2\sum_i m_i=10-c\le8,\qquad c=\dim C.
+\]
+\term{Число направлений.} Если все корни лежат на одной прямой через нуль, берём ненулевой центральный элемент в \(T\), аннулируемый всеми корнями, что невозможно. При двух направлениях обозначим суммы соответствующих противоположных пространств через \(U,W\). Тогда \([U,W]=0\), \([C,U]\subseteq U\), \([U,U]\subseteq C+U\). Подпространство \(I=U+[U,U]\) лежит в \(C+U\), устойчиво относительно \(C\) по Якоби, относительно \(U\) по включению \([U,C+U]\subseteq I\) и коммутирует с \(W\) по Якоби. Это собственный ненулевой идеал.
+
+\term{Оценка на \(c\).} Действие \(C\) на сумме ненулевых весовых пространств точно. Его ядро есть идеал в \(C\), коммутирующий с этой суммой, следовательно, идеал в \(L\). По двойственности достаточно взять одно пространство из каждой пары. Отсюда \(c\le\sum_i m_i^2\).
+
+Для каждой пары выберем один корень \(v_i\). Из определения формы Киллинга матрица её ограничения на \(T\) равна
+\[
+ Q=\sum_{a\ne0} n_a\,aa\T=2\sum_i m_i v_i v_i\T.
+\]
+Поскольку \(\sum_i m_i\le4\) и заняты хотя бы три направления, остаются три набора с точностью до перестановок. При \((1,1,1,0)\) имеем \(c=4>3\). При \((1,1,1,1)\) получаем \(C=T\), но матрица \(B|_T\) равна нулю, поскольку
+\[
+ \sum_{v\in D}vv\T=0,\qquad
+ D=\{(1,0)\T,(0,1)\T,(1,1)\T,(1,-1)\T\}.
+\]
+
+\term{Случай \((2,1,1,0)\).} Здесь \(C=T\). Пусть \(a,d\in D\) обозначают удвоенное и отсутствующее направления. Подставляя эти кратности в \(Q\), получаем
+\[
+ Q=2(aa\T-dd\T),\qquad H=Q^{-1}a,\qquad a(H)=1/2\ne0.
+\]
+Последнее равенство следует сравнением коэффициентов при независимых \(a,d\) в \(QH=a\). Форма \(B([x,y],z)\) знакопеременна по инвариантности. На двумерном \(L_a\) она нулевая. Поскольку \([L_a,L_a]\subseteq L_{-a}\), двойственность даёт \([L_a,L_a]=0\).
+
+Выберем базис \(x,y\) в \(L_a\) и \(z\in L_{-a}\) с \(B(x,z)=1,\ B(y,z)=0\). Для \(v\in L_a,\ h\in T\) имеем \(B([v,z],h)=a(h)B(v,z)\). Поэтому \([x,z]=H,\ [y,z]=0\). Получаем противоречие
+\[
+ 0=[[x,y],z]+[[y,z],x]+[[z,x],y]=-a(H)y\ne0.
+\]
+\term{Следовательно, \(B=0\).} Применяем доказанное на странице \(2\). \done
+\newpage
+\hdr{Полнота и проверка}
+\sect{Применение к предыдущим шагам}
+Пусть теперь \(k=\overline k\), а \(L\) ограниченна. Так как \(Z(L)=0\), минимальная \(3\)-оболочка отождествляется с \(L\) посредством \(\ad\). При \(\TR(L)\ge2\) выбираем два элемента торального базиса максимального тора. Весь этот тор лежит в \(C_L(T)=T\), поэтому \(\TR(L)=2\). Для каждого двумерного тора получено разложение, к которому применимы шаги \(1\) и \(2\).
+
+\term{Полнота.} В размерности \(10\) при наличии такого тора дополнительные ветви с пропущенными корнями, повышенными кратностями или с \(C_L(T)\supsetneq T\) исключены. По редукции шага \(2\) остаются \(L(\ep)\), \(\ep\in k^\times\), и \(M=L(-1,-1,0)\).
+
+\term{Неизоморфность.} Критерий шага \(2\) сохраняется [1, 2]. Внутри семейства параметр определён с точностью до обращения \(\ep\mapsto\ep^{-1}\). Алгебру \(M\) отделяет ранг приведённой группы автоморфизмов. Форма \(K\), использованная там для замены тора, является невырожденной инвариантной формой. Форма Киллинга \(B\) на всех этих алгебрах нулевая.
+
+\sect{Проверка в SymPy}
+В программе \texttt{multiplicities\_rank2\_p3.py} перебираются все наборы \((n_a)_{a\ne0}\) с \(\sum_{a\ne0} n_a\le8\). С учётом переменной \(c-2\) это слабые композиции \(8\) на \(9\) частей. Всего \(\binom{16}{8}=12\,870\) наборов с фиксированными метками корней. В двух столбцах условия применяются независимо, сверху вниз.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\hspace{16pt}}lr@{}}
+\toprule
+\multicolumn{2}{l}{\(B=0\)} & \multicolumn{2}{l}{\(B\) невырожденна}\\
+\midrule
+Все наборы & \(12\,870\) & Все наборы & \(12\,870\)\\
+Оба знака для всех \(u\) & \(5\,637\) & \(n_a=n_{-a}\) & \(70\)\\
+\(\tr(\ad h)=0\) & \(653\) & Хотя бы три направления & \(17\)\\
+\(\tr((\ad h)^2)=0\) & \(1\) & \(c\le\sum_i m_i^2\) & \(13\)\\
+& & \(\det Q\ne0\) при \(c=2\) & \(12\)\\
+& & Якоби на \((a,a,-a)\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Для каждого из последних \(12\) наборов восстановлена скобка на \(T\oplus L_a\oplus L_{-a}\) и вычислена ненулевая сумма Якоби. Отдельно проверена целочисленная матрица инцидентности точек и прямых. Перебор служит проверкой доказательства.
+
+\term{Область результата.} Случай без двумерного тора в \(L\) этим шагом не рассмотрен. Для неограниченной алгебры тор в минимальной \(3\)-оболочке может не содержаться в самой \(L\).
+
+\small
+[1] А. И. Кострикин. Параметрическое семейство простых алгебр Ли. Изв. АН СССР. Сер. матем., 34 (1970), № 4, 744–756.
+
+[2] И. С. Кириллов, М. И. Кузнецов. Группа автоморфизмов алгебры Ли \(M\). Вестник Нижегородского университета им. Н. И. Лобачевского, 2008, № 2, 131–137.
+\end{document}

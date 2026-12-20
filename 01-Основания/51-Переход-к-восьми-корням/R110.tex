@@ -1,0 +1,124 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R110}
+\newcommand{\running}{Размерность 10. Условия для системы Якоби}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Почему тор можно взять внутри алгебры}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\). Пусть \(L\) простая неабелева конечномерная алгебра Ли, \(P=\env{\ad L}\). Отождествляем \(L\) с \(\ad L\). Восстановим переход к шагам 1–2 по двум независимым наборам гипотез.
+
+\sect{Из ветви II}
+Предположены \(\TR(L)=2,\ d_*=3,\ n=1,\ \dim H=2\). Для каждого двумерного тора \(T\subset P\) по R72
+\[
+      L=H\oplus\bigoplus_{a\in\F^2\setminus\{0\}}ke_a,\qquad H=C_L(T).
+\]
+В частности, \(\dim L=10\). Элементы \(E=C_P(T)\) скалярны на каждом \(ke_a\). Нулевое пространство порождено противоположными скобками, поскольку их сумма с ненулевыми пространствами есть ненулевой идеал. Каждая ненулевая скобка \([e_a,e_{-a}]\) есть общий собственный вектор \(E\) по правилу дифференцирования. Поэтому \(E\) одновременно диагонализируемо на всём \(L\). Оно замкнуто относительно кубов и содержит \(T\), откуда \(E=T\) по максимальности. Теперь
+\[
+                         H=L\cap T=T .
+\]
+Для любой ненулевой весовой компоненты \(D\in P_a\) выбираем \(t\in T\) с \(a(t)=1\). Тогда \(D=[t,D]\in L\) по идеальности. Вместе с \(P_0=T\) это даёт \(P=L\).
+
+\sect{Обратное включение}
+Если простая таблица имеет внутренний двумерный тор, все восемь ненулевых кратностей равны единице и нулевой вес равен тору, она ограничиваема при условии замкнутости присоединённого образа относительно кубов. В R111 это будет проверено непосредственно. В таком случае любой больший тор содержит двумерный подтор, который по R107 совпадает со своим централизатором. Это исключает больший тор, следовательно, ранг равен двум.
+
+По R107 для каждого двумерного тора все кратности вне нуля единичны. По R66 возможны только факторы размерности \(0,3\). Если все факторы нулевые, то по R73 пересечение \(T\cap\env{\ad H}\) нулевое, хотя \(H=T\). Итак, \(d_*=3\).
+\boxnote{Ветвь II с \(n=1,\ \dim H=2\) в точности соответствует простым таблицам шагов 1–2. Выбор внутреннего тора здесь обоснован до решения уравнений.}
+\newpage
+\hdr{Если задана только размерность}
+Пусть теперь известно лишь \(\dim L=10\) при тех же условиях на \(k\) и простоте. Важно, что порядок применения архивных шагов отличается от порядка записи.
+
+\sect{1. Нижняя оценка по шагу 4}
+По R108, с. 1, ранг нуль невозможен по Энгелю, ранг один исключён по размерностям \(3,7\) в теореме Скрябина. Альтернативный прямой аргумент R108, с. 2–6, рассматривает центральную компоненту и два ненулевых веса в минимальной оболочке. Он не использует ограничиваемость \(L\). На этом этапе берётся только \(\TR(L)\ge2\).
+
+\sect{2. Внутренность по шагу 5}
+Если \(P\ne L\), по R109, с. 2, \(\tr_L(AB)=0\) на \(P\times P\). Для каждого ненулевого торального элемента кратности \(1,-1\) положительны и делятся на три. Возможность кратностей \(3,6\) в любом порядке исключена на с. 3 леммой об одномерном ядре. Поэтому для тора максимальной размерности \(m\) и \(n_0=\dim C_L(T)\)
+\[
+                     3^{m-1}(10-n_0)=3(3^m-1).
+\]
+Это подсчёт над целыми числами. По делимости и \(m\ge2\) получаем \(m=2,\ n_0=2\). Суммы кратностей на аффинных прямых восстанавливают восемь единиц, как показано в R109, с. 4. Аргумент с. 1 настоящей записи тогда даёт \(P=L\), противоречие. Следовательно, \(L\) допускает единственную \(3\)-операцию.
+
+\sect{3. Кратности по шагу 3}
+Теперь берём два элемента торального базиса максимального тора внутри \(L\). По R107 их совместный централизатор равен их плоскости. Весь максимальный тор содержится в ней. Отсюда \(\TR(L)=2\). По R107 для каждого тора получаем все восемь одномерных ненулевых весов и нулевую форму Киллинга. Этот вывод не переносится из предположения \(P\ne L\), уже опровергнутого на предыдущем этапе.
+
+\boxnote{Тем самым без гипотезы о ранге каждая простая алгебра размерности десять попадает в задачу R111. Обратная проверка с. 1 возвращает её в указанную ветвь. Итоговый список в заключениях R107–R109 является следствием шагов 1–2 и в доказательстве перехода не используется.}
+\src{Рукописи шагов 3–5 занимают с. 18–34 общего тома. Для вычислительных сверок см. соответствующие архивные протоколы в PLAN.md.}
+\end{document}
