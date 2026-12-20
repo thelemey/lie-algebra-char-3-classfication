@@ -1,0 +1,162 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 06 \enspace / \enspace Итоговая классификация \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R114}
+\newcommand{\running}{Ветвь III. Оценка для произвольных рангов}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Оценка без деления на ранг}
+\term{Условия.} Пусть \(L\) — конечномерная простая неабелева алгебра над алгебраически замкнутым полем характеристики три, \(\TR(L)=2\). В минимальной \(3\)-оболочке \(P\subseteq\Der L\) отождествим \(L\) с \(\ad L\). Выберем двумерный тор \(T\), на котором все четыре фактора сечений семимерны. Такой тор существует в ветви III по R72. Пусть \(\G=\F^2,\ H=L_0=C_L(T),\ h=\dim H\), а \(n=\dim L_b\) для каждого \(b\ne0\).
+
+Для \(w\in H\) обозначим его единственное собственное значение на \(L_b\) через \(\chi_b(w)=b(\sigma(w))\). Положим
+\[
+ A_b^a(x,y)=\chi_a([x,y])\quad (x\in L_b,\ y\in L_{-b}),
+ \qquad K_b=\leker A_b^b .
+\]
+Здесь \(\leker\) означает левое ядро. Зафиксируем \(a\ne0\). Для шести \(b\notin\F a\) положим
+\[
+ r_b=\rank A_b^a,\quad R=\sum_{b\notin\F a}r_b,\qquad
+ t=\dim_{\F}\langle b:b\notin\F a,\ r_b>0\rangle,\qquad
+ r=\max_{b\notin\F a}r_b.
+\]
+\boxnote{\term{Утверждение.} Имеем \(t\ge1\) и
+\[
+ \dim L\le 7\cdot 3^R,\qquad
+ \max(h,n)\le 7\cdot 3^{R-t}\le 7\cdot 3^{6r-2}.
+\]
+В частности, для общего поперечного ранга \(r\) получена оценка, цитируемая в конце шага 22. Равенство шести рангов не требуется.}
+
+\sect{Что используется до подсчёта}
+По R60–R66, R69–R74 и R1, с. 2, 6, для любого \(b\ne0\) сечение \(M_b=H+L_b+L_{-b}\) имеет фактор \(Q_b\simeq\ps(k)\) по разрешимому радикалу \(R_b\). В этом факторе \(H\) отображается на прямую \(kh_0\) по правилу \(w\mapsto\chi_b(w)h_0\). Далее
+\[
+ R_b=(H\cap\ker\chi_b)\oplus K_b\oplus K_{-b},\quad
+ \dim L_b/K_b=3,\qquad A_b^a(K_b,K_{-b})=0\quad(b\notin\F a).
+\]
+Последнее равенство есть \(m=0\) из R1. Оно не зависит от R2–R10.
+\src{Опора в архиве — шаг 22, с. 13. Рукопись шага 17 отсутствует. Ниже дан новый аргумент, который заменяет вычисление следа в R7, с. 2.}
+\newpage
+\hdr{Действие нулевого веса оболочки}
+Обозначим \(P_0=C_P(T)\). Докажем
+\[
+                     \sigma([P_0,H])=0.                       \tag{1}
+\]
+По R7, с. 2, \(P\) линейно порождается однородным базисом \(L\) и его \(3^j\)-ми степенями в \(\End L\), \(j\ge1\). Действительно, коммутаторы степеней лежат в \(L\), а куб суммы отличается от суммы кубов двойными коммутаторами. Все указанные степени при \(j\ge1\) имеют вес нуль. Поэтому \(P_b=L_b\) при \(b\ne0\). Для \(w\in H\) и его степеней (1) следует из \(\sigma([H,H])=0\).
+
+\sect{Второй функционал}
+Пусть \(D=x^{3^j}\), где \(x\in L_a,\ a\ne0,\ j\ge1\). На \(Q_a\) оператор \(D\) нулевой, поскольку представитель образа \(x\) есть взвешенная циклическая матрица из R1, с. 2, с кубом в \(kI\). Отсюда \(\chi_a([D,H])=0\).
+
+Найдётся \(b\notin\F a\) с \(r_b>0\). Действительно, для \(u\notin\F a\) имеем \(U=\bigoplus_i L_{u+ia}\), \(V=\bigoplus_i L_{-u+ia}\) и \([U,V]=M_a\) по R74, с. 3. Проекция на вес нуль даёт \(H=\sum_i[L_{u+ia},L_{-u-ia}]\), а \(\chi_a\ne0\). Это доказывает также \(t\ge1\).
+
+Операторы \(D\) и \(w\in H\) сохраняют \(A=A_b^a\) инфинитезимально. Для любого из них, обозначенного через \(E\), имеем
+\[
+ A(Ev,y)+A(v,Ey)=\chi_a([E,[v,y]])=0.
+\]
+Значит, они действуют на \(C=L_b/\leker A\ne0\).
+
+\sect{Произведения нильпотентных частей}
+Положим \(N_{\pm b}(w)=w|_{L_{\pm b}}-\chi_{\pm b}(w)I\). Действие на \(Q_b\) даёт \(N_{\pm b}(w)L_{\pm b}\subset K_{\pm b}\). Для \(v\in K_b,\ y\in L_{-b}\) имеем
+\[
+ A(N_b(w)v,y)=-A(v,N_{-b}(w)y)=0.
+\]
+Первое равенство использует \(\chi_{-b}=-\chi_b\), второе — \(m=0\). Следовательно, \(N_b(w)K_b\subseteq\leker A\). Обозначив индуцированные операторы на \(C\) через \(N(w)\), заключаем, что
+\[
+                      N(w)N(v)=0\qquad(w,v\in H).             \tag{2}
+\]
+\newpage
+\hdr{Коммутатор и подсчёт по весам}
+На \(C\) для \(w\in H\) имеем \([D,N(w)]=\lambda I+N([D,w])\), где \(\lambda=\chi_b([D,w])\), так как \([D,w]\in H\). Из (2) следует
+\[
+ 0=[D,N(w)^2]=[D,N(w)]N(w)+N(w)[D,N(w)]=2\lambda N(w).
+\]
+При \(\lambda\ne0\) получаем \(N(w)=0\). Тогда \(\lambda I=-N([D,w])\), что после возведения в квадрат противоречит \(C\ne0\). Итак, \(\chi_b([D,H])=0\). Вместе с \(\chi_a([D,H])=0\) это доказывает (1), поскольку \(a,b\) независимы. В рассуждении о \(D\) можно брать любой его исходный вес \(a\).
+
+\sect{Порождение двойственного модуля}
+Продолжим \(f=\chi_a\) нулём на ненулевых весах. На \(L^*\) действие \(P\) ограниченное, \((Df)(v)=-f(Dv)\). Ненулевой \(f\) порождает весь модуль, иначе аннулятор порождённого подмодуля был бы нетривиальным собственным идеалом \(L\). По (1) стабилизатор \(P_f\) содержит \(P_0\), а \(P_f\cap L_e=\leker A_e^a\) для \(e\ne0\).
+
+Упорядочим однородный базис \(P\) слева направо. Сначала берём \(R\) векторов \(x_i\) дополнений к \(P_f\) в поперечных весах, затем дополнения в \(L_{\pm a}\), наконец базис \(P_f\). При перестановке добавляется коммутатор меньшей длины, а куб есть один элемент \(P\). Поэтому достаточно упорядоченных мономов со степенями \(0,1,2\). Последняя группа убивает \(f\). Средняя группа сохраняет \(Y=Q_a^*\), продолженное нулём на поперечных весах, поскольку \(R_a\) — идеал в \(M_a\), а сумма поперечных весовых пространств инвариантна относительно \(M_a\). При этом \(f\in Y\).
+
+Для однородного базиса \(g_1,\ldots,g_7\) в \(Y\) достаточно векторов
+\[
+ x_1^{i_1}\cdots x_R^{i_R}g_j,\qquad 0\le i_\nu\le2,\quad 1\le j\le7.
+\]
+Всего их \(7\cdot3^R\). При заданных \(j\) и выходном весе линейное уравнение для показателей над \(\F\) имеет ранг \(t\), значит, не более \(3^{R-t}\) решений. Кратности в двойственном модуле соответствуют противоположным весам в \(L\). При \(t=2\) достаточно \(R\le6r\). При \(t=1\) ненулевые ранги возможны только у \(b,-b\), так что \(R-1\le2r-1\le6r-2\). \done
+\src{При шести рангах 4 получаем R7. Доказательство действует и когда все ненулевые поперечные ранги делятся на три. Оно не утверждает существования таких простых алгебр.}
+\end{document}
