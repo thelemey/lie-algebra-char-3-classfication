@@ -1,0 +1,172 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 06 \enspace / \enspace Итоговая классификация \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R115}
+\newcommand{\running}{Ветви III и IV. Полнота и кратности}
+\newcommand{\Fr}{\mathcal F(1)}
+\newcommand{\He}{\mathsf H}
+\newcommand{\Ab}{\mathsf A}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Семимерный фактор и граница \(n=3\)}
+\term{Цель.} Свяжем локальные утверждения с классификацией в ветвях III и IV. В обеих ветвях \(L\) проста, конечномерна, \(\TR(L)=2\), поле алгебраически замкнуто характеристики три. Обозначения \(P,T,H,n,h,M_a,R_a,Q_a\) как в R114. Теперь \(d_*=\max_{T,a}\dim Q_a\) равно \(7\) или \(8\). Равенство \(\dim L=h+8n\) для каждого тора следует из R72 или R51 соответственно. Максимум достигается во всех четырёх направлениях на одном торе.
+
+\sect{При \(d_*=7\) ни одна тройка рангов не задаётся заранее}
+На максимизирующем торе положим \(D_a=\bigcap_e\leker A_a^e\), \(s_a=\dim L_a/D_a\). Всегда \(n\ge3\), так как \(\dim L_a/K_a=3\). По R1 имеем \(s_a\le5\). Если \(D_a=0\) хотя бы для одного \(a\), то \(n=3\). Предположим \(n>3\). Выбор общего тора обоснован в R74, с. 1–3. Ранги \(r=\rank A_a^b\) для независимых \(a,b\) одинаковы, как и все \(s_a=s\). Две орбиты пар соединяются заменой \(b\mapsto-b\) именно для этих рангов. Для произвольной скобки такого вывода нет.
+
+По R2 исключено \(s=3\). По R3 исключено \(s=4\), используя активный вектор внутри \(K_a\). По R4 остаётся только
+\[
+  (r,s,m)=(4,5,0),\qquad 3\mid n,\qquad \dim D_a=n-5.
+\]
+Здесь \(m\) есть ранг ограничения на \(K_a\times K_{-a}\). Оценка R114 даёт ту же численную границу, что R7. Дальше не требуется перебирать \(n\) до этой границы.
+
+\sect{От пучка форм к восьми прямым}
+В \(E_a=L_a/D_a\) переменные ядра порождают плоскость \(P_a\). Их общий ортогонал к \(P_{-a}\) обозначим \(F_a\), его прообраз в \(L_a\) через \(\widehat F_a\). По R4–R6 и R8–R9 пространство
+\[
+ \mathfrak f=H+\sum_{a\ne0}\widehat F_a
+\]
+замкнуто относительно скобки при любом \(n>3\). Каждый ненулевой вес даёт одну прямую в \(L/\mathfrak f\). Для применения Якоби достаточно модуля этой подалгебры. Идеальность \(\mathfrak f\) в \(L\) не нужна.
+\src{Условия R1–R3 проверены в R74. Из R8 и R9 здесь используются общие части об обязательных переходах и замкнутости, не требующие фиксировать \(n=9\) или \(12\).}
+\newpage
+\hdr{Противоречие и две размерности}
+В обозначениях R10, с. 2–3, на прямых \(v_i,w_j\) весов \(b+ia,-b+ja\) встречные сдвиги вынуждают \(B_0+B_1+B_2=0\) для среднего блока. У оператора \(Z_{b+ia}\) коэффициент \(B_i\) нулевой, а два остальных ненулевые. После нормировки
+\[
+ Z_{b+ia}v_j=(j-i)w_{i+j}.
+\]
+По R9, с. 6, можно одновременно взять \(W=\ad w,\ w\in\ker\sigma\), чтобы \(WL\subseteq\mathfrak f\), а образы \(W\widetilde v_i\) подъёмов действовали операторами \(\tau_i Z_{b+ia}\) при всех \(\tau_i\ne0\). Проецируя \(W[\widetilde v_i,\widetilde v_j]\) и применяя правило дифференцирования, получаем
+\[
+               0=(j-i)(\tau_i+\tau_j)w_{i+j}.
+\]
+При трёх различных индексах попарные суммы могут исчезнуть только при \(\tau_i=0\), поскольку \(2\ne0\). Это исключает сразу все \(n>3\).
+
+\sect{Переход к R11 и R14}
+Теперь \(K_a=D_a=0\) во всех направлениях. На каждом \(L_a\) действие \(H\) скалярно. Ненулевые веса порождают \(L\), поэтому \(\ker\sigma\) центрально и нулевое. Образ \(H\) в \(Q_a\) ненулевой. Значит, \(1\le h\le2\) по R74, с. 3.
+
+\term{При \(h=1\)} сечение совпадает с \(\ps\). R11 определяет два простых двойственных поперечных модуля размерности девять. В R12 уравнение \(\alpha\beta+\gamma=0\) и простота дают нормировку \((1,-1,1)\). R13, с. 1–4, отождествляет её с пуассоновой таблицей \(\mathcal L_\lambda\) на метках из \(\F+\F\lambda\), \(\lambda\notin\F\). Для представителя можно взять \(\lambda^2=-1\).
+
+\term{При \(h=2\)} расширение \(\ps\) центральной прямой не расщепляется по R14. Вариант \(\slthree\) исключён в R15, где на \(\ker Y\) достаточно \(B^3=0\). Для пуассонова сечения R16 даёт 17 пар с повторами. У пяти смешанный образ центральный. В R17 для остальных двенадцати решены линейные уравнения на смешанную скобку и произведение двух масштабов. Проверены Якоби, простота, ранг и смены сечения. Остались \(B00,B01\). Минимум ранга \(f([x,y])\) по \(f\ne0\) в первом случае не выше четырёх, во втором равен шести.
+\src{Так получены ровно три класса ветви III. Компьютерные проверки R12–R17 применяются после нормировки над \(k\). В частности, параметр \(\lambda\) не нужно перебирать по конечному полю.}
+\newpage
+\hdr{Восьмимерный фактор и две пары}
+\term{Как выбрать одну пару для всех сечений.} В ветви IV работаем с тором R50–R52. На каждом направлении \(Q_a=S\rtimes kN\), \(S=[Q_a,Q_a]\simeq\ps\). Выбирается регулярная отметка с рангом два на трёхмерном слое. Условия открыты на одной неприводимой компоненте. Для каждого \(a,b\) с \(\det(a,b)\ne0\) пишем
+\[
+ U=\bigoplus_i L_{b+ia},\quad V=\bigoplus_i L_{-b+ia},\quad
+ M'=\pi_a^{-1}S,\qquad [U,V]=M_a .
+\]
+Пусть \(\mathcal A\) порождена образом \(R_a\) и единицей в \(\End U\), \(J=\Jac\mathcal A\). По R53–R54 все простые \(R_a\)-подфакторы \(U\) изоморфны. Для их размерности \(d\) и коразмерности \(c\) стабилизатора \(J\) имеем
+\[
+ \mathcal A/J\simeq\Mat_d(k),\qquad
+ c=\codim_{M'}\{x:[x,J]\subset J\}\ge2,\qquad d\,3^c\mid3n .
+\]
+По R55 выполняется \(d\,3^c\le9r/2\le27+9\lfloor\log_3 d\rfloor\), причём \(d>1\) влечёт \(3\mid d\). Отсюда \(d\le3+\lfloor\log_3d\rfloor\). Остаются \((1,2),(1,3),(3,2)\). Во втором случае смена функционала даёт \(27\le 3\cdot15/2\), что невозможно. Для \(d=3\) требуется \(r\ge6\), для \(d=1\) имеем \(r\le5\). Ранг общий по R52, следовательно, разные пары на разных направлениях невозможны.
+
+\sect{Пара \((3,2)\). Одна таблица}
+Из делимости пока следует только \(9\mid n\). В R18–R19 построены поперечные факторы размерности \(27\), свободные ранга три над \(\OO=k[x,y]/(x^3,y^3)\). В R20 ядра \(C_U,C_V\) вместе с ядром действия сечения на обоих факторах образуют собственный идеал. Поэтому \(3n=27\). Из R21–R24 получены \((r,s,m)=(6,7,2)\), \(\dim R_a=15\), значит, \(h=15+8-18=5\).
+
+В R27–R30 классифицированы подъёмы сечения и три оставшиеся скобки. В обозначениях R31 две тройки дают \(\lambda=\mu=p=r=0,\ qs=1\), где \(r,s\) теперь коэффициенты тензоров. Масштаб удаляет \(q\). R25–R26 проверяют всю таблицу, простоту, ранг и четыре сечения. Итак, получается один класс размерности \(23+27+27=77\).
+\src{R50–R55 дают входные условия R18 независимо от части шага 69 для \(d=1\). Гомоморфное расщепление в R28 не предполагается при выводе общей скобки.}
+\newpage
+\hdr{Пара \((1,2)\) и проверка кратностей}
+По R56 имеем \(s=5,\ 4\le r\le5\). Из \(3\mid n,\ n\ge s\) следует \(n\ge6\). R57 даёт подалгебру коразмерности восемь. В R58 получены транзитивная градуированная алгебра и два действия нулевого слоя. Верхние границы для положительных слоёв в R36, R43 используют только уравнения на свёртки. Необходимость заполнения слоёв доказана в R59. Поэтому классификация деформаций не участвует в выборе исходной модели.
+\[
+ \begin{array}{c|c|c|c}
+ \alpha &\gr L&\text{размерности слоёв от степени }-1&n\\ \hline
+ 1&G_{52}&8,\ 18,\ 18,\ 8&6\\
+ 0&G_{79}&8,\ 18,\ 27,\ 18,\ 8&9\\
+ 0&G_{80}&8,\ 18,\ 27,\ 18,\ 9&9
+ \end{array}
+\]
+В двух последних строках разница состоит в прямой веса нуль. При переходе к \(\gr L\) кратности сохраняются по \(T\)-устойчивости фильтрации.
+
+\sect{Где используется абсолютный торальный ранг}
+Для \(G_{52}\) два фильтрованных класса имеют ранги \(2,3\) по R32–R36. Для \(G_{79}\) условие Якоби \(\det M=0\) приводит к четырём классам рангов \(2,3,3,3\) по R37–R43. В обеих сериях остаётся исходная градуированная модель. Для \(G_{80}\) при \(\det M=0\) сохраняется собственный идеал, а при \(\det M\ne0\) ранг равен четырём по R44–R49. Поэтому простого класса ранга два в последней строке нет.
+
+\sect{Одни и те же кратности в разных ветвях}
+\begingroup\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l|l|l|l@{}}
+\(n\)&III, \(d_*=7\)&IV, \(d=1\)&IV, \(d=3\)\\ \hline
+6 & \(W^2[u,v]=2[Wu,Wv]\ne0\), R5 & \(h=4,\ \dim L=52\)& \(9\nmid6\)\\
+9 & два слоя и запрет R8 & \(h=7,\ \dim L=79\)& \(h=5,\ \dim L=77\)\\
+12 & три слоя и запрет R10 & \(n\le9\), R59 & \(9\nmid12\)
+\end{tabular}
+\endgroup
+
+В строке \(6\) левая часть обязана быть нулевой, поскольку \(W^2\) убивает ненулевые веса. В строке \(9\) размеры слоёв в каждом знаке равны \(3+3\), в строке \(12\) они равны \(3+3+3\). Это утверждения о радикале в ветви III. В I и II все три кратности исключены границами \(n=1\) и \(n\le2\). \done
+\src{Итак, ветвь IV даёт ровно три класса. Совпадение размерности 77 с числом в обсуждении шага 59 само по себе не устанавливает тождества двух постановок.}
+\end{document}
