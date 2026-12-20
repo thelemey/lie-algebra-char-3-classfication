@@ -1,0 +1,168 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R86}
+\newcommand{\running}{Двойной коммутатор и оценка кратности}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Две формы на трёх блоках}
+Продолжаем R85 при \(n>1\) на выбранном там торе. Фиксируем независимые веса \(a,b\), двойственный к ним торальный базис \(d,z\) и пишем
+\[
+ \begin{gathered}
+ M=M_a,\quad R=R_a,\qquad
+ U_i=L_{b+ia},\quad V_i=L_{-b-ia}\quad(i\in\F),\\
+ U=\bigoplus_i U_i,\qquad V=\bigoplus_i V_i,\qquad L=M\oplus U\oplus V .
+ \end{gathered}
+\]
+Это разложение по значениям \(0,1,-1\) элемента \(z\). В частности, \(U,V\) — \(M\)-модули, а \([U,V]=M\) по выделению степени нуль в \(N+[N,N]=L\) из R85 при \(N=U+V\). Положим \(D=d|_U,\ \rho(w)=\ad w|_U\) для \(w\in M\). Тогда \(D|_{U_i}=iI\). Для \(w\in L_{ja}\) имеем \([D,\rho(w)]=j\rho(w)\). Под степенью оператора далее понимаем величину этого сдвига индекса.
+
+\sect{Спаривание со значениями в факторе}
+Продолжим \(\chi_a,\chi_b\) нулём на \(L_{\pm a}\). В \(M/R\simeq\so\) возьмём базис \(h_a,e,f\) со скобками
+\[
+       [h_a,e]=e,\qquad [h_a,f]=-f,\qquad [e,f]=h_a ,
+\]
+где \(e,f\) образуют проекции \(L_a,L_{-a}\), а \(\pi(w)=\chi_a(w)h_a\) при \(w\in H\) для факторизации \(\pi\). Положим
+\[
+ \Phi(u,v)=\pi([u,v])=A(u,v)h_a+B_e(u,v)e+B_f(u,v)f
+                      \qquad(u\in U,\ v\in V).
+\]
+Форма \(A=\chi_a([\,\cdot\,,\,\cdot\,])\) невырождена. На \(U_i\times V_i\) она равна \(A_{b+ia}^a\) из R85, а при различных индексах нулевая. По Якоби \(\Phi\) эквивариантно относительно \(M\), так что все три формы инвариантны относительно \(R\). Они линейно независимы ввиду \([U,V]=M\).
+
+\boxnote{Действие \(R\) на \(U\) точно. Если \(r\in R\) убивает \(U\), то из \(A(u,[r,v])=-A([r,u],v)=0\) следует, что он убивает и \(V\). Тогда он убивает \(M=[U,V]\) и лежит в нулевом центре \(L\).}
+\newpage
+\hdr{Два действия радикала}
+С помощью \(A\) запишем вторую форму \(F\) единственным образом как
+\[
+              F(u,v)=\chi_b([u,v])+A(Du,v)=A(Pu,v).
+\]
+На \(U_i\times V_i\) это \(B_{b+ia}\) из R85, так как \(\chi_b+i\chi_a=\chi_{b+ia}\). Прочие блоки нулевые. Поэтому \(P\) сохраняет каждый \(U_i\) и
+\[
+          \rank P|_{U_i}=1,\qquad \ker P|_{U_i}=K_{b+ia},
+          \qquad \rank P=3 . \tag{1}
+\]
+
+Для билинейной формы \(G\) положим
+\[
+        (\delta_xG)(u,v)=G([x,u],v)+G(u,[x,v])\qquad (x\in M).
+\]
+Если \(x\in R,\ X=\rho(x)\), то по инвариантности \(A\) для \(C\in\End U\)
+\[
+                 \delta_x\big(A(C\,\cdot\,,\,\cdot\,)\big)(u,v)
+                          =A([C,X]u,v).
+\]
+Пусть \(x\in K_{\epsilon a}\), где \(\epsilon=1\) или \(-1\), а \(y\in R,\ Y=\rho(y)\). Применим это тождество сначала к \(P\), затем к \([P,X]\). В выражении для \(F\) используем Якоби и \([D,X]=\epsilon X\). Получаем
+\[
+ \begin{aligned}
+ (\delta_x F)(u,v)&=A([P,X]u,v)\\
+     &=\chi_b([x,[u,v]])+\epsilon A(Xu,v),\\
+ (\delta_y\delta_x F)(u,v)&=A([[P,X],Y]u,v)\\
+     &=\chi_b([x,[y,[u,v]]])+\epsilon A([X,Y]u,v).
+ \end{aligned} \tag{2}
+\]
+Во второй формуле \(x\) стоит снаружи вложенной скобки, поскольку при действии \(\delta_y\) заменяется аргумент \([u,v]\) внутри уже полученной формы.
+
+\sect{Оценка сверху}
+Умножение матрицы формы с любой стороны не увеличивает её ранг. Каждое \(\delta\) даёт сумму двух таких произведений, откуда
+\[
+                 \rank(\delta_y\delta_x F)\le4\rank F=12. \tag{3}
+\]
+На с. 3 подберём \(x,y\) так, чтобы левая часть равнялась \(3n\). Для этого достаточно \(m>0\). Случай \(m=0\) уже даёт \(n\le2\) по R85.
+\newpage
+\hdr{Обратимость двойного коммутатора}
+Пусть \(m>0\). Возьмём нижний центральный ряд \(\gamma_1=R,\ \gamma_{i+1}=[R,\gamma_i]\). Ввиду нильпотентности \(R\) существует последний \(j\) с \(\chi_b(\gamma_j)\ne0\). Имеем \(j\ge2\) по определению \(m\).
+
+Ряд устойчив под \(T\). На \([R,\gamma_{j-1}]\) ненулевое значение дают противоположные ненулевые веса, поскольку \(\chi_b\) убивает \([H,H]\) и \(L_{\pm a}\). При необходимости поменяем \(a,d\) на \(-a,-d\) и переобозначим блоки. Найдём \(x\in K_a\cap\gamma_{j-1}\), для которого
+\[
+                    \ell(y)=\chi_b([x,y])\quad(y\in K_{-a})
+\]
+ненулевой функционал. Для \(y\in K_{-a}\) отображение \(w'\mapsto\chi_b([x,[y,w']])\) убивает \(R\). Действительно, \([\gamma_{j-1},\gamma_2]\subseteq\gamma_{j+1}\) по Якоби. По весам оно убивает \(L_{\pm a}\). Взяв \(w\in H\) с \(\chi_a(w)=1\), получаем на \(M\)
+\[
+           \chi_b([x,[y,-]])=\mu\chi_a,\qquad \mu=\ell(-[w,y]).
+\]
+
+\sect{Два ненулевых значения}
+Выберем \(y\) так, чтобы
+\[
+             \lambda=\ell(y)\ne0,\qquad
+             \lambda+\mu=\ell((I-\ad w)y)\ne0.
+\]
+На \(K_{-a}\) оператор \(I-\ad w\) обратим, так как его единственное собственное значение \(1-(-1)=2\). Две собственные гиперплоскости не покрывают \(K_{-a}\).
+
+Теперь \([x,y]\in R\cap H\), откуда \(\chi_a([x,y])=0\). На каждом \(U_i\) у \([X,Y]\) единственное собственное значение \(\chi_{b+ia}([x,y])=\lambda\). Поэтому \(\mu I+[X,Y]\) обратим. По (2) и невырожденности \(A\) это и есть оператор двойного коммутатора. По (3) в целых числах
+\[
+                \boxed{\quad 3n=\rank(\delta_y\delta_x F)\le12,
+                         \qquad n\le4 .\quad}
+\]
+\src{Архивный шаг 12, с. 5–7. Тождества (2) понадобятся также в R89–R90. При \(n\ge3\) имеется пара с \(\lambda\ne0\) в каждом направлении по R85, с. 4.}
+\end{document}

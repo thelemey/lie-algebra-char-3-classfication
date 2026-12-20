@@ -1,0 +1,158 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R89}
+\newcommand{\running}{Две плоскости и центральные прямые}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Две плоскости в четырёхмерной алгебре}
+Сохраним предположение \(n=3\). Пусть \(W=U_0=L_b\). Используем оператор \(S\) из R88 и отождествим \(U_i=S^iW\). Для каждого однородного \(B\) степени \(j\), коммутирующего с \(S\), пишем
+\[
+           \widehat B=(S^{-j}B)|_W,\qquad
+           B(S^i v)=S^{i+j}\widehat Bv\quad(v\in W).
+\]
+Переход инъективен внутри каждой степени и сохраняет произведения однородных операторов. Введём
+\[
+ N_0=\widehat{\rho(R\cap H)},\qquad N_\pm=\widehat{\rho(K_{\pm a})},
+ \qquad N=N_0+N_++N_-\subseteq\End W .
+\]
+Сумма может быть непрямой. Продолжение по линейности даёт гомоморфизм \(R\to N\), поэтому \(N\) нильпотентна как алгебра Ли. По точности R86 обе \(N_\pm\) — плоскости.
+
+Коммутатор пары с \(\chi_b([x,y])=\lambda\ne0\) из R87 на \(W\) имеет единственное собственное значение \(\lambda\). След на любом \(N\)-инвариантном подпространстве даёт делимость его размерности на три. Поэтому \(W\) неприводим и в обозначениях (1) R88
+\[
+                 N\subseteq kI+kw+kw^2+k\partial,\qquad
+                 [N,N]\subseteq kI+kw .
+\]
+В скобке образов \(x\in K_a,\ y\in K_{-a}\) коэффициент при \(I\) равен \(\chi_b([x,y])\), поскольку \(w\) нильпотентен.
+
+\sect{Исключение \(m=2\)}
+При \(m=2\) ни одна плоскость не содержит \(I\) и не лежит в \(k[w]\). В первом случае у спаривания было бы ядро. Во втором скобка с другой плоскостью зависела бы лишь от её коэффициента при \(\partial\). В каждой плоскости есть элемент с ненулевой компонентой при \(\partial\) и ненулевой многочлен от \(w\). Последний нескалярен, его производная ненулевая, поэтому обе плоскости неабелевы.
+
+Возьмём \(0\ne v\in[N_+,N_+]\subseteq N_-\cap(kI+kw)\). Тогда \([v,N_-]\subseteq kI\cap N_+=0\) по правилу степеней и \([\partial,w]=I\). Ненулевой вектор \(v\) коммутирует со всей плоскостью \(N_-\), делая её абелевой. Получили противоречие. Итак, \(m=1\) во всех направлениях.
+\newpage
+\hdr{Прямая внутри каждой гиперплоскости}
+Для каждого \(c\ne0\) положим
+\[
+              \Jc_c=\{v\in K_c:\sigma([v,K_{-c}])=0\}.
+\]
+На \(K_c\times K_{-c}\) координата \(\chi_c\) скобки нулевая. По \(m=1\) ядро второй, независимой координаты есть прямая \(\Jc_c\), устойчивая под \(H\) по Якоби. По невырожденности R85 для любого \(t\notin\F c\) имеем
+\[
+          \operatorname{Ann}_{A_c^t}(K_{-c})=\Jc_c\subseteq K_c .
+\]
+Здесь аннулятор берётся во всём \(L_c\), где он тоже одномерен. При \(c=b+ia\) форма \(F|_{U_i\times V_i}\) из R86 имеет правое ядро \(K_{-c}\). Из \(F(u,v)=A(Pu,v)\) и ранга один получаем
+\[
+                 \im(P|_{U_i})=\Jc_c\subseteq K_c=\ker(P|_{U_i}),
+                 \qquad P^2=0 . \tag{1}
+\]
+
+\sect{Что даёт первая производная формы}
+Пусть \(\epsilon=\pm1,\ 0\ne v\in\Jc_{\epsilon a},\ Z=\rho(v)\). Функционал \(w'\mapsto\chi_b([v,w'])\) на \(M\) убивает \(R\) по определению \(\Jc_{\epsilon a}\) и весам. Он ненулевой по R85. В факторе \(M/R\) он кратен координате при \(f\) для знака \(+\), при \(e\) для знака \(-\). Поэтому из (2) R86 и выражений для \(C_e,C_f\) в R88
+\[
+                    [P,Z]=\epsilon Z+\alpha S^\epsilon,
+                    \qquad \alpha\ne0. \tag{2}
+\]
+Оба слагаемых коммутируют с \(Z\). Из \((\ad Z)^2(P^2)=0\) следует \(2[P,Z]^2=0\). Правая часть (2) коммутирует с \(S\), поэтому на \(W\)
+\[
+                     (\epsilon\widehat Z+\alpha I)^2=0 .
+\]
+В пространстве (1) R88 любой оператор с нулевым квадратом кратен \(w^2\). Действительно, постоянный член \((g(w)+u\partial)^2(t^2)\) равен \(2u^2\), откуда \(u=0\), а \(g(t)^2=0\bmod t^3\) обнуляет постоянный и линейный члены \(g\). Итак,
+\[
+                 \widehat Z\in kI+kw^2 .
+\]
+\src{В (2) переход на \(W\) применяется к правой части целиком. Коммутирование самого \(P\) с \(S\) ещё предстоит доказать.}
+\newpage
+\hdr{Центральные прямые и внутренний тор}
+Для каждого знака \(I\in N_\epsilon\) равносильно \(K_{\epsilon a}\cap Z(R)\ne0\). Скаляр коммутирует с \(N\), и на каждой однородной скобке переход к \(W\) инъективен по с. 1 и R86. Обратно, центральный элемент действует на \(W\) скалярно по Шуру. По выбору тора в R85, с. 2, размерности пересечений одинаковы для двух знаков.
+
+Если обе плоскости не содержат \(I\), каждая по с. 2 содержит элемент \(cI+u w^2\) с \(u\ne0\). В одной есть элемент \(B\) с ненулевой компонентой при \(\partial\), иначе \(m=0\). Взяв скобку \(B\) с указанным элементом другой плоскости, получим ненулевое кратное \(w\) в \(N_0\). Тогда \([B,w]\) — ненулевой скаляр в исходной плоскости. Противоречие.
+
+Итак, обе плоскости содержат \(I\) и абелевы. Так как \(K_{\epsilon a}\cap Z(R)\subseteq\Jc_{\epsilon a}\) и справа прямая, имеем
+\[
+ [K_{\epsilon a},K_{\epsilon a}]=0,\qquad
+ K_{\epsilon a}\cap Z(R)=\Jc_{\epsilon a},\qquad
+ \rho(\Jc_{\epsilon a})=kS^\epsilon . \tag{3}
+\]
+Теперь (2) даёт \([P,S]=\beta S\). Для \(p_i=S^{-i}PS^i|_W\) имеем \(p_{i+1}-p_i=\beta I\). Ранг разности не выше двух, а \(\dim W=3\), значит, \(\beta=0\). Общий оператор \(p\) удовлетворяет
+\[
+     \rank p=1,\quad p^2=0,\qquad \im p=\Jc_b,\quad\ker p=K_b .
+\]
+
+\sect{Скобки с противоположным весом}
+Так как \(M\) нормализует центр своего идеала \(R\), получаем \([\Jc_a,L_{-a}]\subseteq Z(R)\cap H\). Любой элемент этого пересечения действует скаляром \(\gamma\) на \(W\) по Шуру, а значит, на всех \(U_i\) по коммутированию с \(S\). На \(V\) он действует скаляром \(-\gamma\) по инвариантности \(A\), на \(M=[U,V]\) — нулём. В \(\p\) это ровно \(\gamma z\). По R85 скобка ненулевая. Повторяя для всех меток и беря две различные прямые, получаем
+\[
+             \boxed{[\Jc_c,L_{-c}]=\ker(c:T\to k)\quad(c\ne0),
+                              \qquad T\subseteq L .} \tag{4}
+\]
+\src{Архивный шаг 12, с. 12–14. Внутренность тора следует из (4) при отождествлении \(L=\ad L\).}
+\end{document}

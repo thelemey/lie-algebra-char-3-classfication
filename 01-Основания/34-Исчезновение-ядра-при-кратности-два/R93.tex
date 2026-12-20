@@ -1,0 +1,150 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R93}
+\newcommand{\running}{Кратность два. Точная размерность нулевого веса}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Усиление при \(n=2\)}
+На шаге 12 в ветви II при \(n=2\) получено \(2\le h\le6\). Применим теперь аргумент архивного шага 13. Он использует невырожденность из R85 и не зависит от исключения больших кратностей в R86–R90.
+
+\boxnote{Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два над алгебраически замкнутым полем характеристики три. Если хотя бы на одном двумерном торе все \(L_a\) при \(a\ne0\) двумерны и \(D_a=0\) в обозначениях R85, то \(\dim L=18\) и \(\p=\ad L\). Для каждого двумерного тора \(T'\) имеем \(\ad C_L(T')=T'\), в частности \(h=2\).}
+
+\sect{Дифференцирования нулевого веса}
+Зафиксируем такой тор \(T\). Пусть \(C=C_{\p}(T)\subseteq\Der L\). Для \(d\in C\) при \(q=3^\ell\ge\dim L\) имеем \(d^q\in T\), поскольку эта степень полупроста и коммутирует с тором максимальной размерности. Единственный \(\tau(d)\in T\) с \(\tau(d)^q=d^q\) получается извлечением корней в торальном базисе. В частности, \(\tau(\ad h')=\sigma(h')\) при \(h'\in H\).
+
+На \(L_c\), \(c\ne0\), у \(d\) единственное собственное значение \(c(\tau(d))\). Поэтому
+\[
+ c(\tau(d))=\tfrac12\tr(d|_{L_c}),\qquad
+ N_c(d)=d|_{L_c}-c(\tau(d))I,\qquad N_c(d)^2=0 .
+\]
+Веса разделяют элементы \(T\), откуда \(\tau\) линейно. Нильпотентные матрицы \(N_c(d)\) составляют линейное пространство размерности не выше единицы. В самом деле, приведём ненулевую из них к виду \(E_{12}\). Для другой \(M=\left(\begin{smallmatrix}r&s\\t&-r\end{smallmatrix}\right)\) имеем
+\[
+       \det(E_{12}+\lambda M)=-\lambda t-\lambda^2(r^2+st)=0
+               \quad(\lambda\in k).
+\]
+Следовательно, \(t=r=0\). Итак, на каждом \(L_c\) ограничения элементов \(C\) коммутируют.
+
+Для \(h'\in H\) имеем \(\ad(dh')=[d,\ad h']\), и это дифференцирование убивает все ненулевые веса. Они порождают \(L\) по R71, с. 1. По нулевому центру \(dh'=0\). Поэтому \(E=d-\tau(d)\) убивает \(H\) и \(E^2=0\) на всей \(L\).
+\newpage
+\hdr{Почему нильпотентная часть исчезает}
+Для любого дифференцирования \(E\) с указанными свойствами и \([T,E]=0\) имеем
+\[
+             0=E^2[u,v]=2[Eu,Ev],\qquad [\im E,\im E]=0 . \tag{1}
+\]
+Пусть \(x=Eu\ne0\) при \(u\in L_a,\ a\ne0\). Так как \(D_a=0\), найдётся \(y\in L_{-a}\) с \(w=[x,y]\) и \(\sigma(w)\ne0\). Из \(E[u,y]=0\) имеем \(w=-[u,Ey]\), в частности \(Ey\ne0\). В двумерном \(L_{-a}\) ядро \(E\) равно \(kEy\). Между тем \([u,x]\in L_{-a}\) по \(2a=-a\) и \(E[u,x]=[x,x]=0\). Отсюда по (1)
+\[
+                 [w,x]=-[u,[Ey,x]]+[Ey,[u,x]]=0 .
+\]
+Значит, \(a(\sigma(w))=0\) по единственности собственного значения на \(L_a\).
+
+Для \(b\notin\F a\) положим \(U_i=L_{b+ia},\ U=\bigoplus_i U_i\) как в R86. Пишем \(X=\ad x|_U,\ Y=\ad y|_U,\ E_i=E|_{U_i}\). На каждом \(U_i\) коммутатор \(Z=[X,Y]\) имеет единственное собственное значение \(b(\sigma(w))\ne0\). Он обратим на шестимерном \(U\).
+
+\sect{Если ненулевых \(E_i\) не меньше двух}
+В цикле из трёх индексов найдётся \(i\) с \(E_i,E_{i-1}\ne0\). Возьмём \(0\ne v\in\im E_i\). По (1) имеем \(Xv=0\), а также \(E(Yv)=[Ey,v]=0\). Значит,
+\[
+                 Yv\in\ker E_{i-1}=\im E_{i-1},
+                 \qquad XYv=0.
+\]
+Следовательно, \(Zv=0\), вопреки обратимости.
+
+\sect{Если ненулевых \(E_i\) не больше одного}
+Теперь \(\rank(E|_U)\le1\), а \(X=[E|_U,\ad u|_U]\). Тогда
+\[
+                     6=\rank Z\le2\rank X\le4\rank(E|_U)\le4 .
+\]
+Оба случая невозможны. Итак, \(E=0\). Применяя это к каждому \(d-\tau(d)\), получаем
+\[
+                         C_{\p}(T)=T,\qquad \ad H\subseteq T .
+\]
+\src{Архивный шаг 13, с. 2–3. Существенны и размерность два, и наличие партнёра \(y\) для каждого ненулевого \(x\), которое обеспечено условием \(D_a=0\).}
+\newpage
+\hdr{Внутренность всех двумерных торов}
+В ветви II на общем торе уже известно \(\sigma(H)=T\) по R85. Поэтому с. 2 немедленно даёт \(\ad H=T\). Приведём и доказательство из одного условия \(D_a=0\) при двумерных весовых пространствах.
+
+\sect{Исключение одномерного \(H\)}
+Если \(H=0\), то \(D_a=L_a\), что невозможно. Если \(\dim H=1\), выберем \(a\) с ненулевым ограничением на \(\ad H\). Тогда \(\leker B_a=D_a=0\), так как \(\sigma(w)=\ad w\) на \(H\). Для базиса \(u,v\) пространства \(L_a\) по Якоби и скалярному действию \(H\)
+\[
+            [[u,v],y]=B_a(u,y)v-B_a(v,y)u\qquad(y\in L_{-a}).
+\]
+Слева отображение ранга не выше единицы. Действительно, \([u,v]\in L_{-a}\) и скобка с ним убивает его, а при \([u,v]=0\) отображение нулевое. Справа ранг два по невырожденности \(B_a\). Получили противоречие. Следовательно, \(h=2\) и \(\ad H=T\).
+
+\sect{Замкнутость относительно кубов}
+При \(x\in L_a,\ a\ne0\), оператор \((\ad x)^3\) централизует \(T\), поэтому лежит в \(C_{\p}(T)=T=\ad H\). Кубы элементов \(\ad H\) также внутренние. Формула куба суммы из R77 даёт \(\p=\ad L\). Значит, \(L\) ограничиваема, и её \(3\)-операция единственна ввиду нулевого центра.
+
+Теперь любой двумерный тор \(T'\) внутренний, поэтому \(T'\subseteq\ad C_L(T')\). Размерность правой части постоянна по R69, с. 2–3, и равна двум. Это доказывает равенство на всех торах. \done
+
+\boxnote{\term{Следствие для ветви II.} При \(n=2\) по R85 гипотеза теоремы выполнена. Тем самым \(\dim L=18\). В сочетании с R91 остаются только размерности \(9,10,18\). В R94 проверяется достижимость всех трёх размерностей. Число классов при фиксированных \(h,n\) требует отдельного исследования.}
+\src{Архивный шаг 13, основной вывод с. 1–4. Для переноса на произвольный тор использовано постоянство из R69. Альтернативный вывод без условия \(D_a=0\) здесь не требуется.}
+\end{document}

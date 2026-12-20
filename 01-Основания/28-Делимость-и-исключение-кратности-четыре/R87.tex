@@ -1,0 +1,141 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R87}
+\newcommand{\running}{Делимость и исключение кратности четыре}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Делимость размерностей на девять}
+Сохраним обозначения R85–R86. Операторы \(D,\rho(R)\) порождают алгебру Ли \(kD+\rho(R)\), так как \(D\) нормализует действие \(R\). Докажем
+\[
+  \boxed{\quad m\ge2\ \Longrightarrow\ 9\mid\dim W
+   \quad\text{для простого подфактора }W
+     \text{ модуля }U\text{ над }kD+\rho(R).\quad} \tag{1}
+\]
+Через \(D\) обозначим и его действие на \(W\). Оператор \(D^3=D\) диагонализируем со значениями в \(\F\). Образ \(N\) алгебры \(R\) на \(W\) нильпотентен как алгебра Ли и градуирован по \(\ad D\). Зафиксируем \(x\in K_a,\ y\in K_{-a}\) с \(\lambda=\chi_b([x,y])\ne0\). Как в R86, с. 3, коммутатор имеет единственное собственное значение \(\lambda\) на \(U\), значит, и на \(W\). В частности, \(N\) неабелева. По той же причине образ \([H,H]\cap R\) состоит из нильпотентных операторов.
+
+\sect{Если центр сдвигает веса}
+Пусть в \(Z(N)\) есть ненулевой однородный \(S\) ненулевой степени. Его ядро устойчиво под \(N,D\), поэтому \(S\) обратим. При необходимости берём \(S^{-1}\), чтобы сдвиг был \(+1\). Этот оператор по-прежнему коммутирует с \(N\). Куб \(S^3\) коммутирует также с \(D\), значит, скалярен по Шуру. Нормируем \(S^3=I\).
+
+Три пространства \(W_i\) собственных значений \(i\) оператора \(D\) имеют одну размерность \(l>0\). Для \(B\in N\) степени \(j\) положим
+\[
+                 \widehat B=(S^{-j}B)|_{W_0}.
+\]
+При \(v\in W_0\) имеем \(B S^i v=S^{i+j}\widehat Bv\). Значит, переход сохраняет произведения однородных операторов, коммутирующих с \(S\), и их скобки. Коммутатор образов \(x,y\) на \(W_0\) остаётся коммутатором двух эндоморфизмов \(W_0\). Его след равен \(l\lambda=0\) в \(k\). Отсюда \(3\mid l\) и \(9\mid3l=\dim W\).
+
+\src{Архивный шаг 12, с. 8–9. Сдвиг обратим на простом подфакторе. Обратимость на самом \(U\) здесь не предполагается.}
+\newpage
+\hdr{Если центр имеет степень нуль}
+Центр \(N\) устойчив под \(D\), поэтому оставшийся случай даёт \(Z(N)\subseteq kI\) по Шуру. В предпоследнем ненулевом члене нижнего центрального ряда выберем однородный нецентральный \(X\). Это возможно, поскольку его скобка с \(N\) даёт последний ненулевой член. Тогда
+\[
+                      [X,N]\subseteq kI,\qquad [X,Y]=I
+\]
+для некоторого однородного \(Y\) противоположной степени. Степень \(X\) ненулевая, иначе оба элемента поднимались бы в \(R\cap H\), а их скобка действовала бы нильпотентно. Однородные подъёмы существуют по градуированности отображения \(R\to N\). Сменив знак \(a\), считаем \(X\) степени \(1\).
+
+\sect{Жордановы клетки}
+Оператор \(X^3\) коммутирует с \(D,N\), так как \((\ad X)^2N=0\). По Шуру \(X^3=c^3 I\). Итак, \(Z=X-cI\) удовлетворяет \(Z^3=0,\ [Z,Y]=I\). В жордановом базисе \(Z\) каждый диагональный блок коммутатора имеет вид \([Z_i,Y_{ii}]=I_i\). Его след нулевой, поэтому размер блока кратен трём. Каждый блок имеет размер не выше трёх, значит, ровно три. Следовательно,
+\[
+                 W'=\ker Z,\qquad \dim W'=\tfrac13\dim W .
+\]
+
+\sect{Второй след}
+С \(X\) коммутируют образы всего \(K_a\), поскольку их коммутаторы скалярны и имеют ненулевую степень. В \(K_{-a}\) достаточно взять ядро одного скалярного функционала \([X,-]\). На \(K_a\) и этой гиперплоскости ранг ограничения \(A_a^b\) не ниже \(m-1\ge1\). Найдётся пара с ненулевой координатой \(\lambda'\) на скобке, причём оба оператора сохраняют \(W'\).
+
+Ограничение их коммутатора на \(W'\) имеет единственное собственное значение \(\lambda'\). След даёт \(3\mid\dim W'\), что доказывает (1). \done
+
+\boxnote{При \(n=4\) имеем \(m\ge n-2=2\). Суммируя (1) по композиционному ряду, получаем \(9\mid\dim U=12\), противоречие. Вместе с R86 это даёт \(n\le3\).}
+\newpage
+\hdr{Девятимерный поперечный модуль}
+Теперь предположим \(n=3\). Тогда \(m\in\{1,2\}\) и \(\dim U=9\). Для следующего шага нужно усилить вывод о подфакторах, расширив действующую алгебру до
+\[
+                 G=kD+\rho(M)\subseteq\End U .
+\]
+Она замкнута по скобке, поскольку \(D\) действует на \(\rho(M)\) по степеням.
+
+\sect{Если есть собственный подмодуль}
+Размерность каждого простого \(G\)-подфактора кратна трём по следу коммутатора с \(\lambda\ne0\) из начала доказательства. Поэтому в случае приводимости \(U\) имеется трёхмерный простой подфактор \(W\).
+
+Каждое из трёх значений \(D\) присутствует в \(W\). В самом деле, при одном значении образы \(x,y\) степеней \(1,-1\) равны нулю. При двух значениях можно выбрать их порядок \(i,i+1\). Тогда \(X\) идёт только из \(W_i\) в \(W_{i+1}\), а \(Y\) — в обратную сторону. Обратимость \([X,Y]\) требует обратимости обоих произведений на соответствующих блоках. Это невозможно, поскольку две положительные размерности с суммой три различны.
+
+\sect{Противоречие по рангу}
+Таким образом, все \(W_i\) одномерны. Зафиксируем в них базисы. Для произвольных \(u\in L_a,\ v\in L_{-a}\) обозначим коэффициенты сдвигов из \(W_i\) через \(p_i(u),q_i(v)\) соответственно. Скаляр действия \([u,v]\) на \(W_i\) равен \(\chi_{b+ia}([u,v])\), поскольку \(W_i\) — подфактор \(U_i\) для \(H\) по точности взятия собственного пространства \(D\). Поэтому
+\[
+              A_a^{b+ia}(u,v)
+                =p_{i-1}(u)q_i(v)-p_i(u)q_{i+1}(v) .
+\]
+Справа сумма двух простых тензоров. Слева форма ранга три по R85, так как \(b+ia\) поперечен \(a\). Это противоречие доказывает неприводимость.
+
+\boxnote{При \(n=3\) модуль \(U\) прост относительно \(G\). Ограничение на радикал \(R\) исследуется отдельно в R88. Для этой страницы достаточно \(m>0\).}
+\src{Архивный шаг 12, с. 9. В частности, случай \(m=1\) не требует делимости на девять.}
+\end{document}

@@ -1,0 +1,292 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R92}
+\newcommand{\running}{Шаг 12. Проверки спариваний и переноса}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Две орбиты по 24 пары}
+Проверки R92 воспроизводят конечные расчёты архивного шага 12 и проверяют точную формулу (4) R90. Пять блоков выполняются подряд в одном процессе Python с SymPy и включёнными проверками. Команда дана в PLAN.md. Метки записаны с координатами \(0,1,2\).
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+from itertools import product,combinations
+import sympy as sp
+from sympy.polys.matrices import DomainMatrix
+def rank(M):
+    return DomainMatrix.from_Matrix(M).convert_to(sp.GF(3)).rank()
+s=sp.Symbol("s")
+def mod(x):
+    return sp.Poly(x,s,modulus=3).as_expr()
+def red(M):
+    return M.applyfunc(mod)
+def zero(M):
+    assert red(M)==sp.zeros(*M.shape)
+def add(a,b):
+    return tuple((i+j)%3 for i,j in zip(a,b))
+def neg(a):
+    return tuple(-i%3 for i in a)
+def det(a,b):
+    return (a[0]*b[1]-a[1]*b[0])%3
+V=list(product(range(3),repeat=2))
+roots=V[1:]
+directions=[(1,0),(0,1),(1,1),(1,2)]
+
+def orbits():
+    def move(p,a):
+        return tuple((a[i]+det(p,a)*p[i])%3 for i in (0,1))
+    for sign in [1,2]:
+        goal={(a,b) for a,b in product(roots,repeat=2) if det(a,b)==sign}
+        a,b=(1,0),(0,sign)
+        orbit={(a,b)}
+        while True:
+            new=orbit|{(move(p,a),move(p,b)) for p in roots for a,b in orbit}
+            if new==orbit:break
+            orbit=new
+        assert orbit==goal and len(orbit)==24
+    print("Pairs 24 + 24")
+\end{verbatim}
+}
+\sect{Интерпретация}
+Трансвекции \(v\mapsto v+\det(p,v)p\) сохраняют определитель пары. Замыкание каждой из двух исходных пар под этими операциями совпадает со всем множеством пар её определителя. Для смешанных скобок в R85, с. 3, переход между двумя орбитами обеспечивается тождеством Якоби.
+\src{Основа программы — файл branch\_II\_char3.py из архива. Ранги вычисляются в \(\F\), полиномиальные равенства проверяются по коэффициентам.}
+\newpage
+\hdr{Таблицы размерностей 18 и 26}
+При \texttt{erm=False} берём поля из R91, с. 2, а при \texttt{erm=True} добавляем \(f_a\) из R91, с. 3. Индексы \(0,1\) обозначают поля, индекс \(2\) обозначает функцию. Функция \texttt{models} продолжается на с. 3–4.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def models(erm):
+    labs=[(a,i) for a in V for i in range(2+erm) if i<2 or a!=(0,0)]
+    n=len(labs); idx={v:i for i,v in enumerate(labs)}
+    def bracket(v,w):
+        a,i=v;b,j=w;t=add(a,b)
+        out={}
+        def term(r,z):
+            if z%3:
+                k=idx[t,r]
+                out[k]=(out.get(k,0)+z)%3
+                if not out[k]:del out[k]
+        if max(i,j)<2:
+            term(j,b[i]);term(i,-a[j])
+        elif i==j:
+            term(1,b[0]-a[0]);term(0,a[1]-b[1])
+        elif i==2:term(2,-t[j])
+        else:term(2,t[i])
+        return out
+    C={(i,j):bracket(labs[i],labs[j]) for i,j in product(range(n),repeat=2)}
+    for i,j in product(range(n),repeat=2):
+        assert C[i,j]=={k:-v%3 for k,v in C[j,i].items()}
+    triples=0
+    for i,j,k in combinations(range(n),3):
+        triple=[0]*n
+        for a,b,c in [(i,j,k),(j,k,i),(k,i,j)]:
+            for t,d in C[b,c].items():
+                for w,z in C[a,t].items():triple[w]+=d*z
+        assert not any(v%3 for v in triple)
+        triples+=1
+    A=[sp.Matrix(n,n,lambda r,j:C[i,j].get(r,0)) for i in range(n)]
+    for i,(a,t) in enumerate(labs):
+        if t==2:zero(A[i]**3)
+        else:
+            zero(A[i]**3-(1-a[t]**2)*A[t])
+    assert (n,triples)==((26,2600) if erm else (18,816))
+    print("Dimension",n,"Jacobi",triples,"cubes OK")
+\end{verbatim}
+}
+\boxnote{Проверка кососимметрии в характеристике три включает нулевую диагональ. Затем достаточно перебрать \(\binom{18}3+\binom{26}3=3416\) неупорядоченных троек различных векторов. Проверка кубов идёт по всем базисным операторам.}
+\newpage
+\hdr{Какие ядра дают подалгебру}
+Продолжаем внутри \texttt{models}. На каждой из двух таблиц вычисляем поперечные ранги и ранги \(B_a\). В таблице полей проверяем замкнутость суммы \(K_a\) и предъявляем две скобки с элементами алгебры.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+    def pairs(w,t):
+        r=w if t==1 else neg(w)
+        return [idx[r,q] for q in range(2+erm)]
+    def test_pair(a,b):
+        return sp.Matrix([[sum(b[r]*C[i,j].get(r,0) for r in range(2))%3
+                  for j in pairs(a,-1)] for i in pairs(a,1)])
+    for a,b in product(roots,repeat=2):
+        assert rank(test_pair(a,b))==(2+erm if det(a,b) else 1)
+    if not erm:
+        for a,b in product(roots,repeat=2):
+            u,v=(-a[1],a[0]),(-b[1],b[0])
+            r=add(a,b)
+            k=sp.Matrix([sum(u[i]*v[j]*C[idx[a,i],idx[b,j]].get(idx[r,t],0)
+                       for i,j in product(range(2),repeat=2)) for t in (0,1)])
+            assert (r[0]*k[0]+r[1]*k[1])%3==0
+            if r==(0,0):zero(k)
+        assert C[idx[(1,0),1],idx[(0,1),0]]=={idx[(1,1),0]:1,idx[(1,1),1]:2}
+        assert C[idx[(1,0),1],idx[(2,0),0]]=={1:2}
+        print("W: pairings, subalgebra and non-ideal OK")
+        return
+    print("E: pairings OK")
+\end{verbatim}
+}
+\sect{Результат}
+Для обеих таблиц в исходном торе получены ранги
+\[
+   \begin{array}{c|c|c}
+       \dim L&\rank B_a&\rank A_a^b\quad(b\notin\F a)\\\hline
+       18&1&2\\
+       26&1&3
+   \end{array}
+\]
+В первом случае последняя скобка равна \(-D_0((0,1))\), поэтому сумма \(K_a\) не является идеалом. Во втором случае одной строки таблицы недостаточно для определения ветви. На следующей странице меняем тор и вычисляем определители для всех четырёх направлений.
+\src{Для \(n=3\) принадлежность ветви II требует ограничения ранга на всех торах. См. R90, с. 4, и R91, с. 4.}
+\newpage
+\hdr{Перенос и двойной коммутатор}
+Завершаем \texttt{models} для таблицы с функциями. Перенос выполняется над \(\F[s]\). Для \(a=(1,0)\), \(b=(0,1)\) проверяются также знаки первого равенства (2) R90 на паре \(f_a,f_{-a}\).
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+    a=(1,0);b=(0,1)
+    F=A[idx[a,2]]
+    I=sp.eye(n)
+    G=I+s*F-s**2*F**2
+    Gi=I-s*F-s**2*F**2
+    zero(G*Gi-I)
+    zero((A[0]-s*F)*G-G*A[0]);zero(A[1]*G-G*A[1])
+    for w in directions:
+        B=sp.zeros(3)
+        for i,j in product(range(3),repeat=2):
+            u=G[:,idx[w,i]];v=G[:,idx[neg(w),j]]
+            h=sum((u[r]*A[r]*v for r in range(n) if u[r]),sp.zeros(n,1))
+            vec=red(Gi*h)
+            zero(vec[2:,:])
+            B[i,j]=mod(vec[0]*w[0]+vec[1]*w[1])
+        d=mod(B.det())
+        if w==b:
+            zero(B-sp.Matrix([[0,0,s**3],[0,1,s**3],[s**3,-s**3,0]]))
+        assert d==(0 if w==a else -s**6)
+        assert rank(B.subs(s,0))==1
+        assert rank(B.subs(s,1))==(1 if w==a else 3)
+        print("Direction",w,"det",d)
+    U=[idx[(j,1),i] for j in range(3) for i in range(3)]
+    W=[idx[neg((j,1)),i] for j in range(3) for i in range(3)]
+    B=sp.Matrix([[C[i,j].get(0,0) for j in W] for i in U])
+    D=sp.Matrix([[u//3*C[i,j].get(0,0)+C[i,j].get(1,0)
+                  for j in W] for u,i in enumerate(U)])
+    P=red(D*B.inv_mod(3)).T
+    X=F.extract(U,U); Y=A[idx[neg(a),2]].extract(U,U)
+    def comm(X,Y):return X*Y-Y*X
+    Z=comm(X,Y)
+    lam=Z[0,0]%3
+    assert rank(P)==3 and lam
+    zero(P**2);zero(Z-lam*sp.eye(9))
+    zero(comm(comm(P,X),Y)-Z-lam*sp.eye(9))
+    assert rank(red(comm(comm(P,X),Y)))==9
+    print("Double commutator OK")
+\end{verbatim}
+}
+\src{В последнем блоке \(B\) — матрица формы \(A\) из R86, \(D\) — матрица формы \(F\), так что \(P^{\mathsf T}B=D\). Три ненулевых определителя равны \(-s^6\) тождественно.}
+\newpage
+\hdr{Тождество с формальным параметром}
+В базисе \(j,\xi j,\xi^2j\) проверяем (2)–(3) R90 для второго коммутатора при \(c=1\) и вычисляем коэффициент при \(s^3\) для произвольной матрицы формы. Отдельно проверяем точное равенство (4) R90.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+def cubic():
+    X=sp.Matrix([[0,0,0],[1,0,0],[0,1,0]])
+    j=sp.eye(3)[:,0]
+    P=j*sp.Matrix([[0,0,1]])
+    zero(P*X**2+X*P*X+X**2*P-sp.eye(3))
+    zero((X**2*P*X-X*P*X**2)*j+X*j)
+    M=sp.Matrix(3,3,sp.symbols('m:9'))
+    D=(sp.eye(3)-s*X-s**2*X**2)*M*(sp.eye(3)+s*X-s**2*X**2)
+    assert D.applyfunc(lambda z:sp.expand(z).coeff(s,3))==X*M*X**2-X**2*M*X
+    a,b=sp.symbols("a b")
+    def g(z):
+        return 1+s*z-s**2*z**2
+    diff=g(-a-b)*g(a)*g(b)-(1-s**3*(a*b**2+a**2*b))
+    poly=sp.Poly(diff,a,b,s,modulus=3)
+    for (i,j,r),coef in poly.terms():
+        assert not coef or i>=3 or j>=3
+    print("Cyclic basis and exact cubic transfer OK")
+
+if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
+    orbits()
+    models(False)
+    models(True)
+    cubic()
+    print("OK")
+\end{verbatim}
+}
+\sect{Почему проверка охватывает всё тождество}
+В последнем расчёте \(a,b\) обозначают коммутирующие действия \(\mathcal X\otimes I\) и \(I\otimes\mathcal X\). По правилу Лейбница действие \(\mathcal X\) на выходе скобки переносится на входы как \(a+b\). Для \(g(t)=1+st-s^2t^2\) проверяется тождество
+\[
+       g(-a-b)g(a)g(b)\equiv1-s^3(ab^2+a^2b)
+                   \pmod{(a^3,b^3)}
+\]
+над \(\F[s]\). После применения скобки это (4) R90. Проверка частных значений параметра \(s\) не используется для вывода полиномиального равенства.
+\src{Последняя строка успешного запуска — \texttt{OK}. Проверочные таблицы дополняют доказательство над произвольным алгебраически замкнутым полем характеристики три.}
+\end{document}

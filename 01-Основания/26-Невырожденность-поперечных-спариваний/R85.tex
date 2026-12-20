@@ -1,0 +1,191 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R85}
+\newcommand{\running}{Ветвь II. Поперечные спаривания}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Шаг 12. Ветвь с фактором \(\so\)}
+Пусть \(k\) алгебраически замкнуто, \(\operatorname{char} k=3\), а \(L\) — конечномерная простая неабелева алгебра Ли. Отождествим \(L\) с \(\ad L\) в минимальной \(3\)-оболочке \(\p=\env{\ad L}\subseteq\Der L\). Предполагаем \(\TR(L)=2\). Для каждого двумерного тора \(T\subseteq\p\) в торальном базисе пишем
+\[
+ \G=\F^2,\quad L_0=H=C_L(T),\quad M_a=H\oplus L_a\oplus L_{-a},
+ \quad R_a=\rad M_a,\quad Q_a=M_a/R_a \quad(a\ne0).
+\]
+Радикал разрешимый. Ветвь II задаётся условием \(d_*=\max_{T,a\ne0}\dim Q_a=3\). По R72 числа \(h=\dim H\) и \(n=\dim L_a\) при \(a\ne0\) не зависят от тора и ненулевой метки. Имеем \(\dim L=h+8n\).
+
+\boxnote{\term{Теорема шага 12.} В ветви II имеем \(1\le n\le2\). При \(n=1\) получаем \(1\le h\le2\), при \(n=2\) получаем \(2\le h\le6\). Верхняя граница для \(n\) достигается. Доказательство занимает R85–R91. В R93 отдельно усилим вторую оценку для \(h\) по шагу 13.}
+
+\sect{Два ядра в одном весе}
+По R64, R69 действие \(H\) на \(L_c\), \(c\ne0\), треугольно с одной диагональной формой \(\chi_c(w)=c(\sigma(w))\). Здесь \(\sigma:H\to T\) линейно, \(\sigma(w)^q=w^q\) при фиксированном \(q=3^\ell\ge\dim L\), \(\sigma([H,H])=0\). Положим для \(a\ne0,\ b\in\G\)
+\[
+ \begin{aligned}
+ A_a^b(x,y)&=\chi_b([x,y])\quad(x\in L_a,\ y\in L_{-a}),\qquad B_a=A_a^a,\\
+ K_a&=\leker B_a,\qquad
+ D_a=\{x\in L_a:\sigma([x,L_{-a}])=0\}\subseteq K_a .
+ \end{aligned}
+\]
+Индексы \(\mathrm l,\mathrm r\) обозначают левое и правое ядра. При независимых \(a,b\) имеем \(D_a=K_a\cap\leker A_a^b\). По кососимметрии справа получаем \(D_{-a}\).
+
+По R66 на \term{любом} торе \(\rank B_a\le1\). По R72 на торе с максимальной суммой все четыре фактора изоморфны \(\so\) и все \(B_a\) имеют ранг \(1\). По R74, с. 1,
+\[
+ R_a=\ker(\chi_a|_H)\oplus K_a\oplus K_{-a},\qquad
+ [L_a,L_a]\subseteq K_{-a},\qquad \dim K_a=n-1 .
+\]
+Радикал \(R_a\) нильпотентен. При \(n=1\) этого уже достаточно для R91.
+\newpage
+\hdr{Общий тор и две орбиты}
+Далее \(n>1\). Докажем, что на общем торе для \term{всех} независимых \(a,b\)
+\[
+                D_a=0,\qquad \rank A_a^b=n . \tag{1}
+\]
+Выбираем тор по R74, с. 1–2. Помимо четырёх максимальных факторов фиксируем общие значения следующих данных
+\[
+ \rank A_a^b,\quad \dim D_a,\quad
+ \rank(A_a^b|_{K_a\times K_{-a}}),\quad
+ \dim(K_a\cap Z(R_a)),\quad
+ [D_a,L_b]\not\subseteq K_{a+b}.
+\]
+Последняя запись означает истинность или ложность условия. Для ясности, сначала на неприводимой компоненте R69 берут максимумы рангов форм и их объединений. На картах ненулевых миноров вычисляют ядра, затем ранги ограничений, действия \(K_a\) на \(R_a\) и отображения \(D_a\otimes L_b\to L_{a+b}/K_{a+b}\). Открытость проверяется после возведения записей в степень \(q\). По R70 и R74 эти данные постоянны на орбитах \(\SL_2(\F)\).
+
+Ненулевые метки образуют одну орбиту. Независимые упорядоченные пары образуют две орбиты по знаку определителя. Для рангов обеих форм орбиты объединяются, так как \(A_a^{-b}=-A_a^b\). Для условия о скобке понадобится Якоби.
+
+\sect{Устранение пересечения ядер}
+Обозначим общий ранг \(A_a^b\) через \(r\). Если \(\leker A_a^b\not\subseteq K_a\), то \(\dim D_a=n-r-1\), так как \(K_a\) — гиперплоскость. Из \(\dim D_{-a}=\dim D_a\) следует и \(\reker A_a^b\not\subseteq K_{-a}\). Запишем
+\[
+        A_a^b=\sum_{i=1}^r f_i\otimes g_i,\qquad B_a=f\otimes g,
+\]
+где обе системы из \(r\) форм независимы. Тогда \(f\) не лежит в линейной оболочке \(f_i\), а \(g\) не лежит в оболочке \(g_i\), поскольку они не убивают соответствующие ядра. Получаем \(\rank(A_a^b+B_a)=r+1\), хотя эта сумма равна \(A_a^{b+a}\) ранга \(r\). Таким образом,
+\[
+             \leker A_a^b=D_a,\qquad \reker A_a^b=D_{-a}. \tag{2}
+\]
+Правая часть вывода также следует из левой при замене \(a\) на \(-a\).
+\src{Архивный шаг 12, с. 1–3. Для выбора тора нужны именно данные R74 при \(n>1\), включая оба знака метки и две орбиты смешанных скобок.}
+\newpage
+\hdr{Якоби связывает обе орбиты}
+Пусть \(a,b\) независимы, \(x\in D_a,\ u\in L_b,\ v\in L_{-a-b}\). По Якоби
+\[
+             \sigma([[x,u],v])=-\sigma([u,[x,v]]), \tag{3}
+\]
+поскольку \([u,v]\in L_{-a}\). При \(u\in K_b\) правая часть убивается весом \(b\). Слева \(b\) поперечен \(a+b\), поэтому (2) даёт
+\[
+                        [D_a,K_b]\subseteq D_{a+b}. \tag{4}
+\]
+Если \([x,u]\notin D_{a+b}\), по (2) можно выбрать \(v\), на котором левая часть (3) имеет ненулевую \(b\)-координату. Значит, \([x,v]\notin K_{-b}\). Так из нарушения включения в \(D\) для какой-либо пары следует нарушение включения в \(K\) для некоторой пары.
+
+Теперь начнём с \([x,u]\notin K_{a+b}\). Поскольку \(D_{a+b}\subseteq K_{a+b}\), предыдущий аргумент снова даёт \([x,v]\notin K_{-b}\). Пары \((a,b)\), \((a,-a-b)\) имеют противоположные определители. По с. 2 нарушение тогда имеется для \term{каждой} независимой пары.
+
+\sect{Противоречие для общего входа}
+Положим \(c=a+b,\ d=b-a\). В случае нарушения выберем \(v\in L_c\setminus K_c\). Для некоторого \(x\in D_a\) и некоторого \(y\in D_b\) имеем
+\[
+             p=[x,v]\notin K_d,\qquad z=[y,v]\notin K_{-d}.
+\]
+Один \(v\) годится для обеих пар, так как по (4) действия по модулю \(K\) проходят через прямую \(L_c/K_c\). Для \(t\in K_{-d}\) имеем \([x,t]\in D_{-c}\) по (4), откуда \(\sigma([p,t])=0\) по (3). По (2) функционал \(A_d^c(p,-)\) ненулевой и его ядро равно \(K_{-d}\). Поэтому \(\chi_c([p,z])\ne0\).
+
+Продолжим \(\chi_c\) нулём на ненулевые веса. Она убивает \([x,L]\) и \([y,L]\). Раскрывая \([[x,y],v]=[x,z]-[y,p]\) и перенося \(x,y\) по Якоби, получаем
+\[
+       \chi_c([[[x,y],v],v])=-\chi_c([z,p])+\chi_c([p,z])
+                             =2\chi_c([p,z])\ne0 .
+\]
+Но \([[x,y],v]\in[L_c,L_c]\subseteq K_{-c}\). Левая часть нулевая. Итак,
+\[
+                [D_a,L_b]\subseteq D_{a+b}\quad(b\notin\F a). \tag{5}
+\]
+\newpage
+\hdr{Идеал общих ядер}
+Напомним аргумент R71, с. 1, 3. Для фиксированного \(a\ne0\) положим \(N=\bigoplus_{b\notin\F a} L_b\). Так как \([M_a,N]\subseteq N\), пространство \(N+[N,N]\) устойчиво под \(M_a\). Оно устойчиво и под \(N\), поскольку \([N,N]\subseteq M_a+N\). По простоте \(N+[N,N]=L\). Выделяя вес \(a\), получаем
+\[
+                   L_a=\sum_{\substack{b+c=a\\ b,c\notin\F a}}
+                                 [L_b,L_c]. \tag{6}
+\]
+В каждой паре \(b,c\) независимы. То же верно для \(a+b,c\) и \(a+c,b\), поскольку \(a+b=2b+c,\ a+c=b+2c\). По (5), (6) и Якоби
+\[
+                        [D_a,L_a]\subseteq D_{-a}.
+\]
+
+Положим \(D_0=\sum_{a\ne0}[D_a,L_{-a}]\subseteq\ker\sigma\). При \(b\notin\F a\)
+\[
+ [[D_a,L_{-a}],L_b]\subseteq [D_a,L_{b-a}]+[L_{-a},D_{a+b}]
+                          \subseteq D_b .
+\]
+При \(b=\pm a\) разложим \(L_b\) по (6) для \(b\). К обоим аргументам скобки применимо последнее включение, а к результату применимо (5). Получаем \([D_0,L_b]\subseteq D_b\) для всех \(b\ne0\). Все \(D_b\) устойчивы под \(H\) по Якоби и \(\sigma([H,H])=0\), включая \(D_0\) по его определению.
+
+Итак, \(\bigoplus_{b\in\G}D_b\) — идеал. Он собственный, так как \(D_0\subseteq\ker\sigma\) и \(\sigma(H)\ne0\) по рангу \(B_a\). Простота и (2) дают (1). \done
+
+\sect{Два следствия}
+Разные ранги \(B_a,A_a^b\) при \(n>1\) означают независимость \(\chi_a,\chi_b\) на \(H\), поэтому \(\sigma(H)=T\) и \(h\ge2\). Ограничение невырожденной формы на пару гиперплоскостей теряет не более двух единиц ранга. Следовательно, для всех независимых \(a,b\) имеем одно и то же число
+\[
+        \boxed{\quad n-2\le m=\rank(A_a^b|_{K_a\times K_{-a}})\le n-1 .\quad}
+\]
+\src{Архивный шаг 12, с. 4–5, 7. Здесь исчезает \(D_a\). Большее ядро \(K_a\) имеет размерность \(n-1\), и его сумма по весам может не быть идеалом, см. R91.}
+\end{document}

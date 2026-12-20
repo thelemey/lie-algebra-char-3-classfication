@@ -1,0 +1,204 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R90}
+\newcommand{\running}{Кубический член и исключение кратности три}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Выбор элемента с нулевым кубом}
+Предположим \(n=3\). Используем обозначения R86, R88–R89. В частности, \(W=L_b\), \(U_i=S^iW\), оператор \(P\) коммутирует с \(S\) и на \(W\) равен \(p\). Имеем \(T=kd+kz\subseteq L\), где \(d,z\) двойственны к \(a,b\). Для элементов \(L\) ниже различаем вектор и его присоединённое действие.
+
+Возьмём \(x\in K_a\setminus\Jc_a,\ y\in K_{-a}\setminus\Jc_{-a}\). Ограничение \(A_a^b\) на эти две плоскости имеет ранг один с ядрами \(\Jc_a,\Jc_{-a}\), поэтому \(\lambda=\chi_b([x,y])\ne0\). Положим
+\[
+           X=\rho(x),\quad Y=\rho(y),\qquad \xi=\widehat X,\quad
+           \eta=\widehat Y .
+\]
+По R69 степень \((\ad x)^q\) лежит в \(\ker a=kz\), а \(z\) действует единицей на \(U\). Так как \(3\mid q\) и \(S^3=I\), оператор \(\xi^q=X^q|_W\) скалярен. Значит, у \(\xi\) одно собственное значение \(\nu\).
+
+По (3) R89 найдётся \(v\in\Jc_a\) с \(\rho(v)=\nu S\). Заменим \(x\) на \(x-v\) и сохраним обозначения. Величина \(\lambda\) не меняется по \([v,K_{-a}]=0\), а у \(\xi\) вычитается \(\nu I\). Теперь \(\xi^3=0\) по размерности \(W\), откуда \(X^3=0\) на всём \(U\).
+
+\sect{Переход на всю алгебру}
+Положим \(\mathcal X=\ad_L x\). Из инвариантности невырожденной формы \(A\) относительно \(x\in R\) следует
+\[
+                 A(u,\mathcal X^3 v')=-A(X^3 u,v')=0
+                       \quad (u\in U,\ v'\in V).
+\]
+Следовательно, \(\mathcal X^3 V=0\). Куб дифференцирования есть дифференцирование в характеристике три, поэтому он убивает и \(M=[U,V]\). Итак,
+\[
+         \boxed{\mathcal X^3=0\text{ на }L,\qquad
+                \chi_b([x,y])=\lambda\ne0.} \tag{1}
+\]
+\src{Архивный шаг 12, с. 15. Вычитание элемента из центральной прямой сохраняет нужную скобку. Это обеспечивает смену тора с полиномиальным параметром на с. 3.}
+\newpage
+\hdr{Циклический вектор для \(\xi\)}
+Докажем на \(W\) два равенства
+\[
+       [[p,\xi],\eta]=\lambda I+[\xi,\eta],\qquad
+       [[p,\xi],\xi]=c I,\qquad c\in k . \tag{2}
+\]
+Для \(w'\in H\) имеем \([y,w']\equiv\chi_a(w')y\bmod\Jc_{-a}\), так как на прямой \(K_{-a}/\Jc_{-a}\) действие \(H\) задаётся \(-\chi_a\). Поэтому \(\chi_b([x,[y,-]])=\lambda\chi_a\) на \(M\), где на \(L_{\pm a}\) обе стороны нулевые по весам. Первое равенство следует из (2) R86 и перехода к \(W\).
+
+Функционал \(\chi_b([x,[x,-]])\) на \(M\) поддержан на \(L_a\) и убивает \(K_a\) ввиду \([K_a,K_a]=0\) из R89. Он кратен координате при \(e\) в \(M/R\). В (2) R86 с \(y=x\) слагаемое \([X,X]\) нулевое, а координате при \(e\) соответствует \(C_e=\omega^{-1}S^{-1}\). Переход к \(W\) в степени \(-1\) даёт скаляр. Это второе равенство.
+
+\sect{Почему \(c\ne0\)}
+У \([\xi,\eta]\) единственное собственное значение \(\lambda\), а у первой правой части (2) оно равно \(2\lambda\ne0\). Оба оператора обратимы. Из \(3\le2\rank\xi\) и \(\xi^3=0\) следует, что у \(\xi\) одна жорданова клетка. Если \(c=0\), то \([p,\xi]\) лежит в \(k[\xi]\). Ранг не выше двух по \(\rank p=1\), значит, постоянный член нулевой и
+\[
+              [p,\xi]=d_1\xi+d_2\xi^2,\qquad [p,\xi^2]=2d_1\xi^2 .
+\]
+Из \(p^2=0\) следует нильпотентность \(\ad p\), так что \(d_1=0\). Тогда \(\rank[p,\xi]\le1\), и первый коммутатор в (2) имеет ранг не выше двух. Противоречие.
+
+\sect{Извлечение коэффициентов}
+Пишем \(p=j\varphi\) при \(0\ne j\in\Jc_b,\ \varphi(j)=0\). Применим \(p\xi^2+\xi p\xi+\xi^2p=cI\) к \(j\). Получим
+\[
+                    \varphi(\xi^2j)j+\varphi(\xi j)\xi j=cj .
+\]
+При \(\xi^2j=0\) ненулевой \(j\) был бы собственным вектором \(\xi\) с ненулевым собственным значением. Итак, \(j,\xi j,\xi^2j\) — базис, и
+\[
+                 \varphi(\xi^2j)=c\ne0,\qquad \varphi(\xi j)=0 . \tag{3}
+\]
+\newpage
+\hdr{Точная формула переноса скобки}
+Для \(s\in k\) положим
+\[
+         g_s=I+s\mathcal X-s^2\mathcal X^2,\qquad
+         T_s=k(d-sx)+kz .
+\]
+Из (1) следует \(g_s^{-1}=g_{-s}\). Так как \([d,x]=x,\ [z,x]=0\), получаем
+\[
+ \begin{aligned}
+ g_s d&=d-sx,& g_s z&=z,\\
+ (\ad d-s\mathcal X)g_s&=g_s\ad d,& (\ad z)g_s&=g_s\ad z .
+ \end{aligned}
+\]
+Для второй строки используем \([\ad d,\mathcal X^i]=i\mathcal X^i\) и \(2=-1\). Сопряжение операторов доказывает, что \(d-sx,z\) — торальный базис, а \(g_s\) переносит каждый вес в одноимённый вес нового тора. В частности, \(H_s=g_s H\).
+
+\sect{Поправка степени три}
+Для любых \(u,v\in L\) положим
+\[
+       \Delta(u,v)=-[\mathcal Xu,\mathcal X^2v]-[\mathcal X^2u,\mathcal Xv].
+\]
+По правилу Лейбница и (1)
+\[
+ \begin{aligned}
+ {}[g_su,g_sv]
+      &=g_s[u,v]+s^3\Delta(u,v)+s^4[\mathcal X^2u,\mathcal X^2v],\\
+ \mathcal X\Delta(u,v)&=-2[\mathcal X^2u,\mathcal X^2v]
+                         =[\mathcal X^2u,\mathcal X^2v],\quad
+ \mathcal X^2\Delta(u,v)=0 .
+ \end{aligned}
+\]
+В первой строке коэффициент при \(s^2\) есть \(-\mathcal X^2[u,v]\), поскольку \(-2=1\). Последние два слагаемых образуют \(s^3g_s\Delta\). Поэтому
+\[
+          \boxed{g_{-s}[g_su,g_sv]=[u,v]+s^3\Delta(u,v).} \tag{4}
+\]
+В частности, для \(u\in L_b,\ v\in L_{-b}\) обе части лежат в \(H\) по переносу весов. Это также видно по сумме старых меток в \(\Delta\).
+
+\boxnote{Отображение \(g_s\) — линейный изоморфизм. Формула (4) точно измеряет нарушение сохранения скобки. Предположение о том, что \(g_s\) является автоморфизмом алгебры Ли, устранило бы основной член вычисления.}
+\src{В архивном шаге 12, с. 16, для аргумента достаточен член степени три. Здесь показано, что после обратного переноса все старшие члены тождественно исчезают.}
+\newpage
+\hdr{Минор на новом торе}
+Для \(w\in H\) положим \(\ell_s(w)=\chi_{b,s}(g_s w)\) в базисе \(d-sx,z\). На \(L_b\times L_{-b}\) перенесённая форма имеет вид
+\[
+ B_s(u,v)=\ell_s([u,v]+s^3\Delta(u,v)),\qquad B_0=B_b.
+\]
+Для вектора \(j\) со с. 2 имеем \([j,v]\in kd\) по (4) R89. Так как \(g_s d=d-sx\), первая координата скобки не даёт вклада в \(\ell_s\). Следовательно,
+\[
+                          B_s(j,v)=s^3\ell_s(\Delta(j,v)).
+\]
+Выберем \(u_0,v_0\) с \(B_0(u_0,v_0)\ne0\). По условию ветви II \(\rank B_s\le1\) для каждого \(s\). В миноре строк \(j,u_0\) и столбцов \(v,v_0\) при \(s\ne0\) сокращаем \(s^3\). Получаем
+\[
+       \ell_s(\Delta(j,v)) B_s(u_0,v_0)
+       =\ell_s(\Delta(j,v_0)) B_s(u_0,v).
+\]
+
+Для любого полиномиального \(w(s)\in H\) функция \(\ell_s(w(s))^q\) полиномиальна. Действительно, оператор
+\[
+                g_{-s}\big(\ad(g_s w(s))\big)^q g_s
+\]
+полиномиален и принадлежит исходному тору, поскольку средняя степень лежит в \(\ad T_s\). Его ограничение на \(L_b\) равно \(\ell_s(w(s))^q I\) по определению \(\sigma\). Возводим равенство минора в степень \(q\), специализируем в нуле по бесконечности поля и пользуемся инъективностью Фробениуса. Для \(v\in K_{-b}\) это даёт
+\[
+                        \chi_b(\Delta(j,v))=0 . \tag{5}
+\]
+
+\sect{Вычисление того же коэффициента}
+На \(U_i\times V_i\) имеем \(\chi_b([u,v])=A((P-iI)u,v)\). В первом слагаемом \(\Delta\) индекс равен \(1\), во втором \(-1\). Перенос \(\mathcal X\) со второго аргумента на первый даёт знак минус каждый раз по \(R\)-инвариантности \(A\). Поэтому
+\[
+ \begin{aligned}
+ \chi_b(\Delta(j,v))
+   &=-A(X^2(P-I)Xj,v)+A(X(P+I)X^2j,v)\\
+   &=A((\xi p\xi^2-\xi^2p\xi)j,v)=c A(\xi j,v).
+ \end{aligned}
+\]
+Использованы \(X^3=0,\ S^3=I\) и (3). По R89 аннулятор \(K_{-b}\) в \(W\) равен \(kj\), но \(\xi j\notin kj\). При некотором \(v\in K_{-b}\) получаем противоречие с (5). Значит, \(n=3\) невозможно. Вместе с R86–R87 это доказывает \(n\le2\). \done
+\end{document}

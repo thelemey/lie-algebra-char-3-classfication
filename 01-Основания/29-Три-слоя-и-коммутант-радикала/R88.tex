@@ -1,0 +1,150 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R88}
+\newcommand{\running}{Три слоя и коммутант радикала}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Ограничение на радикал при \(n=3\)}
+В R86–R87 для любой независимой пары \(a,b\) на общем торе получены модули \(U,V\), каждое из трёх слагаемых которых трёхмерно. Модуль \(U\) прост для \(G=kD+\rho(M)\). Докажем, что в коммутанте \(\rho(R)\) есть обратимый оператор степени \(1\), куб которого тождественен. Это позволит сравнивать действия на разных слагаемых.
+
+\sect{Лемма о трёхмерном модуле}
+Пусть нильпотентная алгебра Ли \(N\subseteq\End W\) действует неприводимо, \(\dim W=3\). Тогда можно отождествить \(W=k[t]/(t^3)\) так, что
+\[
+       N\subseteq kI+kw+kw^2+k\partial,\qquad
+       w(g)=tg,\quad \partial(g)=dg/dt . \tag{1}
+\]
+В самом деле, коммутирующие операторы имели бы общую собственную прямую. Поэтому \(N\) неабелева, а \(Z(N)\) скалярен по Шуру. Как в R87, с. 2, в предпоследнем ненулевом члене нижнего центрального ряда есть \(w_0\) с \([Y,w_0]=I\) для некоторого \(Y\in N\), причём \([N,w_0]\subseteq kI\). Значит, \(w_0^3\) скалярен. Вычитая скаляр, получаем \(w\) с \(w^3=0\). След на каждой жордановой клетке в \([Y,w]=I\) даёт одну клетку размера три.
+
+В циклическом базисе \(1,t,t^2\) оператор \(w\) есть умножение на \(t\), и \([\partial,w]=I\). Из любого элемента \(N\) вычтем такое кратное \(\partial\), чтобы остаток коммутировал с \(w\). Остаток определяется образом \(1\), поэтому лежит в \(k[w]\). Это доказывает (1).
+
+\sect{Три оператора}
+Пусть \(\Balg\subseteq\End U\) — ассоциативная алгебра с единицей, порождённая \(\rho(R)\), \(J=\Jac(\Balg)\), \(C=\End_{\Balg}U\). По R86, с. 1, определены
+\[
+                B_e(u,v)=A(C_eu,v),\qquad B_f(u,v)=A(C_fu,v).
+\]
+Инвариантность всех форм относительно \(R\) даёт \(I,C_e,C_f\in C\). Они линейно независимы. Их степени равны \(0,-1,1\), поскольку на \(U_i\times V_j\) ненулевое значение \(B_e\) требует \(i-j=1\), а \(B_f\) требует \(i-j=-1\).
+\newpage
+\hdr{Радикал ассоциативной алгебры}
+Вся \(G\) нормализует \(\Balg\), так как нормализует \(\rho(R)\). В характеристике три устойчивость \(J\) под дифференцированиями требует доказательства. Используем лишь следующие факты о конечномерной ассоциативной алгебре с единицей над алгебраически замкнутым полем. Её радикал Якобсона нильпотентен, а фактор по нему по теореме Артина–Веддербёрна есть произведение полных матричных алгебр над \(k\).
+
+\sect{Почему \(J\ne0\)}
+При \(J=0\) для любого центрального идемпотента \(e'\) и любого \(\delta=[g,-]\), \(g\in G\), имеем \((I-2e')\delta(e')=0\). Множитель обратим, поскольку его квадрат равен \(I\). Поэтому \(e'U\) инвариантно под \(G\). Неприводимость и точность дают единственный блок \(\Balg\simeq\Mat_s(k)\). Как модуль над ним \(U\) есть сумма копий стандартного модуля, откуда \(s\mid9\).
+
+При \(s=1\) все операторы коммутировали бы вопреки паре с \(\lambda\ne0\) из R87. При \(s=9\) было бы \(C=kI\). Если \(s=3\), то \(R\) действует на стандартном модуле точно по R86 и неприводимо, поскольку порождает весь блок. По (1) имеем \(\dim R\le4\), тогда как R85 даёт
+\[
+                 \dim R=(h-1)+2(n-1)=h+3\ge5 .
+\]
+Во всех случаях противоречие.
+
+\sect{Почему \(J^2\ne0\)}
+Пусть \(J^2=0\). Для каждого фиксированного \(\delta=[g,-]\) пространство \((\delta(J)+J)/J\) — двусторонний идеал в \(\Balg/J\) по правилу Лейбница. Для \(r,r'\in J\)
+\[
+       0=\delta^2(rr')=\delta^2(r)r'+2\delta(r)\delta(r')+r\delta^2(r').
+\]
+Крайние члены лежат в \(J\). Значит, квадрат указанного идеала нулевой, и в полупростой алгебре он сам нулевой. Тогда \([G,J]\subseteq J\), так что \(JU\) — \(G\)-подмодуль. Он ненулевой по точности и собственный по нильпотентности \(J\). Это невозможно.
+
+\src{Здесь \(R\) — разрешимый радикал сечения, а \(J\) — радикал порождённой на \(U\) ассоциативной алгебры. Они играют разные роли. Архивный шаг 12, с. 10–11.}
+\newpage
+\hdr{Три слоя дают обратимый сдвиг}
+Каждый ненулевой \(\Balg\)-подфактор имеет размерность, кратную трём. Достаточно взять след коммутатора с единственным собственным значением \(\lambda\ne0\) из R87. Так как \(J^2U\ne0\), а до нуля включения \(J^iU\supsetneq J^{i+1}U\) строги по нильпотентности \(J\), получаем
+\[
+     U\supsetneq JU\supsetneq J^2U\supsetneq J^3U=0 .
+\]
+Все три слоя трёхмерны и просты. При \(C_i=\Hom_{\Balg}(U,J^iU)\) имеем \(C_0=C,\ C_3=0\) и
+\[
+ C_i/C_{i+1}\hookrightarrow
+   \Hom_{\Balg}(U/JU,J^iU/J^{i+1}U)\qquad(0\le i\le2).
+\]
+Действительно, отображение из \(C_i\) переводит \(JU\) в \(J^{i+1}U\), а нулевой индуцированный оператор означает принадлежность \(C_{i+1}\). По Шуру каждый вклад не выше единицы. Ввиду с. 1 получаем \(\dim C=3\), с базисом \(I,C_e,C_f\).
+
+Для \(Q\in C_1\setminus C_2\) имеем \(QU+J^2U=JU\). Умножая на \(J\), получаем \(J^2U=JQU\subseteq QU\), значит, \(QU=JU,\ Q^2U=J^2U,\ Q^3=0\). Таким образом, \(C=k[Q]\).
+
+\sect{Скобка с подъёмом \(e\)}
+По степеням \(C_f C_e=\kappa I\). Возьмём \(x_e\in L_a\) с \(\pi(x_e)=e\) и \(E=\rho(x_e)\). Из \(\delta_{x_e}\Phi=[e,\Phi]\) получаем
+\[
+        \delta_{x_e} A=B_f,\qquad
+        \delta_{x_e}B_e=-A,\qquad \delta_{x_e}B_f=0.
+\]
+Для \(j=e,f\) форма \(\delta_{x_e}B_j\) задаётся через \(A\) оператором \(C_f C_j+[C_j,E]\). Следовательно,
+\[
+ [E,C_e]=I+C_f C_e,\qquad [E,C_f]=C_f^2,\qquad
+ 0=[E,C_f C_e]=(1+2\kappa)C_f .
+\]
+Итак, \(\kappa=1\). Куб \(C_f^3=\omega^3 I\) скалярен по степени, причём \(\omega\ne0\). Положив \(S=\omega^{-1}C_f\), получаем
+\[
+       \boxed{ S\in C,\quad S^3=I,\quad S U_i=U_{i+1},\quad
+                    C_f=\omega S,\quad C_e=\omega^{-1}S^{-1}. }
+\]
+\end{document}

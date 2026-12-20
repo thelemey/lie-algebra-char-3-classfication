@@ -1,0 +1,175 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R94}
+\newcommand{\running}{Ветвь II. Реализация трёх пар размерностей}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Точные возможности для \(n\) и \(h\)}
+В условиях ветви II из R85 определим все возможные пары \((n,h)\), где \(n\) — общая кратность ненулевых весов, \(h=\dim C_L(T)\) для двумерного тора \(T\). По шагу 12 и усилению R93 список содержится в трёх строках таблицы. Покажем, что реализуется каждая строка.
+\[
+ \begin{array}{c|c|c|c|c}
+ n&h&\dim L&\text{пример}&\text{обоснование}\\\hline
+ 1&1&9&L_9&\text{ниже}\\
+ 1&2&10&L_{10}&\text{R75, с. 2–3}\\
+ 2&2&18&\Wi&\text{R67, с. 1–2, R91, с. 2}
+ \end{array}
+\]
+
+\sect{Пример с одномерным нулевым весом}
+В алгебраически замкнутом поле \(k\) характеристики три возьмём \(\iota^2=-1\). Так как \(-1\) не квадрат в \(\F\), поле \(\mathbb F_9=\F+\F\iota\) имеет девять элементов. Его аддитивная группа индексирует базис над \(k\)
+\[
+      L_9=\bigoplus_{\alpha\in\mathbb F_9}ke_\alpha,\qquad
+      [e_\alpha,e_\beta]=(\beta-\alpha)e_{\alpha+\beta}. \tag{1}
+\]
+Здесь \(e_0\) — полноценный базисный вектор. Скобка знакопеременна. Для Якоби коэффициент при \(e_{\alpha+\beta+\gamma}\) равен
+\[
+           \sum_{\mathrm{cyc}}(\beta-\alpha)(\gamma-\alpha-\beta)=0
+\]
+по сокращению смешанных членов и суммы разностей квадратов.
+
+Положим \(D=\ad e_0\). Тогда \(De_\beta=\beta e_\beta\), все девять значений попарно различны. Всякий ненулевой идеал содержит \(e_\alpha\) для некоторого \(\alpha\), так как спектральные проекторы полиномиальны по \(D\). При \(\alpha\ne0\) из \([e_\alpha,e_{-\alpha}]=\alpha e_0\) получаем \(e_0\), а из него — все \(e_\beta\) при \(\beta\ne0\). Значит, \(L_9\) проста.
+
+\boxnote{Пример устанавливает достижимость нижней границы \(h=1\). Для этого ещё нужны точный абсолютный торальный ранг и проверка максимума \(d_*\) по всем торам.}
+\newpage
+\hdr{Минимальная оболочка и четыре сечения}
+Пишем \(X_\alpha=\ad e_\alpha\). В трёх сдвигах индекс возвращается в исходную точку. Поэтому
+\[
+        X_\alpha^3 e_\beta=(\beta-\alpha)\beta(\beta+\alpha)e_\beta,
+        \qquad X_\alpha^3=D^3-\alpha^2D,\qquad D^9=D .
+\]
+Операторы \(D,D^3\) независимы, так как их значения при \(\beta=1,\iota\) равны соответственно \((1,\iota)\) и \((1,-\iota)\). Среди внутренних операторов диагональны лишь кратные \(D\), поскольку остальные базисные операторы имеют попарно различные ненулевые веса относительно \(\ad D\). По кубу суммы из R77 и идеальности \(\ad L_9\) в \(\Der L_9\)
+\[
+             \p=\ad L_9\oplus kD^3,\quad \dim\p=10,\qquad
+             T=kD+kD^3,\quad C_{\p}(D)=T .
+\]
+В частности, \(L_9\) не ограничиваема. В \(T\) есть торальный базис
+\[
+            t_1=(D+D^3)/2,\qquad t_2=(D-D^3)/(2\iota).
+\]
+На \(e_\beta\) при \(\beta=r+s\iota\) он действует значениями \(r,s\) соответственно.
+
+\sect{Точный ранг}
+Если бы в \(\p\) был тор размерности хотя бы три, нашёлся бы \(Y\in\p\) с линейно независимыми \(Y,Y^3,Y^9\). Выберем у \(Y\) в торальном базисе три координаты, независимые над \(\F\). Линейная зависимость степеней дала бы ненулевой многочлен \(aX+bX^3+cX^9\), обращающийся в нуль на всей \(\F\)-оболочке этих координат, то есть на \(27\) элементах. Условие независимости открыто по минорам. Открыто и условие \(\dim C_{\p}(Y)\le2\), выполненное при \(Y=D\). Эти открытые множества пересекаются в неприводимом пространстве \(\p\). Но все три степени централизуют \(Y\), противоречие. Итак, \(\TR(L_9)=2\).
+
+\sect{Ветвь}
+Имеем \(H=ke_0\), \(\dim (L_9)_a=1\) при всех \(a\ne0\). Для \(a=(r,s)\) и \(\alpha=r+s\iota\ne0\)
+\[
+                    B_a(e_\alpha,e_{-\alpha})=\alpha^2\ne0 .
+\]
+Действительно, \(\sigma(e_0)=D\). Все четыре фактора трёхмерны по R66. На любом другом двумерном торе ненулевые кратности также единичны по R69, с. 2–3. Поэтому ранг три невозможен и \(d_*=3\). Все строки с. 1 реализованы. \done
+\newpage
+\hdr{Прямая проверка над \(\mathbb F_9\)}
+Записываем \(r+s\iota\) парой \((r,s)\). Проверяем коэффициент Якоби на \(9^3\) упорядоченных тройках, формулу куба по всем индексам, координаты торального базиса и ненулевые значения \(B_a\). Достаточно Python без дополнительных библиотек.
+{\footnotesize\linespread{.96}\selectfont
+\begin{verbatim}
+from itertools import product
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+F=list(product(range(3),repeat=2))
+Z=(0,0)
+def add(a,b):
+    return ((a[0]+b[0])%3,(a[1]+b[1])%3)
+def neg(a):
+    return tuple(-i%3 for i in a)
+def mul(a,b):
+    x,y=a
+    u,v=b
+    return ((x*u-y*v)%3,(x*v+y*u)%3)
+def k(a,b):
+    return add(b,neg(a))
+def term(a,b,c):
+    return mul(k(a,b),k(add(a,b),c))
+for a,b,c in product(F,repeat=3):
+    assert add(add(term(a,b,c),term(b,c,a)),term(c,a,b))==Z
+for a,b in product(F,repeat=2):
+    prod=(1,0)
+    v=b
+    for _ in range(3):
+        prod=mul(prod,k(a,v))
+        v=add(a,v)
+    assert v==b
+    assert prod==k(mul(mul(a,a),b),mul(mul(b,b),b))
+for a in F:
+    t=mul(mul(a,a),a)
+    assert mul((2,0),add(a,t))==(a[0],0)
+    assert mul((0,1),k(t,a))==(a[1],0)
+    if a!=Z:
+        assert mul(k(a,neg(a)),a)==mul(a,a)!=Z
+print("L9: Jacobi 729, cube entries 81, nonzero pairings 8")
+\end{verbatim}
+}
+\boxnote{Численные инварианты ветви II теперь определены точно. Размерности \(9,10,18\) разделяют три пары. Из наличия одного примера на строку не следует единственность алгебры в этой строке.}
+\src{Дополнение к шагу 12. Оценка для \(h\) при \(n=2\) усилена отдельным аргументом R93. Пример (1) проверен непосредственно и не используется в выводе оценок.}
+\end{document}

@@ -1,0 +1,171 @@
+% Сборка: xelatex Rn.tex (вместо n подставить номер файла).
+% Нужны XeLaTeX, amsmath, amssymb, fontspec, geometry, xcolor, fancyhdr.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=16pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}[Scale=1.00]}{\setmainfont{DejaVu Serif}[Scale=.94]}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mint}{HTML}{EDF6F4}
+\definecolor{faint}{HTML}{475F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.14}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}АЛГЕБРЫ ЛИ \enspace / \enspace ХАРАКТЕРИСТИКА 3}
+\fancyhead[R]{\sffamily\footnotesize\color{faint}Этап 01 \enspace / \enspace Основания \enspace / \enspace \textbf{\code}}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint}\running}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\code\quad /\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\color{faint}#1\par}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\G}{\Gamma}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ps}{\mathfrak{psl}_3}
+\newcommand{\slthree}{\mathfrak{sl}_3}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\dual}{^{\ast}}
+\newcommand{\start}{\color{ink}\raggedright\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathfrak f}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\so}{\mathfrak{sl}_2}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Po}{\mathcal P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}{R91}
+\newcommand{\running}{Шаг 12. Границы для нулевого веса}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Wi}{W(2;\underline{1})}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\leker}{\ker_{\mathrm l}}
+\newcommand{\reker}{\ker_{\mathrm r}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\env}[1]{\langle #1\rangle_3}
+\begin{document}
+\start
+\hdr{Какие размерности остаются}
+Пусть \(L\) — конечномерная простая неабелева алгебра Ли абсолютного торального ранга два над алгебраически замкнутым полем характеристики три. Пусть максимум \(d_*\) размерности фактора однокорневого сечения по разрешимому радикалу по всем двумерным торам и направлениям равен трём. Для любого такого тора \(T\) пишем \(H=C_L(T)\), \(h=\dim H\) и \(n=\dim L_a\) при \(a\ne0\).
+
+\boxnote{\term{Итог шага 12.} По R72, R85–R90 и оценкам ниже
+\[
+ \begin{array}{c|c|c}
+ n&h&\dim L=h+8n\\\hline
+ 1&1\le h\le2&9,\ 10\\
+ 2&2\le h\le6&18,\ 19,\ 20,\ 21,\ 22
+ \end{array}
+\]
+Обе кратности встречаются. Список размерностей необходим. В R93 отдельно доказывается, что при \(n=2\) остаётся лишь размерность \(18\).}
+
+По R72 числа \(h,n\) не зависят от тора. Оценивать их можно на общем торе. Имеем \(n\ge1\) и \(n\le4\) по R86. Кратность четыре исключена делимостью на девять в R87, кратность три — сменой тора в R90.
+
+\sect{При \(n=1\)}
+По R85 на максимизирующем торе \(B_a\ne0\), поэтому \(h\ge1\). Для каждого \(w\in H\) действие на \(L_c\), \(c\ne0\), скалярно с собственным значением \(\chi_c(w)=c(\sigma(w))\). По Якоби оно нулевое на \([L_c,L_{-c}]\), так как характеры противоположны. Такие скобки порождают \(H\) по R71, с. 1. Значит, \(\ad w=\sigma(w)\) на всей \(L\), откуда \(h\le\dim T=2\).
+
+\sect{При \(n=2\)}
+По R85 на общем торе \(\sigma(H)=T\), откуда \(h=2+\dim\ker\sigma\). Возьмём по одному \(L_c\) из четырёх противоположных пар. На каждом из них в треугольном базисе R64 ядро действует строго верхнетреугольно, с образом размерности не выше единицы. Совместное действие точно. Действительно, \(A_c^b\) для \(b\notin\F c\) невырождена и \(H\)-инвариантна по Якоби и \(\sigma([H,H])=0\). Поэтому элемент, убивающий выбранные пространства, убивает и противоположные, затем \(H\) и лежит в \(Z(L)=0\). Получаем \(\dim\ker\sigma\le4\).
+\newpage
+\hdr{Достижимость границы \(n=2\)}
+В R75, с. 2–3, для \(L_{10}\) доказаны \(n=1,\ h=2,\ d_*=3\). Для второй кратности возьмём алгебру Витта
+\[
+     \Wi=\Der\big(k[x,y]/(x^3,y^3)\big),\qquad t_1=1+x,\quad t_2=1+y.
+\]
+Простота и точный ранг два проверены в R67, с. 1–2. Имеем \(t_i^3=1\), поэтому для \(a\in\F^2,\ v\in k^2\) определены
+\[
+  D_a(v)=t_1^{a_1}t_2^{a_2}\sum_{i=1}^2v_i t_i\partial_{t_i},\qquad
+  [D_a(v),D_b(u)]=D_{a+b}\big(b(v)u-a(u)v\big).
+\]
+Вторая формула следует из действия \(t_i\partial_{t_i}\) на мономы. Подпространства \(D_a(k^2)\) образуют весовое разложение для \(T=D_0(k^2)\), поскольку степени \(1,t_i,t_i^2\) образуют базис в одной переменной и \(t_i\) обратимы. В частности, \(h=n=2\).
+
+Тор действует диагонально, так что \(\sigma|_T=\id\). Для противоположных весов
+\[
+ \begin{aligned}
+ A_a^b(D_a(v),D_{-a}(u))&=-a(v)b(u)-a(u)b(v),\\
+ B_a(D_a(v),D_{-a}(u))&=a(v)a(u).
+ \end{aligned}
+\]
+Все четыре \(B_a\) имеют ранг один, а при независимых \(a,b\) первая форма невырождена. По R69 постоянство набора кратностей справедливо до выбора ветви. На любом торе кратности равны двум, так что ранг три невозможен. По R66 получаем \(d_*=3\). Теорема R85 доказана. \done
+
+\sect{Почему в R85 нужно общее ядро}
+Здесь \(K_a=D_a(\ker a)\), а общее ядро поперечных спариваний нулевое. Прямая проверка формулы скобки показывает, что сумма \(K_a\) по \(a\ne0\) замкнута. Действительно, при \(a(v)=b(u)=0\) вектор \(b(v)u-a(u)v\) убивается \(a+b\) и равен нулю для \(b=-a\). Но сумма не является идеалом, так как
+\[
+       [D_{(1,0)}((0,1)),D_{(-1,0)}((1,0))]=-D_0((0,1))\ne0 .
+\]
+\src{В обозначении \(D_a(v)\) на этой и следующих страницах речь идёт о векторном поле. Подпространство \(D_a\) из R85 определяется всеми спариваниями сразу.}
+\newpage
+\hdr{Почему недостаточно одного тора}
+Покажем на таблице типа Ермолаева из архивного шага 12, с. 19, как при \(n=3\) возникает четвёрка трёхмерных факторов. К полям с. 2 добавим векторы \(f_a\) при \(0\ne a\in\F^2\). Положим \(f_0=0,\ J_0(p,q)=(-q,p)\) и
+\[
+ [D_a(v),f_b]=(a+b)(v)f_{a+b},\qquad
+ [f_a,f_b]=D_{a+b}(J_0(b-a)).
+\]
+Здесь во второй формуле \(a,b\ne0\). Все утверждения о таблице проверим непосредственно.
+
+\sect{Якоби}
+Три поля удовлетворяют Якоби по коммутатору дифференцирований. Для двух полей \(D_a(v),D_b(u)\) и функции \(f_c\) при \(r=a+b+c\) требуется
+\[
+        (b+c)(u)r(v)-(a+c)(v)r(u)=r\big(b(v)u-a(u)v\big).
+\]
+Равенство получается раскрытием. Для поля и двух функций \(f_b,f_c\) при \(t=c-b\) нужно
+\[
+ \begin{aligned}
+ (b+c)(v)J_0(t)-a(J_0(t))v
+    &=(a+b)(v)J_0(t-a)+(a+c)(v)J_0(t+a).
+ \end{aligned}
+\]
+Оно следует из \(2=-1\) и тождества \(a(J_0(t))v=a(v)J_0(t)-t(v)J_0(a)\). Если промежуточный индекс функции нулевой, соответствующий коэффициент уже равен нулю. Для трёх функций получаем \(r(J_0(b-a+c-b+a-c))=0\).
+
+\sect{Простота}
+Как модуль над полями пространство функций просто. Его восемь весовых прямых различны, а любой \(f_a\) переводится в кратное любого \(f_b\), \(b\ne0\), полем \(D_{b-a}(v)\) с \(b(v)\ne0\). Сами поля образуют простой присоединённый модуль по R67. Эти два простых модуля имеют разные размерности. Поэтому всякий ненулевой идеал содержит один из них. Действительно, его простой подмодуль имеет ненулевую проекцию лишь на одно из слагаемых. Скобки полей с функциями порождают все функции, а \([f_a,f_{-a}]=D_0(J_0(a))\ne0\). Значит, идеал совпадает со всей алгеброй.
+\src{Пример служит проверкой гипотезы о максимуме по торам. Для доказательства оценки \(n\le2\) классификация моделей размерности 26 не требуется.}
+\newpage
+\hdr{Как меняются четыре сечения}
+Обозначим алгебру с. 3 через \(E\). Для стандартных координатных векторов \(v_i\) и \(a\ne0\) на \(E\)
+\[
+      (\ad D_a(v_i))^3=(1-a_i^2)\ad D_0(v_i),
+      \qquad (\ad f_a)^3=0 .
+\]
+Для полей на кольце усечения три действия дают на мономе веса \(b\) коэффициент \(b_i(b_i+a_i)(b_i-a_i)=(1-a_i^2)b_i\). На функциях множители переставлены циклически. При \(a=0\) формула для поля также верна. Два действия \(f_a\) на \(f_b\) дают нуль по \((2a+b)(J_0(b-a))=0\). На поле \(D_b(v)\) второе действие даёт кратное \(D_{2a+b}(J_0(b))\), третье — нуль. По формуле куба R77 минимальная оболочка совпадает с \(\ad E\).
+
+У \(T=D_0(k^2)\) нулевой вес равен \(T\), остальные имеют размерность три. У элемента \(D_0((1,\lambda))\), \(\lambda\notin\F\), централизатор равен \(T\). Если бы имелся тор большей размерности, в нём существовал бы \(v\) с линейно независимыми \(v,v^3,v^9\) в присоединённой реализации. Достаточно взять три координаты, независимые над \(\F\), поскольку ненулевой многочлен \(aX+bX^3+cX^9\) не имеет \(27\) корней. Тогда два непустых открытых условия на \(E\), независимость степеней и размерность централизатора не выше двух, выполнялись бы одновременно. Все три степени централизуют \(v\), противоречие. Итак, \(\TR(E)=2\).
+
+\sect{Перенос по \(x=f_{(1,0)}\)}
+В исходном базисе форма \(B_c\) имеет ранг один по с. 2 и \(c(J_0(c))=0\). Берём \(a=(1,0),\ b=(0,1)\) и \(g_s,T_s\) из R90. Имеем \(H_s=g_sT=T_s\), поэтому характеры на перенесённом базисе читаются по тем же координатам. Для \(b\) в порядке двух полей и функции по (4) R90 получаем
+\[
+        B_{b,s}=\begin{pmatrix}0&0&s^3\\0&1&s^3\\s^3&-s^3&0\end{pmatrix},
+        \qquad\det B_{b,s}=-s^6 .
+\]
+По R92 тот же определитель получается для \(a+b,a-b\). Сечение \(C_E(z)\) сохраняется. По R66 для \(s\ne0\) четвёрка \((3,3,3,3)\) сменяется на \((3,7,7,7)\), поскольку \(H_s=T_s\). На всех торах \(h=2\) по R69, и все они внутренние. Поэтому восьмимерного фактора нет и \(d_*=7\). Это пример ветви III.
+\end{document}
